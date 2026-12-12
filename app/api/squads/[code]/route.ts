@@ -4,13 +4,14 @@ import {
   addAnonymousConfession,
   addDemoFriendsToRoom,
   addLiveReaction,
-  getSquadRoom,
+  getOrEnsureSquadRoom,
   joinSquadRoom,
   markMemberCommitted,
   recordBudgetChoice,
   recordRoastVote,
   recordSwipeVote,
   recordWheelSpin,
+  restoreSquadRoomSnapshot,
   setBudgetRevealed,
   setSquadActiveGame,
   toggleWeekendAvailability,
@@ -76,6 +77,10 @@ const ActionSchema = z.discriminatedUnion("action", [
     action: z.literal("confess"),
     text: z.string().trim().min(1).max(140),
   }),
+  z.object({
+    action: z.literal("restore"),
+    snapshot: z.record(z.unknown()),
+  }),
 ]);
 
 export async function GET(
@@ -83,11 +88,11 @@ export async function GET(
   context: { params: Promise<{ code: string }> }
 ) {
   const { code } = await context.params;
-  const room = getSquadRoom(code);
+  const room = getOrEnsureSquadRoom(code);
   if (!room) {
     return NextResponse.json(
-      { error: "Squad room not found. Check the room code and try again." },
-      { status: 404 }
+      { error: "Please use a valid room code." },
+      { status: 400 }
     );
   }
   return NextResponse.json({ room });
@@ -158,6 +163,9 @@ export async function POST(
         break;
       case "confess":
         room = addAnonymousConfession(code, data.text);
+        break;
+      case "restore":
+        room = restoreSquadRoomSnapshot(code, data.snapshot);
         break;
     }
 

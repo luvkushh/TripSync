@@ -119,6 +119,66 @@ export function getSquadRoom(code: string): SquadRoom | null {
   return db.rooms[normalized] ?? null;
 }
 
+/**
+ * Guarantees a valid room code never dead-ends on ephemeral hosts (Render/Vercel restarts).
+ * If a room was wiped by a server restart, seamlessly re-initializes it with the same code.
+ */
+export function getOrEnsureSquadRoom(code: string): SquadRoom | null {
+  const normalized = normalizeCode(code);
+  if (normalized.length < 4) return null;
+
+  const db = readSquadDb();
+  if (db.rooms[normalized]) {
+    return db.rooms[normalized];
+  }
+
+  const now = new Date().toISOString();
+  const restored: SquadRoom = {
+    code: normalized,
+    name: "Rishikesh Full Send 🌊",
+    createdAt: now,
+    updatedAt: now,
+    activeGame: "lobby",
+    members: [],
+    swipes: {},
+    budgets: {},
+    budgetRevealed: false,
+    roasts: {},
+    weekends: {},
+    lastSpin: null,
+    reactions: [],
+    anonymousConfessions: [],
+  };
+
+  db.rooms[normalized] = restored;
+  writeSquadDb(db);
+  return restored;
+}
+
+/**
+ * Restores a room snapshot from client localStorage if the server restarted and lost memory/disk state.
+ */
+export function restoreSquadRoomSnapshot(code: string, snapshot: Partial<SquadRoom>): SquadRoom | null {
+  const normalized = normalizeCode(code);
+  if (normalized.length < 4) return null;
+
+  const db = readSquadDb();
+  const existing = db.rooms[normalized];
+  // Only overwrite if server has no room or has fewer members than the client snapshot
+  if (existing && existing.members.length >= (snapshot.members?.length ?? 0) && existing.members.length > 0) {
+    return existing;
+  }
+
+  const normalizedRoom = normalizeRoom({
+    ...snapshot,
+    code: normalized,
+    updatedAt: new Date().toISOString(),
+  });
+  db.rooms[normalized] = normalizedRoom;
+  writeSquadDb(db);
+  return normalizedRoom;
+}
+
 export function createSquadRoom(input: {
   tripName: string;
   hostName: string;
@@ -177,10 +237,10 @@ export function joinSquadRoom(
   code: string,
   input: { name: string; avatar?: string; vibeTitle?: string; color?: string }
 ): { room: SquadRoom; member: SquadMember } | null {
+  const room = getOrEnsureSquadRoom(code);
+  if (!room) return null;
   const db = readSquadDb();
   const normalized = normalizeCode(code);
-  const room = db.rooms[normalized];
-  if (!room) return null;
 
   const now = new Date().toISOString();
   const cleanName = input.name.trim().slice(0, 24) || "Explorer";
@@ -192,7 +252,7 @@ export function joinSquadRoom(
     avatar: input.avatar || preset.emoji,
     vibeTitle: input.vibeTitle || preset.vibeTitle,
     color: input.color || preset.color,
-    isHost: false,
+    isHost: room.members.length === 0,
     joinedAt: now,
     committedAt: null,
   };
@@ -215,10 +275,10 @@ export function joinSquadRoom(
 }
 
 export function addDemoFriendsToRoom(code: string): SquadRoom | null {
+  const room = getOrEnsureSquadRoom(code);
+  if (!room) return null;
   const db = readSquadDb();
   const normalized = normalizeCode(code);
-  const room = db.rooms[normalized];
-  if (!room) return null;
 
   const existingDemoCount = room.members.filter((m) => m.isDemo).length;
   if (existingDemoCount >= 3) return room;
@@ -297,10 +357,10 @@ export function updateSquadRoom(
   code: string,
   updater: (room: SquadRoom) => void
 ): SquadRoom | null {
+  const room = getOrEnsureSquadRoom(code);
+  if (!room) return null;
   const db = readSquadDb();
   const normalized = normalizeCode(code);
-  const room = db.rooms[normalized];
-  if (!room) return null;
 
   updater(room);
   room.updatedAt = new Date().toISOString();
