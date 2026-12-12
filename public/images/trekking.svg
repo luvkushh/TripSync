@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="trSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="50%" stop-color="#1E355A"/>
+      <stop offset="100%" stop-color="#6086A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#trSky)"/>
+  <!-- Horizon glow -->
+  <ellipse cx="420" cy="265" rx="280" ry="75" fill="#C6F632" fill-opacity="0.12"/>
+  <!-- Far peaks -->
+  <path d="M0 305 L120 205 L240 275 L390 155 L525 255 L670 175 L800 265 L800 500 L0 500 Z" fill="#182C4E"/>
+  <!-- Mid ridge -->
+  <path d="M0 365 L195 260 L345 335 L540 240 L710 320 L800 285 L800 500 L0 500 Z" fill="#101E38"/>
+  <!-- Foreground ridge & winding trail -->
+  <path d="M0 430 Q220 355 430 390 T800 345 L800 500 L0 500 Z" fill="#0B132B"/>
+  <path d="M180 500 C255 455, 310 430, 390 412 C465 395, 535 390, 615 362" stroke="#C6F632" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 9"/>
+  <!-- Small group of 3 hikers along ridge -->
+  <g fill="#F7F6F2">
+    <circle cx="388" cy="378" r="4.5"/>
+    <path d="M388 384 L388 402 M388 388 L382 396 M388 388 L394 396" stroke="#F7F6F2" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="412" cy="374" r="4.5"/>
+    <path d="M412 380 L412 398 M412 384 L406 392 M412 384 L418 392" stroke="#F7F6F2" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="436" cy="370" r="4.5" fill="#C6F632"/>
+    <path d="M436 376 L436 394 M436 380 L430 388 M436 380 L442 388" stroke="#C6F632" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

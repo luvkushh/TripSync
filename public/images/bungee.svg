@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="60%" stop-color="#1C2E52"/>
+      <stop offset="100%" stop-color="#405B7A"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8ECEF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F7F6F2" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="620" cy="110" r="46" fill="#C6F632" fill-opacity="0.16"/>
+  <circle cx="620" cy="110" r="22" fill="#C6F632" fill-opacity="0.85"/>
+  <!-- Far canyon ridge -->
+  <path d="M0 320 L180 210 L320 290 L460 190 L640 270 L800 185 L800 500 L0 500 Z" fill="#14233F"/>
+  <!-- Left cliff -->
+  <path d="M0 155 L220 190 L275 500 L0 500 Z" fill="#0B132B"/>
+  <!-- Right cliff -->
+  <path d="M800 150 L575 190 L515 500 L800 500 Z" fill="#0B132B"/>
+  <!-- River below -->
+  <path d="M365 360 C385 405, 420 430, 395 500 L445 500 C455 430, 425 405, 412 360 Z" fill="#5CA4C4" fill-opacity="0.6"/>
+  <!-- Suspension bridge deck -->
+  <line x1="120" y1="184" x2="680" y2="184" stroke="#F7F6F2" stroke-width="5"/>
+  <path d="M120 184 Q400 245 680 184" stroke="#F7F6F2" stroke-width="2" stroke-opacity="0.7" fill="none"/>
+  <!-- Suspension cables -->
+  <g stroke="#F7F6F2" stroke-width="1.4" stroke-opacity="0.45">
+    <line x1="210" y1="184" x2="210" y2="207"/>
+    <line x1="270" y1="184" x2="270" y2="213"/>
+    <line x1="330" y1="184" x2="330" y2="215"/>
+    <line x1="400" y1="184" x2="400" y2="215"/>
+    <line x1="470" y1="184" x2="470" y2="215"/>
+    <line x1="530" y1="184" x2="530" y2="213"/>
+    <line x1="590" y1="184" x2="590" y2="207"/>
+  </g>
+  <!-- Jump platform & cord accent -->
+  <rect x="386" y="178" width="28" height="10" rx="2" fill="#C6F632"/>
+  <path d="M400 188 Q396 270 400 326" stroke="#C6F632" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <circle cx="400" cy="332" r="5" fill="#C6F632"/>
+  <rect y="330" width="800" height="170" fill="url(#mist)"/>
+</svg>

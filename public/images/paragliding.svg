@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="pgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1B3A"/>
+      <stop offset="55%" stop-color="#274674"/>
+      <stop offset="100%" stop-color="#7EA6C6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#pgSky)"/>
+  <!-- Sun glow -->
+  <circle cx="170" cy="115" r="54" fill="#F7F6F2" fill-opacity="0.14"/>
+  <circle cx="170" cy="115" r="26" fill="#F7F6F2" fill-opacity="0.88"/>
+  <!-- Soft valley cloud layers -->
+  <path d="M0 320 Q160 285 320 315 T660 305 T800 320 L800 500 L0 500 Z" fill="#F7F6F2" fill-opacity="0.18"/>
+  <!-- Alpine ridges -->
+  <path d="M0 390 L145 265 L285 350 L455 230 L615 340 L740 275 L800 315 L800 500 L0 500 Z" fill="#172A4D"/>
+  <path d="M0 445 L180 340 L370 420 L560 315 L800 410 L800 500 L0 500 Z" fill="#0B132B"/>
+  <!-- Paraglider canopy -->
+  <path d="M405 152 C445 110, 545 106, 595 148 C548 140, 452 142, 405 152 Z" fill="#C6F632"/>
+  <path d="M425 148 C460 120, 535 118, 576 146 C538 140, 464 140, 425 148 Z" fill="#0B132B" fill-opacity="0.18"/>
+  <!-- Lines -->
+  <g stroke="#F7F6F2" stroke-width="1.2" stroke-opacity="0.75">
+    <line x1="422" y1="150" x2="498" y2="215"/>
+    <line x1="465" y1="143" x2="498" y2="215"/>
+    <line x1="535" y1="143" x2="504" y2="215"/>
+    <line x1="578" y1="148" x2="504" y2="215"/>
+  </g>
+  <!-- Harness silhouette -->
+  <rect x="494" y="214" width="14" height="16" rx="5" fill="#F7F6F2"/>
+  <circle cx="501" cy="210" r="4.5" fill="#F7F6F2"/>
+</svg>

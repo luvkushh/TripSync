@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0B1020;
+  --color-navy-light: #16203A;
+  --color-coral: #F24822;
+  --color-coral-hover: #DC3B17;
+  --color-lime-electric: #C8FF00;
+  --color-lime-hover: #B5E800;
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F0EDE5;
+  --color-ink: #121726;
+  --color-ink-muted: #525B6D;
+  --color-border-subtle: #E6E1D6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #121726;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #121726;
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #C8FF00;
+    color: #0B1020;
+  }
+}
+
+/* Tactile 3D Partiful-style button press effects */
+.btn-tactile-coral {
+  box-shadow: 0 5px 0 #B52A0B, 0 12px 26px -10px rgba(242, 72, 34, 0.5);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+.btn-tactile-coral:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #B52A0B, 0 16px 30px -10px rgba(242, 72, 34, 0.55);
+}
+.btn-tactile-coral:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #B52A0B, 0 4px 10px -6px rgba(242, 72, 34, 0.35);
+}
+
+.btn-tactile-navy {
+  box-shadow: 0 5px 0 #04070E, 0 12px 24px -10px rgba(11, 16, 32, 0.45);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+.btn-tactile-navy:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #04070E, 0 16px 28px -10px rgba(11, 16, 32, 0.5);
+}
+.btn-tactile-navy:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #04070E, 0 4px 10px -6px rgba(11, 16, 32, 0.35);
+}
+
+.btn-tactile-lime {
+  box-shadow: 0 5px 0 #8DB700, 0 12px 24px -10px rgba(141, 183, 0, 0.45);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+.btn-tactile-lime:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #8DB700, 0 16px 28px -10px rgba(141, 183, 0, 0.5);
+}
+.btn-tactile-lime:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #8DB700, 0 4px 10px -6px rgba(141, 183, 0, 0.35);
+}
+
+.btn-tactile-white {
+  box-shadow: 0 4px 0 #DFDBD0;
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 150ms ease;
+}
+.btn-tactile-white:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #D5D0C3;
+}
+.btn-tactile-white:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #D5D0C3;
+}
+
+/* Subtle adventure map dot pattern */
+.bg-adventure-dots {
+  background-image: radial-gradient(rgba(11, 16, 32, 0.075) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+/* Tactile ticket notch for Boarding Pass & Squad Receipt */
+.receipt-edge {
+  background-image: radial-gradient(circle at 12px 0, #FAF9F6 7px, transparent 7.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+
+.receipt-edge-bottom {
+  background-image: radial-gradient(circle at 12px 12px, #FAF9F6 7px, transparent 7.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Hide scrollbars cleanly for horizontal docks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
