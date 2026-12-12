@@ -220,7 +220,7 @@ export function SquadEntryView({
                       : "bg-white border-[#E6E1D6] text-[#525B6D]"
                   }`}
                 >
-                  🥶 Cold Feet / Unsure
+                  🤔 Still Unsure / Browsing
                 </button>
                 <button
                   type="button"

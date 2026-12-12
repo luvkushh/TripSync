@@ -39,7 +39,7 @@ const HESITATION_CHOICES: {
   {
     reason: "Fear",
     emoji: "🫣",
-    title: "Nerves / Cold Feet",
+    title: "Nerves / First-Time Jitters",
     sub: "Heights, rapids, or first-time jitters holding someone back.",
     fixHeadline: "Start in Safe-Mode — zero embarrassment!",
     fixBody:
@@ -52,7 +52,7 @@ const HESITATION_CHOICES: {
     sub: "Endless 'bhai next weekend' loops in the WhatsApp group.",
     fixHeadline: "Lock 1 weekend in 60 seconds inside a Squad Room",
     fixBody:
-      "Drop everyone into a 5-sec ColdFeet room, tap free weekends on the live heatmap, and seal a Pinky Promise before plans fade.",
+      "Drop everyone into a 5-sec TripSync room, tap free weekends on the live heatmap, and seal a Pinky Promise before plans fade.",
   },
 ];
 
@@ -123,7 +123,7 @@ export function SoloColdFeetFlow() {
             >
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-                  ⚡ 45-SEC SOLO COLD FEET CHECK · STEP 1/2
+                  ⚡ 45-SEC SOLO TRIP CHECK · STEP 1/2
                 </span>
                 <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1020]">
                   Which Bucketlistt adventure is stuck in your head?
@@ -181,7 +181,7 @@ export function SoloColdFeetFlow() {
                   STEP 2/2 · {selectedExp.name}
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-2.5">
-                  Be honest — what&apos;s giving you cold feet?
+                  Be honest — what&apos;s holding you back?
                 </h2>
               </div>
 

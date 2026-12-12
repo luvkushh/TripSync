@@ -42,7 +42,7 @@ export const CHECK_QUESTIONS: CheckQuestion[] = [
     dimensionTitle: "Personal Concerns",
     question: "What information would help you feel more informed?",
     helperText:
-      "Cold Feet helps identify what you want to check — official details always come directly from the operator.",
+      "TripSync helps identify what you want to check — official details always come directly from the operator.",
     options: [
       {
         id: "comfort_eligibility",

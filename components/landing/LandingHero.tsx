@@ -730,7 +730,7 @@ export function LandingHero() {
         </div>
       </section>
 
-      {/* SECTION 4: DEAD WHATSAPP CHAT VS 60-SEC COLDFEET PASS */}
+      {/* SECTION 4: DEAD WHATSAPP CHAT VS 60-SEC TRIPSYNC PASS */}
       <section className="bg-[#FAF9F6] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
@@ -766,10 +766,10 @@ export function LandingHero() {
               </div>
             </div>
 
-            {/* After: ColdFeet x Bucketlistt */}
+            {/* After: TripSync x Bucketlistt */}
             <div className="rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-6 sm:p-8 text-white space-y-5 shadow-[0_14px_40px_-18px_rgba(11,16,32,0.45)]">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-3 py-1 text-xs font-extrabold text-[#0B1020]">
-                🔥 The 60-Second ColdFeet Fix
+                🔥 The 60-Second TripSync Fix
               </div>
 
               <div className="space-y-3.5">

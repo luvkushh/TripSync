@@ -28,7 +28,7 @@ const ROOM_STEPS = [
     highlights: [
       "Independent swipes prevent group-chat peer pressure",
       "Instant squad match % across all 6 India adventures",
-      "Built-in Safe-Mode fallback when heights trigger cold feet",
+      "Built-in Safe-Mode fallback when heights trigger hesitation",
     ],
   },
   {
@@ -47,7 +47,7 @@ const ROOM_STEPS = [
   {
     id: "shield",
     num: "03",
-    label: "Cold Feet Shield",
+    label: "Fear & Safety Shield",
     headline: "Surface hidden fears without killing the vibe.",
     body: "Friends secretly toggle real blockers—nervous about heights, non-swimmer, or wanting official operator safety & eligibility docs first. The squad sees only anonymous counts and an actionable prep list.",
     icon: ShieldCheck,
@@ -88,7 +88,7 @@ const COLD_FEET_PILLARS = [
     problem: "“I’m secretly scared of heights / water”",
     reality:
       "Nobody wants to look like the one holding the squad back, so they invent a last-minute excuse.",
-    solution: "Anonymous Cold Feet Shield + Safe-Mode Backups",
+    solution: "Anonymous Fear Shield + Safe-Mode Backups",
     solutionDetail:
       "Flag fears or official safety questions privately. TripSync surfaces anonymous counts and pairs high-thrill drops with calmer Safe-Mode alternatives.",
     icon: ShieldCheck,
@@ -362,7 +362,7 @@ export function SquadFlowShowcase() {
               Why Group Adventures Never Leave Chat
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.06]">
-              Designed for the exact moment excitement turns into cold feet.
+              Designed for the exact moment excitement turns into hesitation.
             </h2>
           </div>
 

@@ -206,7 +206,7 @@ export function BudgetPokerGame({
                 }}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#070B14] px-5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#121C32] cursor-pointer shrink-0"
               >
-                <span>Next: Cold Feet Shield</span>
+                <span>Next: Fear &amp; Safety Shield</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </motion.div>
