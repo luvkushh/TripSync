@@ -27,6 +27,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
@@ -34,6 +36,8 @@
     color: #0F172A;
     font-family: var(--font-sans);
     min-height: 100dvh;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4 {

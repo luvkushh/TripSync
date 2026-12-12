@@ -265,7 +265,7 @@ export function SquadRoomShell({ code }: { code: string }) {
   }
 
   return (
-    <main className="flex-1 bg-adventure-dots pb-16">
+    <main className="flex-1 w-full overflow-x-clip bg-adventure-dots pb-16">
       <ConfettiBurst triggerKey={confettiKey} />
 
       {/* Live Floating Reaction Banner */}

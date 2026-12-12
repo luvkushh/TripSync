@@ -191,7 +191,7 @@ export function DareOrBailGame({
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
       {/* Left: Playable Swipe Deck */}
-      <div className="lg:col-span-7 space-y-4">
+      <div className="lg:col-span-7 min-w-0 space-y-4">
         <div className="rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-4 sm:p-5 text-white shadow-[0_10px_0_rgba(11,16,32,0.14)]">
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <div>
@@ -451,7 +451,7 @@ export function DareOrBailGame({
       </div>
 
       {/* Right: Live Squad Match Leaderboard */}
-      <div className="lg:col-span-5 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5 sm:p-6 space-y-4">
+      <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-4 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C8FF00] text-[#0B1020]">
             <Trophy className="h-4 w-4" />

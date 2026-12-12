@@ -127,7 +127,7 @@ export function TieBreakerWheelGame({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-      <div className="lg:col-span-7 flex flex-col items-center justify-center rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-6 sm:p-8 text-white shadow-[0_10px_0_rgba(11,16,32,0.14)]">
+      <div className="lg:col-span-7 min-w-0 flex flex-col items-center justify-center rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-4 sm:p-8 text-white shadow-[0_10px_0_rgba(11,16,32,0.14)]">
         <div className="flex flex-wrap items-center justify-between w-full gap-2 mb-6">
           <div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
@@ -175,7 +175,7 @@ export function TieBreakerWheelGame({
           <motion.div
             animate={{ rotate: rotation }}
             transition={{ duration: 3.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative h-[270px] w-[270px] sm:h-[310px] sm:w-[310px] rounded-full border-4 border-white/25 shadow-[0_0_50px_rgba(200,255,0,0.2)]"
+            className="relative h-[235px] w-[235px] sm:h-[310px] sm:w-[310px] rounded-full border-4 border-white/25 shadow-[0_0_50px_rgba(200,255,0,0.2)]"
           >
             <svg viewBox="0 0 300 300" className="h-full w-full">
               {activePool.map((item, idx) => {
@@ -232,7 +232,7 @@ export function TieBreakerWheelGame({
         </button>
       </div>
 
-      <div className="lg:col-span-5 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-6 space-y-5">
+      <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5 sm:p-6 space-y-5">
         <div>
           <span className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#525B6D]">
             WHEEL VERDICT

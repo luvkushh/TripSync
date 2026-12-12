@@ -157,7 +157,7 @@ export function SquadLobbyView({
     <div className="space-y-5">
       {/* Top Invite & 1-Tap Launch Card */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-5 sm:p-6 text-white shadow-[0_8px_0_rgba(11,16,32,0.14)] space-y-4">
+        <div className="lg:col-span-7 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-4 sm:p-6 text-white shadow-[0_8px_0_rgba(11,16,32,0.14)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
@@ -257,7 +257,7 @@ export function SquadLobbyView({
         </div>
 
         {/* Squad Roster */}
-        <div className="lg:col-span-5 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-2">

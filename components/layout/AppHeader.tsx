@@ -40,16 +40,16 @@ export function AppHeader({
           : "border-[#E6E1D6]/90 bg-[#FAF9F6]/90 text-[#0B1020]"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] rounded-xl min-w-0 shrink-0"
+          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] rounded-xl min-w-0 shrink"
           aria-label="TripSync home"
         >
           <BrandMark inverted={dark} />
         </Link>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {stepIndicator && (
             <span
               className={`hidden lg:inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
@@ -65,7 +65,8 @@ export function AppHeader({
           <Link
             href="/community"
             onClick={() => sfx.pop()}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition-colors ${
+            aria-label="Community Thrill Wall"
+            className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 text-xs font-extrabold transition-colors ${
               dark
                 ? "border-white/15 bg-white/[0.08] text-white hover:bg-white/15 hover:border-white/30"
                 : "border-[#E6E1D6] bg-white text-[#0B1020] hover:border-[#0B1020]"
@@ -80,7 +81,7 @@ export function AppHeader({
             onClick={toggleSound}
             aria-label={soundOn ? "Mute playful sounds" : "Enable playful sounds"}
             title={soundOn ? "Sound ON" : "Sound OFF"}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+            className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
               dark
                 ? "border-white/15 bg-white/[0.08] text-white hover:bg-white/15"
                 : "border-[#E6E1D6] bg-white text-[#0B1020] hover:border-[#0B1020]/30"
@@ -96,7 +97,7 @@ export function AppHeader({
           {showRestart && (
             <Link
               href="/experience"
-              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition-colors ${
                 dark
                   ? "text-white/75 hover:bg-white/10 hover:text-white"
                   : "text-[#525B6D] hover:bg-[#F0EDE5] hover:text-[#0B1020]"
@@ -111,9 +112,9 @@ export function AppHeader({
             <Link
               href="/squad"
               onClick={() => sfx.pop()}
-              className="btn-tactile-coral inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F24822] px-4 text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#DC3B17]"
+              className="btn-tactile-coral inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-xl bg-[#F24822] px-2.5 sm:px-4 text-[11px] sm:text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#DC3B17]"
             >
-              <Users className="h-3.5 w-3.5" />
+              <Users className="h-3.5 w-3.5 shrink-0" />
               <span>Squad Room</span>
             </Link>
           )}

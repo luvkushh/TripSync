@@ -357,7 +357,7 @@ Join & lock your 10% slot: ${shareUrl}`;
             <button
               type="button"
               onClick={() => void handleBucketlisttClick()}
-              className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
+              className="btn-tactile-coral w-full inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-4 sm:px-6 py-3 text-sm sm:text-base font-extrabold text-white text-center cursor-pointer"
             >
               <Flame className="h-5 w-5 text-[#C8FF00]" />
               <span>Check Live 10% Slots on Bucketlistt →</span>
@@ -497,7 +497,7 @@ Join & lock your 10% slot: ${shareUrl}`;
 
       {/* Bottom Row: Weekend Heatmap + Hold-to-Commit Pinky Promise */}
       <div className="mx-auto max-w-3xl grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5">
+        <div className="lg:col-span-7 min-w-0 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <h3 className="font-display text-lg font-extrabold text-[#0B1020]">
               📅 Tap free weekends
@@ -546,7 +546,7 @@ Join & lock your 10% slot: ${shareUrl}`;
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-[28px] border-2 border-[#0B1020] bg-white p-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-white p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <span className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#F24822]">
               🤙 NO-FLAKING PACT

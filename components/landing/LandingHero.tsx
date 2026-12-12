@@ -210,36 +210,36 @@ export function LandingHero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] backdrop-blur-md px-3.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#C8FF00] animate-pulse" />
-                <span className="text-xs font-bold tracking-tight text-white/95">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] backdrop-blur-md px-3 py-1.5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8FF00] animate-pulse" />
+                <span className="text-[11px] sm:text-xs font-bold tracking-tight text-white/95 truncate">
                   Built for Bucketlistt India · Pay 10% to Lock Slots
                 </span>
               </div>
 
-              <div className="space-y-4">
-                <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.05]">
+              <div className="space-y-3.5 sm:space-y-4">
+                <h1 className="font-display text-[32px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.05]">
                   Kill{" "}
                   <span className="text-[#C8FF00]">&ldquo;kal dekhte hain&rdquo;</span>
                   <br className="hidden sm:block" /> in 60 seconds.
                 </h1>
-                <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-lg text-white/80 leading-relaxed max-w-xl">
                   Open a private squad room, play 3 quick Bucketlistt adventure games, lock 10%
                   slots together, and drop all your trip photos in 1 vault.
                 </p>
               </div>
 
-              {/* Crisp Single-Line Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* Crisp Mobile-First Stacked / Desktop Inline Buttons */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     sfx.pop();
                     router.push("/squad");
                   }}
-                  className="btn-tactile-coral inline-flex h-13 sm:h-14 items-center justify-center gap-3 rounded-2xl bg-[#F24822] px-6 text-sm sm:text-base font-extrabold text-white whitespace-nowrap cursor-pointer"
+                  className="btn-tactile-coral w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-5 sm:px-6 text-sm sm:text-base font-extrabold text-white cursor-pointer"
                 >
                   <Users className="h-4.5 w-4.5 shrink-0" />
                   <span>Start 5-Sec Squad Room</span>
@@ -251,7 +251,7 @@ export function LandingHero() {
                 <button
                   type="button"
                   onClick={handleStartSoloNerveTest}
-                  className="inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md px-5 text-sm sm:text-base font-bold text-white hover:bg-white/20 hover:border-white/40 transition-all whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md px-5 text-sm sm:text-base font-bold text-white hover:bg-white/20 hover:border-white/40 transition-all cursor-pointer"
                 >
                   <Zap className="h-4 w-4 shrink-0 text-[#C8FF00]" />
                   <span>45s Solo Check</span>
@@ -341,14 +341,14 @@ export function LandingHero() {
               </div>
             </motion.div>
 
-            {/* Right Column: Frameless 3D-Peek Adventure Swipe Stack (NO heavy black box!) */}
+            {/* Right Column: Frameless 3D-Peek Adventure Swipe Stack */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
+              className="lg:col-span-5 min-w-0"
             >
-              <div className="relative mx-auto max-w-[375px]">
+              <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[375px]">
                 {/* Top Minimal Floating Caption */}
                 <div className="flex items-center justify-between px-1 pb-2.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[#C8FF00]">
@@ -361,7 +361,7 @@ export function LandingHero() {
                 </div>
 
                 {/* Stacked Deck Container */}
-                <div className="relative h-[420px] sm:h-[440px] w-full">
+                <div className="relative h-[385px] sm:h-[440px] w-full">
                   {/* Peeking Next Card Behind (3D Stack Depth) */}
                   <div
                     aria-hidden
@@ -580,7 +580,7 @@ export function LandingHero() {
                   sfx.pop();
                   router.push("/community");
                 }}
-                className="btn-tactile-navy inline-flex h-11 items-center gap-2 rounded-xl bg-[#0B1020] px-4 text-xs font-extrabold text-[#C8FF00] whitespace-nowrap cursor-pointer"
+                className="btn-tactile-navy inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0B1020] px-4 py-2.5 text-xs font-extrabold text-[#C8FF00] cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
                 <span>Open Thrill Wall &amp; Drop Photo →</span>
@@ -841,18 +841,18 @@ export function LandingHero() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     sfx.pop();
                     router.push("/squad");
                   }}
-                  className="btn-tactile-coral inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-sm sm:text-base font-extrabold text-white whitespace-nowrap cursor-pointer"
+                  className="btn-tactile-coral w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-5 sm:px-6 text-sm sm:text-base font-extrabold text-white cursor-pointer"
                 >
-                  <Users className="h-4.5 w-4.5" />
+                  <Users className="h-4.5 w-4.5 shrink-0" />
                   <span>Start 5-Sec Squad Room</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>
 
                 <button
@@ -873,10 +873,10 @@ export function LandingHero() {
                       window.open(handoff.destinationUrl, "_blank", "noopener,noreferrer");
                     }
                   }}
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-5 text-sm font-extrabold text-[#0B1020] hover:bg-[#B5E800] whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-5 text-sm font-extrabold text-[#0B1020] hover:bg-[#B5E800] cursor-pointer"
                 >
                   <span>Check 10% Slots on Bucketlistt</span>
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-4 w-4 shrink-0" />
                 </button>
               </div>
             </div>

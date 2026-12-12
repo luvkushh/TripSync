@@ -187,7 +187,7 @@ export function SquadPhotoVault({
         {/* Upload Card */}
         <form
           onSubmit={handleDropPhoto}
-          className="lg:col-span-7 rounded-[28px] border-2 border-[#0B1020] bg-white p-5 sm:p-6 shadow-[0_8px_0_rgba(11,16,32,0.1)] space-y-4"
+          className="lg:col-span-7 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-white p-4 sm:p-6 shadow-[0_8px_0_rgba(11,16,32,0.1)] space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -333,7 +333,7 @@ export function SquadPhotoVault({
         </form>
 
         {/* During-Trip Photo Bingo Card */}
-        <div className="lg:col-span-5 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-5 sm:p-6 text-white flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-4 sm:p-6 text-white flex flex-col justify-between space-y-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
               🎯 DURING-TRIP PHOTO BINGO

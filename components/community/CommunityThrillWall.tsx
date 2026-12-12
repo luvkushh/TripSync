@@ -212,7 +212,7 @@ export function CommunityThrillWall() {
   };
 
   return (
-    <main className="flex-1 bg-adventure-dots py-8 sm:py-10 px-4 sm:px-6">
+    <main className="flex-1 w-full overflow-x-clip bg-adventure-dots py-6 sm:py-10 px-4 sm:px-6">
       <ConfettiBurst triggerKey={confettiKey} />
 
       <div className="mx-auto max-w-6xl space-y-6">

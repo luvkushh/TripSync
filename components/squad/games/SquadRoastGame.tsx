@@ -56,7 +56,7 @@ export function SquadRoastGame({
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
       {/* Left: 3-Round Fast Voting Arena */}
-      <div className="lg:col-span-7 rounded-[30px] border-2 border-[#0B1020] bg-white p-5 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.1)]">
+      <div className="lg:col-span-7 min-w-0 rounded-[30px] border-2 border-[#0B1020] bg-white p-4 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.1)]">
         <div className="flex items-center justify-between gap-2 mb-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE7F3] border border-[#F472B6] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#0B1020]">
             😂 STEP 3 · SQUAD ROAST TITLES
@@ -190,7 +190,7 @@ export function SquadRoastGame({
       </div>
 
       {/* Right: Live Squad Roast Titles Wall */}
-      <div className="lg:col-span-5 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5 sm:p-6 space-y-4">
+      <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-4 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1020] text-[#C8FF00]">
             <Sparkles className="h-4 w-4" />
