@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ColdFeet by TripSync — Built for Bucketlistt",
+  title: "TripSync — Built for Bucketlistt",
   description:
     "Kill 'Kal dekhte hain' forever. Open a 5-sec private squad room, play Bucketlistt India adventure games, and lock live slots with 10% today.",
   openGraph: {
-    title: "ColdFeet by TripSync — Built for Bucketlistt",
+    title: "TripSync — Built for Bucketlistt",
     description:
       "Private squad rooms, Dare ya Bail adventure swipe, Secret Budget Poker, Roast Titles & 10% Bucketlistt Boarding Passes.",
     type: "website",

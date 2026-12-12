@@ -1,24 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Bot,
+  Camera,
   Check,
+  ChevronDown,
   Copy,
   Crown,
-  Dices,
   Flame,
-  Lock,
   MessageCircle,
   Send,
-  ShieldCheck,
-  Ticket,
+  ShieldQuestion,
   Users,
-  Wallet,
 } from "lucide-react";
 import { CONFESSION_PRESETS, QUICK_REACTIONS } from "@/data/squadGames";
+import { trackEvent } from "@/lib/analytics/client";
 import { sfx } from "@/lib/sound/sfx";
 import type { ComputedSquadSummary, SquadGameId, SquadMember, SquadRoom } from "@/types/squad";
 
@@ -33,47 +32,53 @@ interface SquadLobbyViewProps {
   addingDemo: boolean;
 }
 
-const STEP_CARDS: {
+const GUIDED_CARDS: {
   id: SquadGameId;
-  step: string;
+  emoji: string;
   title: string;
   subtitle: string;
-  icon: React.ComponentType<{ className?: string }>;
+  badge: string;
+  bg: string;
 }[] = [
   {
     id: "swipe",
-    step: "STEP 01",
-    title: "Dare ya Bail",
-    subtitle: "Swipe real Bucketlistt adventures independently & unlock Safe-Mode backups.",
-    icon: Flame,
+    emoji: "🪂",
+    title: "Dare ya Bail?",
+    subtitle: "20s swipe + 3s POV drop hold",
+    badge: "STEP 1",
+    bg: "bg-[#DCFCE7] border-[#4ADE80]",
   },
   {
     id: "budget",
-    step: "STEP 02",
-    title: "Secret Budget Poker",
-    subtitle: "Hidden budget cards reveal only the safe group spend & 10% lock zone.",
-    icon: Wallet,
+    emoji: "🃏",
+    title: "Budget Poker",
+    subtitle: "Secret budget + 10% Lock perk",
+    badge: "STEP 2",
+    bg: "bg-[#FEF3C7] border-[#FACC15]",
   },
   {
-    id: "shield",
-    step: "STEP 03",
-    title: "Cold Feet Shield",
-    subtitle: "Flag fears or safety questions anonymously — zero names shown.",
-    icon: ShieldCheck,
-  },
-  {
-    id: "wheel",
-    step: "STEP 04",
-    title: "Tie-Breaker Wheel",
-    subtitle: "Neck-and-neck between two adventures? One spin settles it cleanly.",
-    icon: Dices,
+    id: "roast",
+    emoji: "😂",
+    title: "Roast Titles",
+    subtitle: "3 hilarious 15s squad votes",
+    badge: "STEP 3",
+    bg: "bg-[#FCE7F3] border-[#F472B6]",
   },
   {
     id: "pass",
-    step: "FINALE",
-    title: "Squad Adventure Pass",
-    subtitle: "Weekend overlap heatmap, Pinky Promise & official Bucketlistt handoff.",
-    icon: Ticket,
+    emoji: "🎫",
+    title: "Boarding Pass",
+    subtitle: "Download PNG + 10% Slots CTA",
+    badge: "FINALE",
+    bg: "bg-[#FFE6DC] border-[#F24822]",
+  },
+  {
+    id: "vault",
+    emoji: "📸",
+    title: "Trip Dump Vault",
+    subtitle: "All squad photos in 1 place!",
+    badge: "MEMORIES",
+    bg: "bg-[#DBEAFE] border-[#60A5FA]",
   },
 ];
 
@@ -89,6 +94,7 @@ export function SquadLobbyView({
 }: SquadLobbyViewProps) {
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showConfessionBox, setShowConfessionBox] = useState(false);
   const [confessionText, setConfessionText] = useState("");
   const [confessionSent, setConfessionSent] = useState(false);
 
@@ -119,7 +125,7 @@ export function SquadLobbyView({
 
   const handleWhatsAppShare = () => {
     sfx.pop();
-    const text = `Join our private TripSync adventure room "${room.name}"!\n\nRoom Code: ${room.code}\nMatch adventures, find our safe budget & lock a weekend: ${shareUrl}`;
+    const text = `🏔️ Join our private TripSync squad room "${room.name}"!\n\nRoom Code: ${room.code}\nPlay 60-sec Bucketlistt games & lock our 10% slots: ${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
@@ -127,6 +133,16 @@ export function SquadLobbyView({
     e.preventDefault();
     if (!confessionText.trim()) return;
     sfx.pop();
+    const lower = confessionText.toLowerCase();
+    const inferredReason =
+      lower.includes("money") || lower.includes("budget") || lower.includes("cash") || lower.includes("₹")
+        ? "Budget"
+        : lower.includes("date") || lower.includes("leave") || lower.includes("weekend") || lower.includes("time")
+          ? "Dates"
+          : "Fear";
+    void trackEvent("hesitation_logged", {
+      properties: { reason: inferredReason, source: "confession_box", room_code: room.code },
+    });
     await onSendConfession(confessionText.trim());
     setConfessionText("");
     setConfessionSent(true);
@@ -136,31 +152,30 @@ export function SquadLobbyView({
   const hasDemoFriends = room.members.some((m) => m.isDemo);
 
   return (
-    <div className="space-y-6">
-      {/* Top Invite & Roster Row */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-[28px] bg-[#070B14] p-6 sm:p-7 text-white shadow-xl border border-white/10">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-5">
+      {/* Top Invite & 1-Tap Launch Card */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-7 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-5 sm:p-6 text-white shadow-[0_8px_0_rgba(11,16,32,0.14)] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-                <Lock className="h-3 w-3" />
-                Private Squad Lobby
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
+                🔒 Private Squad Room
               </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-2.5 leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
                 {room.name}
-              </h1>
+              </h2>
             </div>
 
             <button
               type="button"
               onClick={handleCopyCode}
-              className="flex items-center gap-2.5 rounded-2xl bg-[#C8FF00] px-4 py-2.5 text-[#070B14] hover:bg-[#B5E800] transition-colors cursor-pointer"
+              className="flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-3.5 py-2 text-[#0B1020] hover:bg-[#B5E800] transition-colors cursor-pointer"
             >
               <div className="text-left">
                 <p className="font-mono text-[9px] font-bold uppercase tracking-widest opacity-70">
-                  ROOM CODE
+                  CODE
                 </p>
-                <p className="font-mono text-xl font-extrabold tracking-widest leading-none">
+                <p className="font-mono text-lg font-extrabold tracking-widest leading-none">
                   {room.code}
                 </p>
               </div>
@@ -168,27 +183,38 @@ export function SquadLobbyView({
             </button>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          {/* Primary Obvious Next Action — Zero Confusion */}
+          <button
+            type="button"
+            onClick={() => {
+              sfx.pop();
+              onSelectGame("swipe");
+            }}
+            className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
+          >
+            <Flame className="h-5 w-5 text-[#C8FF00]" />
+            <span>Start 60-Sec Squad Game (Step 1)</span>
+            <ArrowRight className="h-5 w-5" />
+          </button>
+
+          {/* Compact Share + Solo Demo Row */}
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-[#070B14] hover:brightness-95 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3.5 py-2 text-xs font-extrabold text-[#0B1020] hover:brightness-95 transition-all cursor-pointer"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>Invite on WhatsApp</span>
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>WhatsApp Invite</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
             >
-              {copiedLink ? (
-                <Check className="h-3.5 w-3.5 text-[#C8FF00]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              <span>{copiedLink ? "Link Copied!" : "Copy Invite Link"}</span>
+              {copiedLink ? <Check className="h-3.5 w-3.5 text-[#C8FF00]" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copiedLink ? "Copied!" : "Copy Link"}</span>
             </button>
 
             {!hasDemoFriends && (
@@ -199,87 +225,88 @@ export function SquadLobbyView({
                   sfx.win();
                   void onAddDemoSquad();
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-4 py-2.5 text-xs font-bold text-[#C8FF00] hover:bg-[#C8FF00]/20 transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/50 bg-[#C8FF00]/15 px-3.5 py-2 text-xs font-extrabold text-[#C8FF00] hover:bg-[#C8FF00]/25 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Bot className="h-4 w-4" />
-                <span>{addingDemo ? "Adding..." : "Testing Solo? Add 3 Demo Friends"}</span>
+                <Bot className="h-3.5 w-3.5" />
+                <span>{addingDemo ? "Adding..." : "Testing Solo? +3 Demo Friends"}</span>
               </button>
             )}
           </div>
 
-          {/* Quick Reactions */}
-          <div className="mt-6 pt-5 border-t border-white/10">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/50 mb-2.5">
-              Nudge the squad:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_REACTIONS.map((rx) => (
-                <button
-                  key={rx.emoji}
-                  type="button"
-                  onClick={() => {
-                    sfx.poke();
-                    void onSendReaction(rx.emoji, `${currentMember.name}: ${rx.message}`);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] border border-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
-                >
-                  <span>{rx.emoji}</span>
-                  <span className="hidden sm:inline">{rx.message}</span>
-                </button>
-              ))}
-            </div>
+          {/* Quick Emoji Pokes */}
+          <div className="pt-3 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/50 shrink-0 mr-1">
+              Poke:
+            </span>
+            {QUICK_REACTIONS.map((rx) => (
+              <button
+                key={rx.emoji}
+                type="button"
+                onClick={() => {
+                  sfx.poke();
+                  void onSendReaction(rx.emoji, `${currentMember.name}: ${rx.message}`);
+                }}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer"
+              >
+                <span>{rx.emoji}</span>
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Squad Roster */}
-        <div className="lg:col-span-5 rounded-[28px] border border-[#E5E1D8] bg-white p-6 flex flex-col justify-between shadow-xs">
+        <div className="lg:col-span-5 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#0F172A]" />
-                <h2 className="font-display text-base font-extrabold text-[#0F172A]">
-                  In The Room ({room.members.length})
-                </h2>
+                <Users className="h-4 w-4 text-[#0B1020]" />
+                <h3 className="font-display text-base font-extrabold text-[#0B1020]">
+                  Squad ({room.members.length})
+                </h3>
               </div>
-              {summary.committedCount > 0 && (
-                <span className="rounded-full bg-[#C8FF00] px-2.5 py-1 text-[11px] font-bold text-[#070B14]">
-                  {summary.committedCount}/{room.members.length} Locked In
-                </span>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.pop();
+                  onSelectGame("vault");
+                }}
+                className="inline-flex items-center gap-1 rounded-full bg-[#DBEAFE] px-2.5 py-1 text-[11px] font-extrabold text-[#0B1020] hover:brightness-95 cursor-pointer"
+              >
+                <Camera className="h-3 w-3" />
+                <span>Trip Dump</span>
+              </button>
             </div>
 
-            <div className="space-y-2 max-h-[215px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1">
               {room.members.map((member) => {
                 const isMe = member.id === currentMember.id;
                 return (
                   <div
                     key={member.id}
                     className={`flex items-center justify-between rounded-2xl border p-2.5 ${
-                      isMe ? "border-[#0B1221]/30 bg-[#F8F7F4]" : "border-[#E5E1D8] bg-white"
+                      isMe ? "border-[#0B1020] bg-[#FAF9F6]" : "border-[#E6E1D6] bg-white"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
                         style={{ backgroundColor: member.color }}
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0B1020]/15 text-lg"
                       >
                         {member.avatar}
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="text-sm font-bold text-[#0F172A] truncate">
+                          <p className="text-sm font-extrabold text-[#0B1020] truncate">
                             {member.name}
                           </p>
                           {isMe && (
-                            <span className="rounded-md bg-[#0B1221] px-1.5 py-0.5 text-[9px] font-bold text-[#C8FF00]">
+                            <span className="rounded bg-[#0B1020] px-1.5 py-0.5 text-[9px] font-bold text-[#C8FF00]">
                               YOU
                             </span>
                           )}
-                          {member.isHost && (
-                            <Crown className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                          )}
+                          {member.isHost && <Crown className="h-3.5 w-3.5 text-amber-500 shrink-0" />}
                           {member.isDemo && (
-                            <span className="rounded-md bg-[#EFECE6] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#525B6D]">
+                            <span className="rounded bg-[#F0EDE5] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#525B6D]">
                               DEMO
                             </span>
                           )}
@@ -289,11 +316,11 @@ export function SquadLobbyView({
                     </div>
 
                     {member.committedAt ? (
-                      <span className="rounded-full bg-[#0B1221] px-2.5 py-1 text-[10px] font-bold text-[#C8FF00]">
-                        IN
+                      <span className="rounded-full bg-[#C8FF00] px-2 py-0.5 text-[10px] font-extrabold text-[#0B1020]">
+                        🤙 IN
                       </span>
                     ) : (
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-100 mr-1.5" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-100 mr-1" />
                     )}
                   </div>
                 );
@@ -301,157 +328,141 @@ export function SquadLobbyView({
             </div>
           </div>
 
-          <div className="mt-4 pt-3.5 border-t border-[#E5E1D8] flex items-center justify-between text-xs">
-            <span className="font-medium text-[#525B6D]">Current Top Adventure</span>
-            <span className="font-bold text-[#0F172A]">{summary.winningAdventure.name}</span>
+          <div className="mt-3.5 pt-3 border-t border-[#E6E1D6] flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-[#525B6D]">Leading Pick:</span>
+            <span className="font-extrabold text-[#0B1020] truncate">
+              {summary.winningAdventure.emoji} {summary.winningAdventure.name}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Sleek Step Cards Grid (Editorial, not pastel cartoon boxes) */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="font-display text-xl font-extrabold text-[#0F172A]">
-              Decision Room Steps
-            </h2>
-            <p className="text-xs text-[#525B6D] mt-0.5">
-              Jump into any step — every response updates your Squad Adventure Pass live.
-            </p>
-          </div>
-          <button
+      {/* Quick Guided Steps Strip */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {GUIDED_CARDS.map((card) => (
+          <motion.button
+            key={card.id}
             type="button"
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => {
               sfx.pop();
-              onSelectGame("swipe");
+              onSelectGame(card.id);
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#0B1221] px-4 py-2.5 text-xs font-bold text-[#C8FF00] hover:bg-[#162244] cursor-pointer"
+            className={`text-left rounded-3xl border-2 p-4 transition-shadow hover:shadow-md cursor-pointer ${card.bg}`}
           >
-            <span>Start Step 01</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {STEP_CARDS.map((card, i) => {
-            const Icon = card.icon;
-            return (
-              <motion.button
-                key={card.id}
-                type="button"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04 }}
-                whileHover={{ y: -3 }}
-                onClick={() => {
-                  sfx.pop();
-                  onSelectGame(card.id);
-                }}
-                className="group text-left rounded-3xl border border-[#E5E1D8] bg-white p-5 hover:border-[#0B1221] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1221] text-[#C8FF00] group-hover:scale-105 transition-transform">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525B6D]">
-                      {card.step}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-base font-extrabold text-[#0F172A]">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-[#525B6D] mt-1.5 leading-relaxed">{card.subtitle}</p>
-                </div>
-
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0F172A] group-hover:text-[#FF4D2A] transition-colors">
-                  <span>Open</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-2xl">{card.emoji}</span>
+              <span className="rounded-full bg-[#0B1020] px-2 py-0.5 font-mono text-[9px] font-bold text-[#C8FF00]">
+                {card.badge}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-extrabold text-[#0B1020]">{card.title}</h4>
+            <p className="text-[11px] text-[#121726]/75 mt-0.5 leading-snug">{card.subtitle}</p>
+          </motion.button>
+        ))}
       </div>
 
-      {/* Anonymous Blocker Note Box */}
-      <div className="rounded-[28px] border border-[#E5E1D8] bg-white p-6">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1221] text-[#C8FF00]">
-                <Lock className="h-4 w-4" />
-              </span>
-              <div>
-                <h3 className="font-display text-base font-extrabold text-[#0F172A]">
-                  Anonymous Blocker Drop
-                </h3>
-                <p className="text-xs text-[#525B6D]">
-                  Something holding you back? Drop a quick anonymous note — nobody sees your name.
-                </p>
-              </div>
-            </div>
-
-            <form onSubmit={handleConfessSubmit} className="flex gap-2">
-              <input
-                type="text"
-                value={confessionText}
-                onChange={(e) => setConfessionText(e.target.value)}
-                maxLength={140}
-                placeholder="Type an anonymous worry or constraint..."
-                className="flex-1 rounded-xl border border-[#E5E1D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#8A92A3] focus:border-[#0B1221] focus:bg-white focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1221] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#162244] cursor-pointer shrink-0"
-              >
-                <Send className="h-3.5 w-3.5 text-[#C8FF00]" />
-                <span>{confessionSent ? "Dropped!" : "Drop"}</span>
-              </button>
-            </form>
-
-            <div className="flex flex-wrap gap-1.5">
-              {CONFESSION_PRESETS.map((preset) => (
-                <button
-                  key={preset.text}
-                  type="button"
-                  onClick={() => {
-                    sfx.pop();
-                    void onSendConfession(preset.text);
-                    setConfessionSent(true);
-                    setTimeout(() => setConfessionSent(false), 1800);
-                  }}
-                  className="rounded-full bg-[#F8F7F4] border border-[#E5E1D8] px-3 py-1 text-[11px] font-semibold text-[#525B6D] hover:border-[#0B1221] hover:text-[#0F172A] transition-colors cursor-pointer"
-                >
-                  + {preset.text}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 rounded-2xl bg-[#F8F7F4] p-4 border border-[#E5E1D8]">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525B6D] mb-2">
-              Anonymous Notes ({room.anonymousConfessions.length})
-            </p>
-            {room.anonymousConfessions.length === 0 ? (
-              <p className="text-xs text-[#525B6D]">
-                No anonymous blockers dropped yet. Tap a quick chip on the left if something is on
-                your mind.
+      {/* Collapsible Anonymous Cold Feet Confession Drawer (Zero Mobile Clutter!) */}
+      <div className="rounded-3xl border border-[#E6E1D6] bg-white overflow-hidden">
+        <button
+          type="button"
+          onClick={() => {
+            sfx.pop();
+            setShowConfessionBox((v) => !v);
+          }}
+          className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B1020] text-[#C8FF00]">
+              <ShieldQuestion className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="font-display text-sm font-extrabold text-[#0B1020]">
+                Scared of heights or tight on cash? Drop an anonymous note 🫣
               </p>
-            ) : (
-              <ul className="space-y-2 max-h-32 overflow-y-auto">
-                {room.anonymousConfessions.map((item) => (
-                  <li
-                    key={item.id}
-                    className="rounded-xl bg-white border border-[#E5E1D8] px-3 py-2 text-xs font-semibold text-[#0F172A]"
-                  >
-                    &ldquo;{item.text}&rdquo;
-                  </li>
-                ))}
-              </ul>
-            )}
+              <p className="text-[11px] text-[#525B6D]">
+                {room.anonymousConfessions.length > 0
+                  ? `${room.anonymousConfessions.length} secret note(s) in this room`
+                  : "Optional — nobody ever sees your name"}
+              </p>
+            </div>
           </div>
-        </div>
+          <ChevronDown
+            className={`h-4 w-4 text-[#525B6D] transition-transform ${
+              showConfessionBox ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        <AnimatePresence>
+          {showConfessionBox && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden border-t border-[#E6E1D6]"
+            >
+              <div className="p-5 space-y-3 bg-[#FAF9F6]/60">
+                <form onSubmit={handleConfessSubmit} className="flex gap-2">
+                  <input
+                    type="text"
+                    value={confessionText}
+                    onChange={(e) => setConfessionText(e.target.value)}
+                    maxLength={140}
+                    placeholder="Drop an anonymous worry..."
+                    className="flex-1 rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1020] focus:border-[#0B1020] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1020] px-4 py-2.5 text-xs font-extrabold text-[#C8FF00] cursor-pointer shrink-0"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>{confessionSent ? "Dropped!" : "Send"}</span>
+                  </button>
+                </form>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {CONFESSION_PRESETS.map((preset) => (
+                    <button
+                      key={preset.text}
+                      type="button"
+                      onClick={() => {
+                        sfx.pop();
+                        void trackEvent("hesitation_logged", {
+                          properties: {
+                            reason: preset.reason,
+                            source: "confession_preset",
+                            room_code: room.code,
+                          },
+                        });
+                        void onSendConfession(preset.text);
+                        setConfessionSent(true);
+                        setTimeout(() => setConfessionSent(false), 1800);
+                      }}
+                      className="rounded-full bg-white border border-[#E6E1D6] px-2.5 py-1 text-[11px] font-semibold text-[#525B6D] hover:border-[#0B1020] hover:text-[#0B1020] cursor-pointer"
+                    >
+                      + {preset.text}
+                    </button>
+                  ))}
+                </div>
+
+                {room.anonymousConfessions.length > 0 && (
+                  <div className="space-y-1.5 pt-2">
+                    {room.anonymousConfessions.map((item) => (
+                      <div
+                        key={item.id}
+                        className="rounded-xl bg-white border border-[#E6E1D6] px-3 py-2 text-xs font-semibold text-[#0B1020]"
+                      >
+                        🤫 &ldquo;{item.text}&rdquo;
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

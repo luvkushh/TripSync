@@ -5,8 +5,8 @@ import { SAMPLE_EXPERIENCES } from "@/data/experiences";
 import {
   AVATAR_PRESETS,
   BUDGET_TIERS,
-  COMFORT_GUARDRAILS,
   DEMO_SQUAD_BOTS,
+  ROAST_PROMPTS,
   WEEKEND_OPTIONS,
 } from "@/data/squadGames";
 import type {
@@ -28,13 +28,22 @@ const globalForSquadDb = globalThis as unknown as {
 };
 
 function normalizeRoom(raw: Partial<SquadRoom> & { code: string }): SquadRoom {
-  const activeGame =
-    raw.activeGame === ("roast" as unknown as SquadGameId)
-      ? "shield"
-      : (raw.activeGame ?? "lobby");
+  const validGames: SquadGameId[] = [
+    "lobby",
+    "swipe",
+    "budget",
+    "roast",
+    "wheel",
+    "pass",
+    "vault",
+  ];
+  const activeGame = validGames.includes(raw.activeGame as SquadGameId)
+    ? (raw.activeGame as SquadGameId)
+    : "lobby";
+
   return {
     code: raw.code,
-    name: raw.name ?? "Squad Adventure",
+    name: raw.name ?? "Rishikesh Full Send",
     createdAt: raw.createdAt ?? new Date().toISOString(),
     updatedAt: raw.updatedAt ?? new Date().toISOString(),
     activeGame,
@@ -42,7 +51,7 @@ function normalizeRoom(raw: Partial<SquadRoom> & { code: string }): SquadRoom {
     swipes: raw.swipes ?? {},
     budgets: raw.budgets ?? {},
     budgetRevealed: Boolean(raw.budgetRevealed),
-    comfortSignals: raw.comfortSignals ?? {},
+    roasts: raw.roasts ?? {},
     weekends: raw.weekends ?? {},
     lastSpin: raw.lastSpin ?? null,
     reactions: raw.reactions ?? [],
@@ -135,7 +144,7 @@ export function createSquadRoom(input: {
 
   const room: SquadRoom = {
     code,
-    name: input.tripName.trim().slice(0, 48) || "Squad Adventure",
+    name: input.tripName.trim().slice(0, 48) || "Rishikesh Full Send",
     createdAt: now,
     updatedAt: now,
     activeGame: "lobby",
@@ -143,7 +152,7 @@ export function createSquadRoom(input: {
     swipes: {},
     budgets: {},
     budgetRevealed: false,
-    comfortSignals: {},
+    roasts: {},
     weekends: {},
     lastSpin: null,
     reactions: [
@@ -215,13 +224,8 @@ export function addDemoFriendsToRoom(code: string): SquadRoom | null {
   if (existingDemoCount >= 3) return room;
 
   const now = new Date().toISOString();
-  const swipePool: SwipeChoice[] = ["send", "dream", "send", "maybe", "send", "bail"];
+  const swipePool: SwipeChoice[] = ["send", "dream", "send", "bail", "send", "dream"];
   const budgetPool: BudgetTierId[] = ["sweet", "splurge", "sweet"];
-  const comfortSeeds: string[][] = [
-    ["need-operator-safety", "beginner-only"],
-    ["zero-cold-feet"],
-    ["need-operator-safety", "heights-nervous"],
-  ];
 
   DEMO_SQUAD_BOTS.forEach((bot, idx) => {
     if (room.members.some((m) => m.name === bot.name && m.isDemo)) return;
@@ -245,7 +249,7 @@ export function addDemoFriendsToRoom(code: string): SquadRoom | null {
           ? idx === 0
             ? "dream"
             : "send"
-          : exp.id === "tehri-paragliding-jetski"
+          : exp.id === "rishikesh-bungee"
             ? idx === 1
               ? "dream"
               : "send"
@@ -254,8 +258,6 @@ export function addDemoFriendsToRoom(code: string): SquadRoom | null {
     });
 
     room.budgets[botMember.id] = budgetPool[idx % budgetPool.length];
-    room.comfortSignals[botMember.id] = comfortSeeds[idx % comfortSeeds.length];
-
     room.weekends[botMember.id] =
       idx === 0
         ? [WEEKEND_OPTIONS[1].id, WEEKEND_OPTIONS[3].id]
@@ -263,6 +265,17 @@ export function addDemoFriendsToRoom(code: string): SquadRoom | null {
           ? [WEEKEND_OPTIONS[1].id, WEEKEND_OPTIONS[2].id, WEEKEND_OPTIONS[3].id]
           : [WEEKEND_OPTIONS[1].id, WEEKEND_OPTIONS[4].id];
   });
+
+  const allMembers = room.members;
+  for (const bot of allMembers.filter((m) => m.isDemo)) {
+    ROAST_PROMPTS.forEach((prompt, pIdx) => {
+      if (!room.roasts[prompt.id]) room.roasts[prompt.id] = {};
+      if (!room.roasts[prompt.id][bot.id]) {
+        const target = allMembers[(pIdx + allMembers.indexOf(bot) + 1) % allMembers.length];
+        room.roasts[prompt.id][bot.id] = target.id;
+      }
+    });
+  }
 
   room.reactions.push({
     id: crypto.randomUUID(),
@@ -331,30 +344,15 @@ export function setBudgetRevealed(code: string, revealed: boolean): SquadRoom | 
   });
 }
 
-export function toggleComfortSignal(
+export function recordRoastVote(
   code: string,
-  memberId: string,
-  signalId: string
+  promptId: string,
+  voterId: string,
+  targetId: string
 ): SquadRoom | null {
   return updateSquadRoom(code, (room) => {
-    if (!COMFORT_GUARDRAILS.some((g) => g.id === signalId)) return;
-    const current = new Set(room.comfortSignals[memberId] ?? []);
-    if (signalId === "zero-cold-feet") {
-      if (current.has("zero-cold-feet")) {
-        current.delete("zero-cold-feet");
-      } else {
-        current.clear();
-        current.add("zero-cold-feet");
-      }
-    } else {
-      current.delete("zero-cold-feet");
-      if (current.has(signalId)) {
-        current.delete(signalId);
-      } else {
-        current.add(signalId);
-      }
-    }
-    room.comfortSignals[memberId] = Array.from(current);
+    if (!room.roasts[promptId]) room.roasts[promptId] = {};
+    room.roasts[promptId][voterId] = targetId;
   });
 }
 
@@ -413,7 +411,7 @@ export function markMemberCommitted(code: string, memberId: string): SquadRoom |
       fromMemberId: member.id,
       fromName: member.name,
       emoji: "🤙",
-      message: `${member.name} locked in! No backing out!`,
+      message: `${member.name} locked the Pinky Promise!`,
       createdAt: new Date().toISOString(),
     });
     room.reactions = room.reactions.slice(-20);

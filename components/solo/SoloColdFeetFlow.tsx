@@ -69,7 +69,7 @@ const EXCUSES: ExcuseCard[] = [
     bg: "bg-[#DBEAFE] border-[#60A5FA]",
     comebackTitle: "EXCUSE DESTROYED 💥 — Roast Them Live!",
     comebackBody:
-      "Unhe 5-sec ColdFeet Squad Room bhejo. Jo bail karega uske naam ke aage Boarding Pass pe ''Kal Dekhte Hain' Champion' chhap jayega!",
+      "Unhe 5-sec TripSync Squad Room bhejo. Jo bail karega uske naam ke aage Boarding Pass pe ''Kal Dekhte Hain' Champion' chhap jayega!",
     recommendedSafeId: "tehri-paragliding-jetski",
   },
   {
@@ -470,7 +470,7 @@ export function SoloColdFeetFlow() {
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1020]/85 border border-white/15 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#C8FF00]">
                     <Sparkles className="h-3 w-3" />
-                    COLDFEET COURAGE CARD
+                    TRIPSYNC COURAGE CARD
                   </span>
                   <span className="rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-xs font-extrabold text-[#0B1020]">
                     {courageScore}% NERVE

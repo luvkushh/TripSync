@@ -4,10 +4,10 @@ import { LandingHero } from "@/components/landing/LandingHero";
 
 export default function HomePage() {
   return (
-    <>
-      <AppHeader dark />
+    <div className="min-h-dvh flex flex-col">
+      <AppHeader />
       <LandingHero />
       <AppFooter />
-    </>
+    </div>
   );
 }

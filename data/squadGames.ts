@@ -10,7 +10,7 @@ export const AVATAR_PRESETS: AvatarPreset[] = [
   { emoji: "🦊", vibeTitle: "Ride-or-Die", color: "#FFE6C7" },
   { emoji: "🪂", vibeTitle: "Full Sender", color: "#DCFCE7" },
   { emoji: "🐢", vibeTitle: "Safe-Mode", color: "#DBEAFE" },
-  { emoji: "💸", vibeTitle: "Budget Hawk", color: "#FEF3C7" },
+  { emoji: "💸", vibeTitle: "Splitwise CA", color: "#FEF3C7" },
   { emoji: "📸", vibeTitle: "Camera Crew", color: "#FCE7F3" },
   { emoji: "🌊", vibeTitle: "Rapid Hunter", color: "#CFFAFE" },
   { emoji: "🐯", vibeTitle: "Safari Scout", color: "#FEE2E2" },
@@ -18,18 +18,16 @@ export const AVATAR_PRESETS: AvatarPreset[] = [
 ];
 
 export const TRIP_NAME_PRESETS = [
-  "Rishikesh Full Send",
-  "No More Kal Dekhte Hain",
-  "Uttarakhand Adrenaline Crew",
-  "Jaipur Sunrise Squad",
+  "Rishikesh Full Send 🌊",
+  "No More 'Kal Dekhte Hain' ⚡",
+  "Uttarakhand Weekend Crew 🏔️",
+  "Jaipur Sunrise Squad 🎈",
 ];
 
 export interface AdventurePlayMeta {
   emoji: string;
   vibeTag: string;
-  region: string;
-  coordinates: string;
-  thrillLevel: number; // 1 to 5
+  thrillLevel: number;
   isHighThrill: boolean;
   isSafeMode: boolean;
   durationHint: string;
@@ -39,166 +37,92 @@ export interface AdventurePlayMeta {
   povActionLabel: string;
   povFeelMessage: string;
   safeModeBackupId: string;
-  typicalColdFeet: string[];
-  officialChecks: string[];
 }
 
 export const ADVENTURE_PLAY_META: Record<string, AdventurePlayMeta> = {
   "rishikesh-bungee": {
     emoji: "⚡",
     vibeTag: "83m Freefall",
-    region: "Uttarakhand",
-    coordinates: "30.1033° N, 78.2948° E",
     thrillLevel: 5,
     isHighThrill: true,
     isSafeMode: false,
-    durationHint: "Half-Day Slot",
+    durationHint: "Half Day",
     locationVibe: "Mohanchatti, Rishikesh",
-    darePrompt: "Step onto the 83m Himalayan cantilever platform and leap on 3… 2… 1?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Feel the 83m Edge",
-    povFeelMessage: "Heartbeat at 140 BPM… Himalayan gorge below… wind rushing past!",
+    darePrompt: "Step onto the 83m edge & jump on 3… 2… 1?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
+    povActionLabel: "Hold 3s to Feel the 83m Drop",
+    povFeelMessage: "💓 148 BPM… Wind rushing past… YOU SURVIVED THE 83M JUMP!",
     safeModeBackupId: "rishikesh-rafting",
-    typicalColdFeet: [
-      "Fear of stepping off an 83m edge in front of friends",
-      "Unsure about published weight, age, or medical prerequisites",
-      "Paying full amount before everyone commits to a weekend",
-    ],
-    officialChecks: [
-      "Verify official weight, minimum age, and health rules on Bucketlistt",
-      "Check slot reporting time and whether video add-ons are separate",
-      "Review operator cancellation & weather rescheduling terms",
-    ],
   },
   "rishikesh-rafting": {
     emoji: "🚣",
     vibeTag: "Squad Chaos",
-    region: "Uttarakhand",
-    coordinates: "30.1361° N, 78.3895° E",
     thrillLevel: 3,
     isHighThrill: false,
     isSafeMode: true,
-    durationHint: "3–4 Hr River Run",
-    locationVibe: "Shivpuri to NIM Beach, Rishikesh",
-    darePrompt: "Paddle 16km of Grade II–III Ganga rapids with the whole crew?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Hit Roller Coaster Rapid",
-    povFeelMessage: "Glacial Ganga splash straight over the bow — whole raft shouting in sync!",
+    durationHint: "3–4 Hours",
+    locationVibe: "Shivpuri, Rishikesh",
+    darePrompt: "16km Ganga rapids, cliff splash & Maggi break?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
+    povActionLabel: "Hold 3s to Hit the Rapid",
+    povFeelMessage: "🌊 Cold Ganga splash straight to the face — whole raft roaring!",
     safeModeBackupId: "jim-corbett-safari",
-    typicalColdFeet: [
-      "One or two friends in the group are not confident swimmers",
-      "Unsure which river stretch (9km vs 16km) fits beginners best",
-      "Seasonal monsoon closure windows & morning batch timings",
-    ],
-    officialChecks: [
-      "Confirm non-swimmer guidelines and buoyancy gear policy on Bucketlistt",
-      "Check exact start point (Shivpuri) and wet-gear / locker availability",
-      "Verify open operating months and official age eligibility",
-    ],
   },
   "tehri-paragliding-jetski": {
     emoji: "🪁",
     vibeTag: "Air + Water Combo",
-    region: "Uttarakhand",
-    coordinates: "30.3782° N, 78.4803° E",
     thrillLevel: 4,
     isHighThrill: true,
     isSafeMode: false,
-    durationHint: "Half-Day Combo",
+    durationHint: "Weekend Trip",
     locationVibe: "Tehri Lake, Uttarakhand",
-    darePrompt: "Launch tandem above emerald Tehri Lake, then rip across the water on a Jet Ski?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Launch Above Tehri",
-    povFeelMessage: "Feet lift off the hillside — emerald reservoir stretching for kilometers below!",
+    darePrompt: "Glide over emerald Tehri Lake & rip a Jet Ski?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
+    povActionLabel: "Hold 3s to Launch Off Ridge",
+    povFeelMessage: "🌬️ Feet off the ground! Emerald Tehri Lake shimmering below!",
     safeModeBackupId: "jaipur-hot-air-balloon",
-    typicalColdFeet: [
-      "Nervous about takeoff run & wind stability during tandem flight",
-      "Not everyone wants both air & water activities in one day",
-      "Wind-dependent slot delays if arriving late in the afternoon",
-    ],
-    officialChecks: [
-      "Review tandem pilot certification and weight limits on Bucketlistt",
-      "Check weather/wind contingency rules for paragliding slots",
-      "Confirm life-jacket & water-sport briefing inclusions",
-    ],
   },
   "mussoorie-zipline-skywalk": {
     emoji: "🏔️",
     vibeTag: "Valley Thrill",
-    region: "Uttarakhand",
-    coordinates: "30.4598° N, 78.0644° E",
     thrillLevel: 4,
     isHighThrill: true,
     isSafeMode: false,
-    durationHint: "2–3 Hr Session",
+    durationHint: "2–3 Hours",
     locationVibe: "Mussoorie Hills",
-    darePrompt: "Zip across misty Himalayan pine valleys and cross the suspended Skywalk?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Feel the Valley Zip",
-    povFeelMessage: "Harness clipped in — gliding smoothly above misty Himalayan deodar pines!",
+    darePrompt: "Fly across misty pine valleys on the Skywalk?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
+    povActionLabel: "Hold 3s to Feel the Zip Rush",
+    povFeelMessage: "⚡ Harness locked — zipping 60 km/h above the Mussoorie clouds!",
     safeModeBackupId: "jim-corbett-safari",
-    typicalColdFeet: [
-      "Uncertain how intense the height feels compared to bungee",
-      "Friends splitting between thrill-seekers and watchers",
-      "Footwear, harness weight limits, and weekend queue wait times",
-    ],
-    officialChecks: [
-      "Check published harness weight/height requirements on Bucketlistt",
-      "Verify required footwear and weather operating conditions",
-      "Confirm whether Skywalk & Zipline are bundled or booked separately",
-    ],
   },
   "jim-corbett-safari": {
     emoji: "🐯",
     vibeTag: "Safe-Mode Classic",
-    region: "Uttarakhand",
-    coordinates: "29.5300° N, 78.7747° E",
     thrillLevel: 2,
     isHighThrill: false,
     isSafeMode: true,
-    durationHint: "3–4 Hr Safari Zone",
+    durationHint: "Half Day",
     locationVibe: "Jim Corbett, Uttarakhand",
-    darePrompt: "Roll into misty sal forests in an open 4x4 Gypsy with zero height stress?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Enter the Forest Zone",
-    povFeelMessage: "Golden dawn light cutting through sal trees — fresh pugmarks along the riverbed!",
+    darePrompt: "4x4 open Gypsy safari & tiger-spotting with the crew?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
+    povActionLabel: "Hold 3s to Enter the Jungle",
+    povFeelMessage: "🌿 Morning mist, open Gypsy roof, pugmarks on the trail — pure chill!",
     safeModeBackupId: "rishikesh-rafting",
-    typicalColdFeet: [
-      "Government safari zone permits sell out fast if the group delays",
-      "Confusing zone names (Bijrani, Jhirna, Dhikala) and ID requirements",
-      "Early-morning reporting times for dawn Gypsy batches",
-    ],
-    officialChecks: [
-      "Check permit lead-time and mandatory govt ID proof rules on Bucketlistt",
-      "Confirm morning vs afternoon zone slot availability before locking",
-      "Review Gypsy capacity (typically 6 guests) for group cost splitting",
-    ],
   },
   "jaipur-hot-air-balloon": {
     emoji: "🎈",
     vibeTag: "Sunrise Bucket List",
-    region: "Rajasthan",
-    coordinates: "26.9855° N, 75.8513° E",
     thrillLevel: 2,
     isHighThrill: false,
     isSafeMode: true,
-    durationHint: "Sunrise · 2–3 Hrs",
+    durationHint: "Sunrise · 2 Hrs",
     locationVibe: "Amber & Aravallis, Jaipur",
-    darePrompt: "Float calmly at sunrise over Jaipur's hilltop forts and Aravalli ridges?",
-    lockPriceHint: "10% slot lock · Pay rest at venue",
+    darePrompt: "Float gently over Jaipur forts at golden sunrise?",
+    lockPriceHint: "10% Lock · Pay rest at venue",
     povActionLabel: "Hold 3s for Sunrise Lift-Off",
-    povFeelMessage: "Burner roars softly — Amber Fort glowing gold in crisp dawn air below!",
+    povFeelMessage: "🔥 Burner roars… Amber Fort glowing golden underneath… 10/10 Reel!",
     safeModeBackupId: "jim-corbett-safari",
-    typicalColdFeet: [
-      "Higher per-person adventure spend than weekend water sports",
-      "5:00 AM wake-up call and wind-dependent sunrise clearance",
-      "Checking whether everyone in the squad is okay with open baskets",
-    ],
-    officialChecks: [
-      "Review official Bucketlistt weather-reschedule and refund policy",
-      "Confirm exact sunrise pickup / launch window and minimum age",
-      "Verify basket safety briefing and total per-person inclusions",
-    ],
   },
 };
 
@@ -215,126 +139,72 @@ export interface BudgetTier {
 export const BUDGET_TIERS: BudgetTier[] = [
   {
     id: "chill",
-    label: "Entry Thrill",
+    label: "Pocket Friendly",
     range: "₹1.5k – ₹3.5k",
-    lockTodayHint: "~₹150–₹350 today (10% lock)",
+    lockTodayHint: "~₹150–₹350 today (10%)",
     emoji: "🎒",
-    tagline: "16km Ganga Rafting, Mussoorie Zipline, or entry adventure slots",
+    tagline: "Rafting, Zipline & riverside Maggi vibes",
     rank: 1,
   },
   {
     id: "sweet",
-    label: "Balanced Adventure",
+    label: "Balanced Squad",
     range: "₹4k – ₹7k",
-    lockTodayHint: "~₹400–₹700 today (10% lock)",
+    lockTodayHint: "~₹400–₹700 today (10%)",
     emoji: "✨",
-    tagline: "83m Rishikesh Bungee, Tehri combo, or Jim Corbett Gypsy Safari",
+    tagline: "83m Bungee, Tehri combo or Corbett Safari",
     rank: 2,
   },
   {
     id: "splurge",
-    label: "Multi-Thrill Pass",
+    label: "Weekend Full Send",
     range: "₹8k – ₹12k",
-    lockTodayHint: "~₹800–₹1.2k today (10% lock)",
+    lockTodayHint: "~₹800–₹1.2k today (10%)",
     emoji: "🚀",
-    tagline: "Stack two adventures back-to-back plus pro action camera packages",
+    tagline: "Multi-activity weekend + stay + cafés",
     rank: 3,
   },
   {
     id: "ambani",
-    label: "Bucketlistt Signature",
+    label: "Bucketlistt VIP",
     range: "₹14k+",
-    lockTodayHint: "~₹1.4k+ today (10% lock)",
-    emoji: "🎈",
-    tagline: "Jaipur Sunrise Hot Air Balloon & signature once-in-a-lifetime drops",
+    lockTodayHint: "~₹1.4k+ today (10%)",
+    emoji: "👑",
+    tagline: "Jaipur Hot Air Balloon & zero compromises",
     rank: 4,
   },
 ];
 
-export interface ComfortGuardrail {
+export interface RoastPrompt {
   id: string;
-  emoji: string;
-  label: string;
-  sublabel: string;
-  checkAction: string;
-  relevantExperiences: string[];
+  question: string;
+  hinglishSub: string;
+  roastTitle: string;
+  roastEmoji: string;
 }
 
-export const COMFORT_GUARDRAILS: ComfortGuardrail[] = [
+/** 3 razor-sharp, 15-second Roast Title rounds */
+export const ROAST_PROMPTS: RoastPrompt[] = [
   {
-    id: "heights-nervous",
-    emoji: "🪜",
-    label: "Heights make me nervous",
-    sublabel: "Prefer water or ground-level thrills — or a Safe-Mode backup.",
-    checkAction:
-      "Consider Safe-Mode options (16km Rafting or Corbett Safari) so nobody gets left on the sidelines.",
-    relevantExperiences: ["rishikesh-bungee", "mussoorie-zipline-skywalk", "tehri-paragliding-jetski"],
+    id: "ride-or-die",
+    question: "Who's jumping off 83m Bungee first with ZERO fear?",
+    hinglishSub: "First to lock the 10% slot & hype everyone up",
+    roastTitle: "Certified Ride-or-Die",
+    roastEmoji: "🔥",
   },
   {
-    id: "not-strong-swimmer",
-    emoji: "🛟",
-    label: "Not a confident swimmer",
-    sublabel: "Want to verify official non-swimmer life-jacket rules before agreeing.",
-    checkAction:
-      "Check official non-swimmer guidelines and buoyancy gear policy directly on Bucketlistt.",
-    relevantExperiences: ["rishikesh-rafting", "tehri-paragliding-jetski"],
+    id: "kal-dekhte-hain",
+    question: "Who will say 'Kal dekhte hain' & try to bail last minute?",
+    hinglishSub: "“Bro ghar pe shaadi aa gayi” energy 💀",
+    roastTitle: "'Kal Dekhte Hain' Champion",
+    roastEmoji: "💨",
   },
   {
-    id: "need-operator-safety",
-    emoji: "📋",
-    label: "Want official safety & eligibility details first",
-    sublabel: "Need published weight, age, medical, and operator info before committing.",
-    checkAction:
-      "Consult the official Bucketlistt listing together to review operator safety docs and eligibility.",
-    relevantExperiences: [
-      "rishikesh-bungee",
-      "rishikesh-rafting",
-      "tehri-paragliding-jetski",
-      "mussoorie-zipline-skywalk",
-      "jim-corbett-safari",
-      "jaipur-hot-air-balloon",
-    ],
-  },
-  {
-    id: "beginner-only",
-    emoji: "🌱",
-    label: "First-timer — want beginner-friendly only",
-    sublabel: "No prior experience or intense stamina required.",
-    checkAction:
-      "Confirm the session is instructor-guided / tandem and verify expected physical effort.",
-    relevantExperiences: [
-      "rishikesh-bungee",
-      "rishikesh-rafting",
-      "tehri-paragliding-jetski",
-      "mussoorie-zipline-skywalk",
-      "jim-corbett-safari",
-      "jaipur-hot-air-balloon",
-    ],
-  },
-  {
-    id: "family-or-leave",
-    emoji: "🗓️",
-    label: "Need family or weekend leave sign-off",
-    sublabel: "Need clear timings and total cost before confirming at home or work.",
-    checkAction:
-      "Share the Squad Adventure Pass with weekend windows and official Bucketlistt link early.",
-    relevantExperiences: [
-      "rishikesh-bungee",
-      "rishikesh-rafting",
-      "tehri-paragliding-jetski",
-      "mussoorie-zipline-skywalk",
-      "jim-corbett-safari",
-      "jaipur-hot-air-balloon",
-    ],
-  },
-  {
-    id: "zero-cold-feet",
-    emoji: "🔥",
-    label: "Zero cold feet — ready for anything!",
-    sublabel: "Happy to back whichever adventure fits the whole squad.",
-    checkAction:
-      "Help your squad review official Bucketlistt details for anyone who still has open questions.",
-    relevantExperiences: [],
+    id: "camera-crew",
+    question: "Who'll hold everyone's phones instead of jumping?",
+    hinglishSub: "“Main tumhara cinematic Reel banaunga bro!”",
+    roastTitle: "Camera Crew Only",
+    roastEmoji: "📸",
   },
 ];
 
@@ -346,32 +216,39 @@ export interface WeekendOption {
 }
 
 export const WEEKEND_OPTIONS: WeekendOption[] = [
-  { id: "wk-1", label: "This Weekend", sublabel: "Sat–Sun · Spontaneous", tag: "ASAP" },
-  { id: "wk-2", label: "Next Weekend", sublabel: "7 days to align", tag: "Popular" },
-  { id: "wk-3", label: "In 2 Weeks", sublabel: "Easy leaves & prep" },
-  { id: "wk-4", label: "Month-End", sublabel: "Payday window", tag: "Payday" },
-  { id: "wk-5", label: "Long Weekend", sublabel: "Extra recovery day" },
-  { id: "wk-6", label: "Flexible Anytime", sublabel: "Ready when squad locks" },
+  { id: "wk-1", label: "This Weekend", sublabel: "Sat–Sun · Spontaneous!", tag: "⚡ ASAP" },
+  { id: "wk-2", label: "Next Weekend", sublabel: "7 days to hype up", tag: "🔥 Popular" },
+  { id: "wk-3", label: "In 2 Weeks", sublabel: "Easy leaves & bookings" },
+  { id: "wk-4", label: "Month-End", sublabel: "Salary-credited energy 💸", tag: "💸 Payday" },
+  { id: "wk-5", label: "Long Weekend", sublabel: "3-day full escape" },
+  { id: "wk-6", label: "Flexible Anytime", sublabel: "Lock 10% & let's roll!" },
 ];
 
 export const QUICK_REACTIONS = [
   { emoji: "🔥", message: "Full Send!" },
-  { emoji: "🤙", message: "No 'Kal dekhte hain'!" },
-  { emoji: "👋", message: "Drop your picks!" },
-  { emoji: "💸", message: "Play Budget Poker!" },
-  { emoji: "🛡️", message: "Check Cold Feet Shield!" },
-  { emoji: "🐯", message: "Safe-Mode backup?" },
+  { emoji: "💀", message: "No 'Kal dekhte hain'!" },
+  { emoji: "👋", message: "Poke! Vote fast!" },
+  { emoji: "💸", message: "Only 10% to lock!" },
+  { emoji: "🐯", message: "Safe-Mode Safari?" },
+  { emoji: "😂", message: "Camera Crew spotted!" },
 ];
 
 export const CONFESSION_PRESETS = [
-  { text: "Heights make me nervous — Safe-Mode backup please", reason: "Fear" as const },
-  { text: "Tight budget this month — 10% lock helps a lot", reason: "Budget" as const },
-  { text: "Need 2 weeks notice to get weekend leave approved", reason: "Timing" as const },
-  { text: "Not a confident swimmer — want to check gear rules", reason: "Comfort" as const },
+  { text: "Heights freak me out a bit — Safe-Mode please 🫣", reason: "Fear" as const },
+  { text: "Budget is tight this month, 10% lock helps! 💸", reason: "Budget" as const },
+  { text: "Need 2 weeks notice to get leave approved 📅", reason: "Dates" as const },
+  { text: "Not a strong swimmer, prefer easy rapids or dry thrills 🛟", reason: "Fear" as const },
+];
+
+export const TRIP_BINGO_PROMPTS = [
+  "🍜 Riverside Maggi toast with the squad",
+  "😱 Mid-jump / mid-rapid scream face",
+  "📸 Proof that 'Camera Crew' actually jumped",
+  "🌅 Golden hour group selfie",
 ];
 
 export const DEMO_SQUAD_BOTS = [
   { name: "Aarav", avatar: "🪂", vibeTitle: "Full Sender", color: "#DCFCE7" },
   { name: "Meera", avatar: "🦊", vibeTitle: "Ride-or-Die", color: "#FFE6C7" },
-  { name: "Kabir", avatar: "💸", vibeTitle: "Budget Hawk", color: "#FEF3C7" },
+  { name: "Kabir", avatar: "📸", vibeTitle: "Camera Crew", color: "#FCE7F3" },
 ];

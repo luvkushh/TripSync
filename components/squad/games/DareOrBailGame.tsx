@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Flame,
   Hand,
-  HelpCircle,
   RotateCcw,
   ShieldCheck,
   Skull,
@@ -375,42 +374,33 @@ export function DareOrBailGame({
                   )}
                 </div>
 
-                {/* 4 Playful Action Buttons */}
-                <div className="mt-3 grid grid-cols-4 gap-2">
+                {/* 3 Snappy Thumb-Friendly Action Buttons (Bail / Dream / Full Send) */}
+                <div className="mt-3 grid grid-cols-3 gap-2.5">
                   <button
                     type="button"
                     onClick={() => void handleChoice("bail")}
-                    className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-rose-400/35 bg-rose-500/15 py-3 text-rose-200 hover:bg-rose-500/25 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-rose-400/35 bg-rose-500/15 py-3.5 text-xs font-extrabold text-rose-200 hover:bg-rose-500/25 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Skull className="h-5 w-5" />
-                    <span className="text-[11px] font-extrabold">Bail</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleChoice("maybe")}
-                    className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-white/15 bg-white/10 py-3 text-white/90 hover:bg-white/20 active:scale-95 transition-all cursor-pointer"
-                  >
-                    <HelpCircle className="h-5 w-5" />
-                    <span className="text-[11px] font-extrabold">Maybe</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleChoice("send")}
-                    className="flex flex-col items-center justify-center gap-1 rounded-2xl bg-[#C8FF00] py-3 text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_3px_0_#8DB700]"
-                  >
-                    <Flame className="h-5 w-5" />
-                    <span className="text-[11px] font-extrabold">Full Send</span>
+                    <Skull className="h-4 w-4" />
+                    <span>Bail</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => void handleChoice("dream")}
-                    className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-amber-300/40 bg-amber-400/20 py-3 text-amber-200 hover:bg-amber-400/30 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-amber-300/40 bg-amber-400/20 py-3.5 text-xs font-extrabold text-amber-200 hover:bg-amber-400/30 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Star className="h-5 w-5" />
-                    <span className="text-[11px] font-extrabold">Dream!</span>
+                    <Star className="h-4 w-4" />
+                    <span>Dream</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void handleChoice("send")}
+                    className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#C8FF00] py-3.5 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_3px_0_#8DB700]"
+                  >
+                    <Flame className="h-4 w-4" />
+                    <span>Full Send!</span>
                   </button>
                 </div>
               </>

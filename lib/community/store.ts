@@ -189,7 +189,7 @@ export function createCommunityPost(input: {
     id: crypto.randomUUID(),
     roomCode: input.roomCode ? input.roomCode.toUpperCase() : null,
     isPublic: input.isPublic,
-    squadName: input.squadName.trim().slice(0, 48) || "ColdFeet Squad",
+    squadName: input.squadName.trim().slice(0, 48) || "TripSync Squad",
     authorName: input.authorName.trim().slice(0, 24) || "Explorer",
     authorAvatar: input.authorAvatar.slice(0, 6) || "🦊",
     experienceId: input.experienceId,

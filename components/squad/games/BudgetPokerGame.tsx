@@ -202,7 +202,7 @@ export function BudgetPokerGame({
                 type="button"
                 onClick={() => {
                   sfx.pop();
-                  onNextGame("shield");
+                  onNextGame("roast");
                 }}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#070B14] px-5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#121C32] cursor-pointer shrink-0"
               >

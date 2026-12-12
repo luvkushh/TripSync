@@ -135,7 +135,7 @@ export function BucketlisttHandoffCard({
           Consult official details on Bucketlistt
         </h2>
         <p className="text-sm text-[#525B6D] leading-relaxed">
-          Cold Feet does not process bookings, take payments, or display live availability. When
+          TripSync does not process bookings, take payments, or display live availability. When
           you&apos;re ready to review verified details, eligibility rules, and operator information
           for <strong className="font-semibold text-[#0B132B]">{experienceName}</strong>, you can
           continue to Bucketlistt after completing the eligibility check below.
@@ -151,7 +151,7 @@ export function BucketlisttHandoffCard({
               Age &amp; Eligibility Check Required
             </p>
             <p className="text-xs text-[#525B6D] mt-0.5">
-              Please confirm your age group before leaving Cold Feet for external experience
+              Please confirm your age group before leaving TripSync for external experience
               information.
             </p>
           </div>
@@ -213,7 +213,7 @@ export function BucketlisttHandoffCard({
                 External adventure handoff is unavailable for users under 18
               </p>
               <p className="leading-relaxed">
-                Cold Feet does not direct users under 18 into adventure participation or booking
+                TripSync does not direct users under 18 into adventure participation or booking
                 flows. Many adventure experiences carry strict minimum age rules and require a
                 parent or legal guardian to review official requirements and provide consent. Please
                 involve a parent or legal guardian to review official operator guidelines together.
@@ -233,7 +233,7 @@ export function BucketlisttHandoffCard({
                 className="mt-0.5 h-4 w-4 rounded border-[#0B132B] accent-[#0B132B]"
               />
               <span className="leading-relaxed">
-                I understand that Cold Feet is an informational decision tool only, and that
+                I understand that TripSync is an informational decision tool only, and that
                 official operator eligibility, safety, and participation requirements on Bucketlistt
                 apply.
               </span>

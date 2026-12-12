@@ -2,7 +2,7 @@ import { SAMPLE_EXPERIENCES } from "@/data/experiences";
 import {
   ADVENTURE_PLAY_META,
   BUDGET_TIERS,
-  COMFORT_GUARDRAILS,
+  ROAST_PROMPTS,
   WEEKEND_OPTIONS,
 } from "@/data/squadGames";
 import type { ComputedSquadSummary, SquadRoom, SwipeChoice } from "@/types/squad";
@@ -18,7 +18,6 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
   const memberIds = room.members.map((m) => m.id);
   const totalMembers = Math.max(memberIds.length, 1);
 
-  // 1. Adventure Swipe Matches
   const topAdventures = SAMPLE_EXPERIENCES.map((exp) => {
     let scoreSum = 0;
     let totalVotes = 0;
@@ -57,18 +56,16 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     return b.totalVotes - a.totalVotes;
   });
 
-  // Winning adventure
   let winningAdventure: ComputedSquadSummary["winningAdventure"];
   if (room.lastSpin) {
-    const exp = SAMPLE_EXPERIENCES.find((e) => e.id === room.lastSpin?.experienceId);
     const matched = topAdventures.find((a) => a.experienceId === room.lastSpin?.experienceId);
     const meta = ADVENTURE_PLAY_META[room.lastSpin.experienceId];
     winningAdventure = {
       experienceId: room.lastSpin.experienceId,
       name: room.lastSpin.experienceName,
       emoji: matched?.emoji ?? meta?.emoji ?? "🎡",
-      imageUrl: exp?.imageUrl ?? SAMPLE_EXPERIENCES[0].imageUrl,
-      lockPriceHint: meta?.lockPriceHint ?? "10% slot lock · Pay rest at venue",
+      imageUrl: matched?.imageUrl ?? "/images/rafting.jpg",
+      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
       matchPercent: matched?.matchPercent || 95,
       source: "wheel",
     };
@@ -79,25 +76,24 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
       name: topAdventures[0].name,
       emoji: topAdventures[0].emoji,
       imageUrl: topAdventures[0].imageUrl,
-      lockPriceHint: meta?.lockPriceHint ?? "10% slot lock · Pay rest at venue",
+      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
       matchPercent: topAdventures[0].matchPercent,
       source: "swipe",
     };
   } else {
-    const fallback = SAMPLE_EXPERIENCES[1] ?? SAMPLE_EXPERIENCES[0];
+    const fallback = SAMPLE_EXPERIENCES[1];
     const meta = ADVENTURE_PLAY_META[fallback.id];
     winningAdventure = {
       experienceId: fallback.id,
       name: fallback.name,
       emoji: meta?.emoji ?? "🚣",
       imageUrl: fallback.imageUrl,
-      lockPriceHint: meta?.lockPriceHint ?? "10% slot lock · Pay rest at venue",
+      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
       matchPercent: 0,
       source: "default",
     };
   }
 
-  // 2. Secret Budget Poker
   const votedBudgets = memberIds.map((id) => room.budgets[id]).filter(Boolean);
 
   let budgetResult: ComputedSquadSummary["budgetResult"];
@@ -107,8 +103,8 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
       totalMembers,
       sweetSpotLabel: "Not revealed yet",
       sweetSpotRange: "Play Budget Poker",
-      lockTodayHint: "Drop cards to reveal 10% lock zone",
-      vibeNote: "Pick secretly so nobody gets awkward about adventure spend.",
+      lockTodayHint: "Pay only 10% today on Bucketlistt",
+      vibeNote: "Pick secretly so nobody gets awkward about money.",
       isReady: false,
     };
   } else {
@@ -120,12 +116,12 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     const safeTier = BUDGET_TIERS.find((t) => t.rank === minRank) ?? BUDGET_TIERS[1];
     const spread = maxRank - minRank;
 
-    let vibeNote = "Everyone is aligned on the same adventure spend zone! Zero money awkwardness.";
+    let vibeNote = "Everyone landed on the same comfort zone! Zero money drama.";
     if (spread === 1) {
-      vibeNote = "Super close budgets! Stick near this zone so everyone joins effortlessly.";
+      vibeNote = "Super close budgets! Stick near this zone so the whole crew joins effortlessly.";
     } else if (spread >= 2) {
       vibeNote =
-        "Mixed budgets detected — keeping the base adventure in this sweet spot keeps the whole squad in!";
+        "Mixed budgets detected — keeping the base plan in this sweet spot keeps everyone in!";
     }
 
     budgetResult = {
@@ -139,34 +135,31 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     };
   }
 
-  // 3. Cold Feet Shield — Anonymous Comfort & Reality Radar
-  const comfortMap = room.comfortSignals ?? {};
-  let respondedMembers = 0;
-  const signalCounts = new Map<string, number>();
-
-  for (const mId of memberIds) {
-    const picks = comfortMap[mId] ?? [];
-    if (picks.length > 0) respondedMembers += 1;
-    for (const sigId of picks) {
-      signalCounts.set(sigId, (signalCounts.get(sigId) ?? 0) + 1);
+  const roastTitles: ComputedSquadSummary["roastTitles"] = [];
+  for (const prompt of ROAST_PROMPTS) {
+    const votesMap = room.roasts[prompt.id] ?? {};
+    const tally = new Map<string, number>();
+    for (const targetId of Object.values(votesMap)) {
+      tally.set(targetId, (tally.get(targetId) ?? 0) + 1);
+    }
+    const sorted = Array.from(tally.entries()).sort((a, b) => b[1] - a[1]);
+    if (sorted.length > 0) {
+      const [winnerId, votes] = sorted[0];
+      const member = room.members.find((m) => m.id === winnerId);
+      if (member) {
+        roastTitles.push({
+          memberId: member.id,
+          memberName: member.name,
+          avatar: member.avatar,
+          roastTitle: prompt.roastTitle,
+          roastEmoji: prompt.roastEmoji,
+          votes,
+          promptTitle: prompt.question,
+        });
+      }
     }
   }
 
-  const signals = COMFORT_GUARDRAILS.map((g) => ({
-    id: g.id,
-    emoji: g.emoji,
-    label: g.label,
-    checkAction: g.checkAction,
-    count: signalCounts.get(g.id) ?? 0,
-    affectsWinningAdventure: g.relevantExperiences.includes(winningAdventure.experienceId),
-  }))
-    .filter((s) => s.count > 0)
-    .sort((a, b) => {
-      if (b.count !== a.count) return b.count - a.count;
-      return Number(b.affectsWinningAdventure) - Number(a.affectsWinningAdventure);
-    });
-
-  // 4. Weekend Overlap Heatmap
   const weekendCounts: Record<string, number> = {};
   for (const wk of WEEKEND_OPTIONS) {
     weekendCounts[wk.id] = 0;
@@ -200,11 +193,7 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     topAdventures,
     winningAdventure,
     budgetResult,
-    comfortRadar: {
-      respondedMembers,
-      totalMembers,
-      signals,
-    },
+    roastTitles,
     bestWeekend,
     weekendCounts,
     committedCount,
