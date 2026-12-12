@@ -72,7 +72,7 @@ export async function fetchSquadRoomApi(code: string): Promise<SquadRoom> {
   let room = data.room as SquadRoom;
   const cached = getSavedRoomSnapshot(code);
 
-  // If server restarted (Render/serverless ephemeral disk) and returned an empty re-initialized room,
+  // If server restarted (serverless ephemeral disk) and returned an empty re-initialized room,
   // transparently restore the user's saved room snapshot so they never lose their squad!
   if (room.members.length === 0 && cached && cached.members.length > 0) {
     try {

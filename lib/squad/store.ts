@@ -120,7 +120,7 @@ export function getSquadRoom(code: string): SquadRoom | null {
 }
 
 /**
- * Guarantees a valid room code never dead-ends on ephemeral hosts (Render/Vercel restarts).
+ * Guarantees a valid room code never dead-ends on ephemeral serverless hosts.
  * If a room was wiped by a server restart, seamlessly re-initializes it with the same code.
  */
 export function getOrEnsureSquadRoom(code: string): SquadRoom | null {
