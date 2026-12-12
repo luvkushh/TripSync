@@ -85,7 +85,7 @@ export function AppHeader({
             <Link
               href="/squad"
               onClick={() => sfx.pop()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F24822] px-3.5 py-2 text-xs font-extrabold text-white hover:bg-[#DC3B17] transition-all shadow-[0_2px_0_#B52A0B] active:translate-y-[1px]"
+              className="btn-tactile-coral inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F24822] px-4 text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#DC3B17]"
             >
               <Users className="h-3.5 w-3.5" />
               <span>Squad Room</span>

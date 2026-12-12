@@ -55,28 +55,32 @@ const MINI_GAMES_STRIP = [
     tag: "01",
     title: "Dare ya Bail?",
     description: "3s POV thrill hold + instant Safe-Mode backup if anyone bails.",
-    bg: "bg-[#DCFCE7] border-[#4ADE80]",
+    iconBg: "bg-emerald-50 border-emerald-200/80",
+    accentBar: "group-hover:border-emerald-400",
   },
   {
     emoji: "🃏",
     tag: "02",
     title: "Secret Budget Poker",
     description: "Zero money awkwardness + Bucketlistt 10% lock-today reveal.",
-    bg: "bg-[#FEF3C7] border-[#FACC15]",
+    iconBg: "bg-amber-50 border-amber-200/80",
+    accentBar: "group-hover:border-amber-400",
   },
   {
     emoji: "😂",
     tag: "03",
     title: "Squad Roast Titles",
     description: "Crown your Ride-or-Die, 'Kal Dekhte Hain' Champ & Camera Crew.",
-    bg: "bg-[#FCE7F3] border-[#F472B6]",
+    iconBg: "bg-rose-50 border-rose-200/80",
+    accentBar: "group-hover:border-rose-400",
   },
   {
     emoji: "📸",
     tag: "04",
     title: "Pass & Trip Dump",
     description: "Downloadable Story PNG + shared squad photo vault & Thrill Wall.",
-    bg: "bg-[#DBEAFE] border-[#60A5FA]",
+    iconBg: "bg-sky-50 border-sky-200/80",
+    accentBar: "group-hover:border-sky-400",
   },
 ];
 
@@ -147,88 +151,86 @@ export function LandingHero() {
 
   return (
     <main className="flex-1 overflow-x-clip">
-      <section className="relative bg-adventure-dots border-b border-[#E6E1D6]">
+      <section className="relative bg-adventure-dots border-b border-[#E5E1D8]">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#C8FF00]/25 blur-3xl"
+          className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#C8FF00]/20 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-60 w-60 rounded-full bg-[#F24822]/10 blur-3xl"
+          className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-[#FF4D2A]/8 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 pt-7 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* Left Copy & 2 Focused CTAs */}
+        <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 sm:pt-14 sm:pb-18">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+            {/* Left Copy & Focused CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-5"
+              className="lg:col-span-7 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1020]/15 bg-white px-3.5 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-[#F24822]" />
-                <span className="text-xs font-extrabold tracking-tight text-[#0B1020]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1020]/12 bg-white/95 px-3.5 py-1.5 shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-[#F24822] animate-pulse" />
+                <span className="text-xs font-bold tracking-tight text-[#0B1020]">
                   Built for Bucketlistt India · Pay 10% to Lock Slots
                 </span>
               </div>
 
-              <div className="space-y-3.5">
-                <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#0B1020] sm:text-5xl lg:text-[56px] lg:leading-[1.03]">
+              <div className="space-y-4">
+                <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#0B1020] sm:text-5xl lg:text-[56px] lg:leading-[1.06]">
                   Kill{" "}
                   <span className="relative inline-block">
                     <span className="relative z-10">&ldquo;kal dekhte hain&rdquo;</span>
                     <span
                       aria-hidden
-                      className="absolute bottom-1 left-0 right-0 h-3.5 -rotate-1 rounded-full bg-[#C8FF00] -z-0"
+                      className="absolute inset-x-0 bottom-1 h-3 sm:h-3.5 rounded-md bg-[#C8FF00] -z-0"
                     />
-                  </span>{" "}
-                  in 60 seconds.
+                  </span>
+                  <br className="hidden sm:block" /> in 60 seconds.
                 </h1>
-                <p className="text-base sm:text-lg text-[#525B6D] leading-relaxed max-w-lg">
+                <p className="text-base sm:text-lg text-[#525B6D] leading-relaxed max-w-xl">
                   Open a private squad room, play 3 quick Bucketlistt adventure games, lock 10%
-                  slots, and drop all your trip photos in 1 vault.
+                  slots together, and drop all your trip photos in 1 vault.
                 </p>
               </div>
 
-              {/* Strictly 2 Main Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              {/* Crisp Single-Line Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     sfx.pop();
                     router.push("/squad");
                   }}
-                  className="btn-tactile-coral inline-flex h-14 items-center justify-between sm:justify-center gap-3 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
+                  className="btn-tactile-coral inline-flex h-13 sm:h-14 items-center justify-center gap-3 rounded-2xl bg-[#F24822] px-6 text-sm sm:text-base font-extrabold text-white whitespace-nowrap cursor-pointer"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <Users className="h-5 w-5" />
-                    Start 5-Sec Squad Room
-                  </span>
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1020] text-[#C8FF00]">
-                    <ArrowRight className="h-4 w-4" />
+                  <Users className="h-4.5 w-4.5 shrink-0" />
+                  <span>Start 5-Sec Squad Room</span>
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B1020] text-[#C8FF00]">
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleStartSoloNerveTest}
-                  className="btn-tactile-white inline-flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-[#0B1020]/15 bg-white px-5 text-sm font-extrabold text-[#0B1020] cursor-pointer"
+                  className="btn-tactile-white inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl border border-[#0B1020]/15 bg-white px-5 text-sm sm:text-base font-bold text-[#0B1020] hover:border-[#0B1020]/35 whitespace-nowrap cursor-pointer"
                 >
-                  <Zap className="h-4 w-4 text-[#F24822]" />
-                  <span>30s Test Your Nerve</span>
+                  <Zap className="h-4 w-4 shrink-0 text-[#F24822]" />
+                  <span>30s Nerve Test</span>
                 </button>
               </div>
 
               {/* Clean Expandable "Have a squad code?" Link */}
-              <div className="pt-0.5">
+              <div>
                 <button
                   type="button"
                   onClick={() => {
                     sfx.pop();
                     setShowCodeJoin((v) => !v);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0B1020]/80 hover:text-[#F24822] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#525B6D] hover:text-[#F24822] transition-colors cursor-pointer"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span className="underline underline-offset-4">Have a squad code?</span>
@@ -248,7 +250,7 @@ export function LandingHero() {
                       onSubmit={handleQuickJoin}
                       className="overflow-hidden"
                     >
-                      <div className="flex items-center gap-2 rounded-2xl border-2 border-[#0B1020] bg-white p-1.5 max-w-sm">
+                      <div className="flex items-center gap-2 rounded-2xl border border-[#0B1020]/20 bg-white p-1.5 max-w-sm shadow-sm">
                         <input
                           type="text"
                           value={joinCode}
@@ -275,19 +277,41 @@ export function LandingHero() {
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* Balanced Social Proof / Feature Strip */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-3 border-t border-[#E5E1D8] text-xs font-semibold text-[#525B6D]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#0B1020]/5 text-xs">
+                    ⚡
+                  </span>
+                  Zero signup · 5-sec room
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#0B1020]/5 text-xs">
+                    🃏
+                  </span>
+                  Secret budget reveal
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#0B1020]/5 text-xs">
+                    🎫
+                  </span>
+                  10% Bucketlistt lock pass
+                </span>
+              </div>
             </motion.div>
 
-            {/* Right Column: Clean Interactive Bucketlistt Preview Swipe Card */}
+            {/* Right Column: Polished Interactive Bucketlistt Preview Swipe Card */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              className="lg:col-span-5"
             >
-              <div className="mx-auto max-w-md rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-4 text-white shadow-[0_12px_0_rgba(11,16,32,0.14),0_26px_54px_-20px_rgba(11,16,32,0.45)]">
-                <div className="flex items-center justify-between gap-2 pb-3 px-1">
+              <div className="mx-auto max-w-[410px] rounded-[28px] border border-white/10 bg-[#0B1020] p-4 text-white shadow-[0_24px_60px_-18px_rgba(11,16,32,0.45)] ring-1 ring-[#0B1020]/10">
+                <div className="flex items-center justify-between gap-2 pb-3 px-0.5">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#C8FF00] text-[#0B1020]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#C8FF00] text-[#0B1020]">
                       <Gamepad2 className="h-4 w-4" />
                     </span>
                     <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C8FF00] truncate">
@@ -299,17 +323,17 @@ export function LandingHero() {
                   </span>
                 </div>
 
-                <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden rounded-[22px] bg-[#16203A]">
+                <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden rounded-[20px] bg-[#16203A]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentExp.id}
-                      initial={{ opacity: 0, scale: 0.95, x: exitDirection * 25 }}
+                      initial={{ opacity: 0, scale: 0.96, x: exitDirection * 24 }}
                       animate={{ opacity: 1, scale: 1, x: 0 }}
                       exit={{
                         opacity: 0,
-                        scale: 0.9,
+                        scale: 0.92,
                         x: exitDirection * -120,
-                        rotate: exitDirection * -8,
+                        rotate: exitDirection * -6,
                       }}
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       drag="x"
@@ -325,21 +349,28 @@ export function LandingHero() {
                         src={currentExp.imageUrl}
                         alt={currentExp.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 440px"
+                        sizes="(max-width: 768px) 100vw, 420px"
                         className="object-cover"
                         priority
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/60 to-[#0B1020]/15" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/50 to-[#0B1020]/20" />
 
-                      <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1020]/85 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-white border border-white/15">
+                      {/* High-Contrast Top Pills */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1020]/80 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-white border border-white/15">
                           <span>{currentMeta?.emoji ?? "🏔️"}</span>
                           <span>{currentMeta?.vibeTag ?? currentExp.category}</span>
                         </span>
-                        <span className="rounded-full bg-[#C8FF00] px-2.5 py-1 text-[10px] font-extrabold text-[#0B1020]">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full backdrop-blur-md px-2.5 py-1 text-[11px] font-extrabold border ${
+                            currentMeta?.isSafeMode
+                              ? "bg-emerald-500/90 text-white border-emerald-300/40"
+                              : "bg-[#0B1020]/85 text-[#C8FF00] border-[#C8FF00]/40"
+                          }`}
+                        >
                           {currentMeta?.isSafeMode
                             ? "🛡️ Safe-Mode"
-                            : `Thrill ${"⚡".repeat(Math.min(currentMeta?.thrillLevel ?? 3, 5))}`}
+                            : `⚡ Thrill ${Math.min(currentMeta?.thrillLevel ?? 4, 5)}/5`}
                         </span>
                       </div>
 
@@ -347,7 +378,7 @@ export function LandingHero() {
                         <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00] truncate">
                           {currentMeta?.locationVibe} · {currentMeta?.durationHint}
                         </p>
-                        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">
+                        <h2 className="font-display text-xl sm:text-[22px] font-extrabold text-white leading-snug line-clamp-2">
                           {currentExp.name}
                         </h2>
                         <p className="text-xs text-white/85 leading-snug line-clamp-2">
@@ -358,35 +389,35 @@ export function LandingHero() {
                   </AnimatePresence>
                 </div>
 
-                <div className="mt-3.5 grid grid-cols-3 gap-2">
+                <div className="mt-3 grid grid-cols-3 gap-2">
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("bail")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/10 py-3 text-xs font-extrabold text-rose-300 hover:bg-rose-500/20 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.08] py-2.5 text-xs font-extrabold text-rose-300 hover:bg-rose-500/20 hover:border-rose-400/40 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Skull className="h-4 w-4" />
+                    <Skull className="h-3.5 w-3.5" />
                     <span>Bail</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("dream")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-amber-300/30 bg-amber-400/15 py-3 text-xs font-extrabold text-amber-200 hover:bg-amber-400/25 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-300/25 bg-amber-400/12 py-2.5 text-xs font-extrabold text-amber-200 hover:bg-amber-400/22 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Star className="h-4 w-4" />
+                    <Star className="h-3.5 w-3.5" />
                     <span>Dream</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("send")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#C8FF00] py-3 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_3px_0_#8DB700]"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[#C8FF00] py-2.5 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_2px_12px_-2px_rgba(200,255,0,0.5)]"
                   >
-                    <Flame className="h-4 w-4" />
+                    <Flame className="h-3.5 w-3.5" />
                     <span>Full Send!</span>
                   </button>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-white/[0.07] border border-white/10 px-3.5 py-2.5 min-h-[44px]">
-                  <p className="text-xs font-medium text-white/85 leading-snug">
+                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2.5 min-h-[42px]">
+                  <p className="text-[11px] sm:text-xs font-medium text-white/80 leading-snug">
                     {lastSwipeReaction ?? "👆 Swipe card or tap Full Send to test your nerve!"}
                   </p>
                   {demoSwipesDone >= 1 && (
@@ -396,7 +427,7 @@ export function LandingHero() {
                         sfx.win();
                         router.push("/squad");
                       }}
-                      className="shrink-0 rounded-xl bg-[#F24822] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#DC3B17] cursor-pointer"
+                      className="shrink-0 rounded-lg bg-[#F24822] px-2.5 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#DC3B17] cursor-pointer"
                     >
                       Play w/ Squad →
                     </button>
@@ -408,41 +439,48 @@ export function LandingHero() {
         </div>
       </section>
 
-      {/* Compact 4-Card Strip + Thrill Wall Community Shortcut */}
+      {/* Clean 4-Card Strip + Thrill Wall Community Shortcut */}
       <section className="bg-[#FAF9F6]">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B1020]">
-              60-sec squad games + shared trip photo vault
-            </h2>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#F24822]">
+                HOW TRIPSYNC WORKS
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-1">
+                60-sec squad games + shared trip photo vault
+              </h2>
+            </div>
             <button
               type="button"
               onClick={() => {
                 sfx.pop();
                 router.push("/community");
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white border-2 border-[#0B1020]/15 px-3.5 py-1.5 text-xs font-extrabold text-[#0B1020] hover:border-[#F24822] hover:text-[#F24822] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E1D8] px-4 py-2 text-xs font-bold text-[#0B1020] shadow-2xs hover:border-[#F24822] hover:text-[#F24822] transition-colors cursor-pointer"
             >
               <span>📸 Browse Community Thrill Wall</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {MINI_GAMES_STRIP.map((game) => (
               <motion.button
                 key={game.tag}
                 type="button"
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => {
                   sfx.pop();
                   router.push(game.tag === "04" ? "/community" : "/squad");
                 }}
-                className={`text-left rounded-3xl border-2 p-4 transition-shadow hover:shadow-md cursor-pointer ${game.bg}`}
+                className={`group text-left rounded-2xl border border-[#E5E1D8] bg-white p-5 shadow-xs hover:shadow-lg transition-all cursor-pointer ${game.accentBar}`}
               >
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-xl shadow-2xs">
+                <div className="flex items-center justify-between mb-3.5">
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border text-xl transition-transform group-hover:scale-105 ${game.iconBg}`}
+                  >
                     {game.emoji}
                   </span>
                   <span className="rounded-full bg-[#0B1020] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C8FF00]">
@@ -452,7 +490,7 @@ export function LandingHero() {
                 <h3 className="font-display text-base font-extrabold text-[#0B1020]">
                   {game.title}
                 </h3>
-                <p className="text-xs text-[#121726]/80 mt-1 leading-relaxed">
+                <p className="text-xs text-[#525B6D] mt-1.5 leading-relaxed">
                   {game.description}
                 </p>
               </motion.button>
@@ -460,11 +498,11 @@ export function LandingHero() {
           </div>
 
           {/* Live Community Trip Dump Preview Strip */}
-          <div className="mt-10 pt-8 border-t border-[#E6E1D6]">
-            <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div className="mt-14 pt-10 border-t border-[#E5E1D8]">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1020] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#C8FF00]">
-                  📸 NEW · COMMUNITY THRILL WALL
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1020] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
+                  📸 COMMUNITY THRILL WALL
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-2">
                   Real squad trip photos — steal any trip in 1 tap
@@ -476,45 +514,45 @@ export function LandingHero() {
                   sfx.pop();
                   router.push("/community");
                 }}
-                className="btn-tactile-navy inline-flex h-11 items-center gap-2 rounded-xl bg-[#0B1020] px-4 text-xs font-extrabold text-[#C8FF00] cursor-pointer"
+                className="btn-tactile-navy inline-flex h-11 items-center gap-2 rounded-xl bg-[#0B1020] px-4 text-xs font-extrabold text-[#C8FF00] whitespace-nowrap cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
-                <span>Open Full Thrill Wall &amp; Drop Photo →</span>
+                <span>Open Thrill Wall &amp; Drop Photo →</span>
               </button>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-3">
               {FEATURED_TRIP_DUMPS.map((item) => (
                 <div
                   key={item.exp}
-                  className="overflow-hidden rounded-[26px] border-2 border-[#0B1020] bg-white shadow-[0_6px_0_rgba(11,16,32,0.08)] flex flex-col"
+                  className="group overflow-hidden rounded-3xl border border-[#E5E1D8] bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
                 >
-                  <div className="relative h-48 w-full bg-[#0B1020]">
+                  <div className="relative h-52 w-full bg-[#0B1020] overflow-hidden">
                     <Image
                       src={item.img}
                       alt={item.exp}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/30 to-transparent" />
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1">
-                      <span className="rounded-full bg-[#0B1020]/85 px-2.5 py-0.5 text-[10px] font-extrabold text-[#C8FF00]">
+                      <span className="rounded-full bg-[#0B1020]/85 backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold text-[#C8FF00] border border-white/10">
                         {item.roast}
                       </span>
-                      <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#0B1020]">
+                      <span className="rounded-full bg-white/95 px-2.5 py-1 font-mono text-[10px] font-extrabold text-[#0B1020]">
                         {item.fear}
                       </span>
                     </div>
-                    <div className="absolute bottom-3 left-3 right-3">
+                    <div className="absolute bottom-3 left-3.5 right-3.5">
                       <p className="font-display text-base font-extrabold text-white leading-snug">
                         {item.exp}
                       </p>
-                      <p className="text-[11px] font-semibold text-white/75">{item.squad}</p>
+                      <p className="text-[11px] font-medium text-white/75">{item.squad}</p>
                     </div>
                   </div>
-                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                    <p className="text-xs font-semibold text-[#121726] leading-snug">
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3.5">
+                    <p className="text-xs font-medium text-[#374151] leading-relaxed">
                       &ldquo;{item.caption}&rdquo;
                     </p>
                     <button
@@ -523,7 +561,7 @@ export function LandingHero() {
                         sfx.pop();
                         router.push(`/squad?trip=${encodeURIComponent(item.exp)}`);
                       }}
-                      className="w-full inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#C8FF00] border border-[#0B1020] text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] cursor-pointer"
+                      className="w-full inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B1020] text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] transition-colors cursor-pointer"
                     >
                       <span>Steal This Trip for My Squad →</span>
                     </button>
