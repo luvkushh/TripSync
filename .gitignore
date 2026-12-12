@@ -43,3 +43,6 @@ next-env.d.ts
 .cold-feet-local-data.json
 .tripsync-squads-local.json
 .tripsync-community-local.json
+
+# Local presentation decks
+*.pptx
