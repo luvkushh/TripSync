@@ -1,5 +1,9 @@
 # TripSync
 
+#Team
+-Luvkush Kumar
+_Bhuvan TK
+
 **Kill "kal dekhte hain" in 60 seconds.** *(Built for Bucketlistt India · Team No Mercy #09)*
 
 - **Live App (Vercel):** https://tripsync-eight-gules.vercel.app
