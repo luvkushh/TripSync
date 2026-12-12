@@ -7,14 +7,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Camera,
+  CheckCircle2,
   ChevronDown,
+  ExternalLink,
   Flame,
   KeyRound,
   Pause,
   Play,
+  ShieldCheck,
   Skull,
+  Sparkles,
   Star,
   Users,
+  Wallet,
   Zap,
 } from "lucide-react";
 import { SAMPLE_EXPERIENCES } from "@/data/experiences";
@@ -22,6 +27,7 @@ import { ADVENTURE_PLAY_META } from "@/data/squadGames";
 import { trackEvent } from "@/lib/analytics/client";
 import { clearStoredFlow } from "@/lib/analytics/session";
 import { sfx } from "@/lib/sound/sfx";
+import { buildBucketlisttHandoffTarget } from "@/lib/tracking/handoff";
 
 const FEATURED_TRIP_DUMPS = [
   {
@@ -248,7 +254,7 @@ export function LandingHero() {
                   className="inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md px-5 text-sm sm:text-base font-bold text-white hover:bg-white/20 hover:border-white/40 transition-all whitespace-nowrap cursor-pointer"
                 >
                   <Zap className="h-4 w-4 shrink-0 text-[#C8FF00]" />
-                  <span>30s Nerve Test</span>
+                  <span>45s Solo Check</span>
                 </button>
               </div>
 
@@ -628,6 +634,251 @@ export function LandingHero() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: ALL 6 REAL BUCKETLISTT INDIA ADVENTURES EXPLORER */}
+      <section className="bg-white border-y border-[#E5E1D8]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
+                🏔️ BUCKETLISTT INDIA LINEUP
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0B1020]">
+                6 real India thrills — lock any slot for 10% today
+              </h2>
+              <p className="text-sm text-[#525B6D] max-w-xl">
+                High-adrenaline icons paired with zero-panic Safe-Mode classics so nobody in your
+                group gets left behind.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleStartSoloNerveTest}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#0B1020]/20 bg-[#FAF9F6] px-4 text-xs font-extrabold text-[#0B1020] hover:border-[#0B1020] transition-colors cursor-pointer"
+            >
+              <span>Run 45s Solo Check →</span>
+            </button>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SAMPLE_EXPERIENCES.map((exp) => {
+              const meta = ADVENTURE_PLAY_META[exp.id];
+              return (
+                <div
+                  key={exp.id}
+                  className="group overflow-hidden rounded-3xl border border-[#E5E1D8] bg-[#FAF9F6] hover:border-[#0B1020] hover:shadow-xl transition-all flex flex-col"
+                >
+                  <div className="relative h-52 w-full bg-[#0B1020] overflow-hidden">
+                    <Image
+                      src={exp.imageUrl}
+                      alt={exp.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/35 to-transparent" />
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#0B1020]/85 backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold text-white border border-white/10">
+                        {meta?.emoji} {meta?.vibeTag}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
+                          meta?.isSafeMode
+                            ? "bg-emerald-400 text-[#0B1020]"
+                            : "bg-[#C8FF00] text-[#0B1020]"
+                        }`}
+                      >
+                        {meta?.isSafeMode ? "🛡️ Safe-Mode" : `⚡ Thrill ${meta?.thrillLevel}/5`}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 left-3.5 right-3.5">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
+                        {meta?.locationVibe} · {meta?.durationHint}
+                      </p>
+                      <h3 className="font-display text-lg font-extrabold text-white leading-snug">
+                        {exp.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-4">
+                    <p className="text-xs text-[#525B6D] leading-relaxed">{exp.description}</p>
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5E1D8]">
+                      <span className="font-mono text-[10px] font-extrabold text-[#F24822]">
+                        ⚡ 10% Lock · Pay rest at venue
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sfx.pop();
+                          router.push(`/squad?trip=${encodeURIComponent(exp.name)}`);
+                        }}
+                        className="rounded-lg bg-[#0B1020] px-3 py-1.5 text-[11px] font-extrabold text-[#C8FF00] hover:bg-[#16203A] cursor-pointer shrink-0"
+                      >
+                        Vote w/ Squad →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: DEAD WHATSAPP CHAT VS 60-SEC COLDFEET PASS */}
+      <section className="bg-[#FAF9F6] py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E1D8] px-3.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#F24822]">
+              ✨ WHY IT ACTUALLY WORKS
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1020]">
+              From 147 unread WhatsApp messages to a locked 10% slot.
+            </h2>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Before: Dead Group Chat */}
+            <div className="rounded-[30px] border border-[#E5E1D8] bg-white p-6 sm:p-8 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-extrabold text-rose-700">
+                💀 The Old WhatsApp Loop
+              </div>
+              <div className="space-y-3">
+                {[
+                  { who: "Rohan", msg: "Bro Rishikesh Bungee chalein this weekend? 🪂" },
+                  { who: "Kabir", msg: "Kitna kharcha aayega yaar… month end hai 💸" },
+                  { who: "Priya", msg: "83m se mujhe darr lagta hai, main nahi aaungi 🫣" },
+                  { who: "Aarav", msg: "Chalo kal dekhte hain… (plan dies forever)" },
+                ].map((chat) => (
+                  <div
+                    key={chat.who}
+                    className="rounded-2xl bg-[#FAF9F6] border border-[#E5E1D8] px-4 py-3 text-sm"
+                  >
+                    <span className="font-extrabold text-[#0B1020]">{chat.who}: </span>
+                    <span className="text-[#525B6D]">{chat.msg}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* After: ColdFeet x Bucketlistt */}
+            <div className="rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-6 sm:p-8 text-white space-y-5 shadow-[0_14px_40px_-18px_rgba(11,16,32,0.45)]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-3 py-1 text-xs font-extrabold text-[#0B1020]">
+                🔥 The 60-Second ColdFeet Fix
+              </div>
+
+              <div className="space-y-3.5">
+                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.07] border border-white/10 p-4">
+                  <Wallet className="h-5 w-5 text-[#C8FF00] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-display text-sm font-extrabold text-white">
+                      Secret Budget Poker + 10% Bucketlistt Lock
+                    </p>
+                    <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
+                      Nobody exposes their personal budget — and you only pay 10% today to lock
+                      slots, paying the rest when you reach!
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.07] border border-white/10 p-4">
+                  <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-display text-sm font-extrabold text-white">
+                      Instant Safe-Mode Pivot (Zero Dead Ends)
+                    </p>
+                    <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
+                      Bail on 83m Bungee? We immediately match your crew with 16km Ganga Rafting or
+                      Jim Corbett Jungle Safari.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.07] border border-white/10 p-4">
+                  <CheckCircle2 className="h-5 w-5 text-[#F24822] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-display text-sm font-extrabold text-white">
+                      Roast Titles + Downloadable Story Boarding Pass
+                    </p>
+                    <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
+                      Crown your &ldquo;Certified Ride-or-Die&rdquo; &amp; &ldquo;Camera Crew
+                      Only&rdquo;, seal a Pinky Promise, and drop trip photos in 1 shared vault!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 5: HIGH-ENERGY CLOSING LAUNCH BANNER */}
+          <div className="relative overflow-hidden rounded-[32px] bg-[#0B1020] border-2 border-[#0B1020] p-7 sm:p-12 text-white">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#F24822]/25 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-16 -bottom-16 h-64 w-64 rounded-full bg-[#C8FF00]/15 blur-3xl"
+            />
+
+            <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-xl">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#C8FF00]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  NO SIGNUP · WORKS ON ANY PHONE
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                  Ready to turn &ldquo;someday&rdquo; into this weekend?
+                </h2>
+                <p className="text-sm text-white/75">
+                  Open a private room in 5 seconds or jump straight to live 10% slots on
+                  Bucketlistt India.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.pop();
+                    router.push("/squad");
+                  }}
+                  className="btn-tactile-coral inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-sm sm:text-base font-extrabold text-white whitespace-nowrap cursor-pointer"
+                >
+                  <Users className="h-4.5 w-4.5" />
+                  <span>Start 5-Sec Squad Room</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    sfx.win();
+                    const handoff = buildBucketlisttHandoffTarget(
+                      undefined,
+                      "landing_bottom_cta"
+                    );
+                    await trackEvent("bucketlistt_click", {
+                      properties: {
+                        source: "landing_bottom_cta",
+                        team_tag: handoff.campaignTag,
+                      },
+                    });
+                    if (handoff.destinationUrl) {
+                      window.open(handoff.destinationUrl, "_blank", "noopener,noreferrer");
+                    }
+                  }}
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-5 text-sm font-extrabold text-[#0B1020] hover:bg-[#B5E800] whitespace-nowrap cursor-pointer"
+                >
+                  <span>Check 10% Slots on Bucketlistt</span>
+                  <ExternalLink className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
