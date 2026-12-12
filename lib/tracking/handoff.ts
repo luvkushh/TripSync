@@ -1,9 +1,7 @@
 /**
- * Builds the configurable external Bucketlistt destination URL.
+ * Builds deep-linked configurable Bucketlistt destination URLs per India adventure.
  *
- * Supports both:
- * - NEXT_PUBLIC_BUCKETLISTT_URL / NEXT_PUBLIC_TEAM_TAG (primary pitch config)
- * - NEXT_PUBLIC_BUCKETLISTT_BASE_URL / NEXT_PUBLIC_BUCKETLISTT_CAMPAIGN_TAG (fallback)
+ * Uses NEXT_PUBLIC_BUCKETLISTT_URL + NEXT_PUBLIC_TEAM_TAG (with legacy fallbacks).
  */
 
 export interface HandoffTarget {
@@ -12,6 +10,15 @@ export interface HandoffTarget {
   campaignTag: string | null;
   displayHost: string | null;
 }
+
+const EXPERIENCE_SEARCH_TERMS: Record<string, string> = {
+  "rishikesh-bungee": "rishikesh bungee jumping",
+  "rishikesh-rafting": "rishikesh river rafting",
+  "tehri-paragliding-jetski": "tehri lake paragliding jet ski",
+  "mussoorie-zipline-skywalk": "mussoorie zipline skywalk",
+  "jim-corbett-safari": "jim corbett jungle safari",
+  "jaipur-hot-air-balloon": "jaipur hot air balloon",
+};
 
 export function buildBucketlisttHandoffTarget(
   experienceId?: string,
@@ -40,6 +47,10 @@ export function buildBucketlisttHandoffTarget(
     }
     if (experienceId) {
       url.searchParams.set("experience_ref", experienceId);
+      const q = EXPERIENCE_SEARCH_TERMS[experienceId];
+      if (q) {
+        url.searchParams.set("activity", q);
+      }
     }
 
     return {

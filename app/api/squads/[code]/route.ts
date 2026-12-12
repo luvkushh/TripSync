@@ -8,11 +8,11 @@ import {
   joinSquadRoom,
   markMemberCommitted,
   recordBudgetChoice,
-  recordRoastVote,
   recordSwipeVote,
   recordWheelSpin,
   setBudgetRevealed,
   setSquadActiveGame,
+  toggleComfortSignal,
   toggleWeekendAvailability,
 } from "@/lib/squad/store";
 
@@ -29,7 +29,7 @@ const ActionSchema = z.discriminatedUnion("action", [
   }),
   z.object({
     action: z.literal("set_game"),
-    game: z.enum(["lobby", "swipe", "budget", "roast", "wheel", "pass"]),
+    game: z.enum(["lobby", "swipe", "budget", "shield", "wheel", "pass"]),
   }),
   z.object({
     action: z.literal("swipe"),
@@ -47,10 +47,9 @@ const ActionSchema = z.discriminatedUnion("action", [
     revealed: z.boolean(),
   }),
   z.object({
-    action: z.literal("roast"),
-    promptId: z.string().min(1),
-    voterId: z.string().min(1),
-    targetId: z.string().min(1),
+    action: z.literal("comfort"),
+    memberId: z.string().min(1),
+    signalId: z.string().min(1),
   }),
   z.object({
     action: z.literal("spin"),
@@ -141,8 +140,8 @@ export async function POST(
       case "reveal_budget":
         room = setBudgetRevealed(code, data.revealed);
         break;
-      case "roast":
-        room = recordRoastVote(code, data.promptId, data.voterId, data.targetId);
+      case "comfort":
+        room = toggleComfortSignal(code, data.memberId, data.signalId);
         break;
       case "spin":
         room = recordWheelSpin(code, data.memberName, data.experienceIds);

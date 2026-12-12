@@ -89,7 +89,10 @@ export type AnalyticsEventName =
   | "boarding_pass_shared"
   | "bucketlistt_click"
   | "booking_intent_pulse"
-  | "hesitation_logged";
+  | "before_intent_logged"
+  | "hesitation_logged"
+  | "photo_dropped"
+  | "steal_trip_clicked";
 
 export interface AnalyticsEventPayload {
   anonymousSessionId: string;
@@ -116,6 +119,11 @@ export interface SquadPitchMetrics {
   budgetsRevealed: number;
   boardingPassesShared: number;
   bucketlisttClicks: number;
+  photosDropped: number;
+  stealTripClicks: number;
+  beforeReadyCount: number;
+  beforeColdFeetCount: number;
+  beforeReadyRate: number;
   bookingIntentYes: number;
   bookingIntentThinking: number;
   bookingIntentYesRate: number;

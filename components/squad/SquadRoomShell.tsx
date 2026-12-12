@@ -3,7 +3,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Loader2, Sparkles, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  Compass,
+  Dices,
+  Flame,
+  Home,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+  Ticket,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { AVATAR_PRESETS } from "@/data/squadGames";
 import {
   fetchSquadRoomApi,
@@ -22,17 +34,21 @@ import { ConfettiBurst } from "./ConfettiBurst";
 import { SquadLobbyView } from "./SquadLobbyView";
 import { DareOrBailGame } from "./games/DareOrBailGame";
 import { BudgetPokerGame } from "./games/BudgetPokerGame";
-import { SquadRoastGame } from "./games/SquadRoastGame";
+import { ColdFeetShieldGame } from "./games/ColdFeetShieldGame";
 import { TieBreakerWheelGame } from "./games/TieBreakerWheelGame";
 import { DatesAndBoardingPass } from "./games/DatesAndBoardingPass";
 
-const DOCK_TABS: { id: SquadGameId; emoji: string; label: string }[] = [
-  { id: "lobby", emoji: "🏠", label: "Lobby" },
-  { id: "swipe", emoji: "🪂", label: "Dare ya Bail" },
-  { id: "budget", emoji: "🃏", label: "Budget Poker" },
-  { id: "roast", emoji: "😂", label: "Roast Titles" },
-  { id: "wheel", emoji: "🎡", label: "Spin Wheel" },
-  { id: "pass", emoji: "🎫", label: "Boarding Pass" },
+const DOCK_TABS: {
+  id: SquadGameId;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "lobby", label: "Lobby", icon: Home },
+  { id: "swipe", label: "Dare ya Bail", icon: Flame },
+  { id: "budget", label: "Budget Poker", icon: Wallet },
+  { id: "shield", label: "Cold Feet Shield", icon: ShieldCheck },
+  { id: "wheel", label: "Tie-Breaker", icon: Dices },
+  { id: "pass", label: "Adventure Pass", icon: Ticket },
 ];
 
 export function SquadRoomShell({ code }: { code: string }) {
@@ -161,8 +177,8 @@ export function SquadRoomShell({ code }: { code: string }) {
   if (loading) {
     return (
       <main className="flex-1 flex flex-col items-center justify-center py-24 px-4 text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#0B1020] mb-3" />
-        <p className="font-display text-lg font-extrabold text-[#0B1020]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#0B1221] mb-3" />
+        <p className="font-display text-lg font-extrabold text-[#0F172A]">
           Opening Squad Room {normalizedCode}...
         </p>
       </main>
@@ -172,20 +188,22 @@ export function SquadRoomShell({ code }: { code: string }) {
   if (error || !room || !summary) {
     return (
       <main className="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
-        <div className="max-w-md rounded-[30px] border-2 border-[#0B1020] bg-white p-8 space-y-4 shadow-md">
-          <div className="text-4xl">🗺️</div>
-          <h1 className="font-display text-2xl font-extrabold text-[#0B1020]">
+        <div className="max-w-md rounded-[28px] border border-[#E5E1D8] bg-white p-8 space-y-4 shadow-lg">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFECE6] text-[#0B1221]">
+            <Compass className="h-6 w-6" />
+          </div>
+          <h1 className="font-display text-2xl font-extrabold text-[#0F172A]">
             Room &ldquo;{normalizedCode}&rdquo; not found
           </h1>
           <p className="text-sm text-[#525B6D]">
-            Check the 6-char code or open a fresh private squad room in 5 seconds!
+            Double-check the 6-character code or launch a fresh private squad room in 5 seconds.
           </p>
           <Link
             href="/squad"
-            className="btn-tactile-coral inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-sm font-extrabold text-white"
+            className="btn-tactile-coral inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#FF4D2A] px-6 text-sm font-bold text-white"
           >
             <Users className="h-4 w-4" />
-            <span>Start 5-Sec Squad Room</span>
+            <span>Create or Join a Squad</span>
           </Link>
         </div>
       </main>
@@ -195,22 +213,22 @@ export function SquadRoomShell({ code }: { code: string }) {
   if (!currentMember) {
     const selectedAvatar = AVATAR_PRESETS[joinAvatarIdx];
     return (
-      <main className="flex-1 bg-adventure-dots py-10 px-4">
-        <div className="mx-auto max-w-md rounded-[30px] border-2 border-[#0B1020] bg-white p-6 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.12)]">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-            🎉 YOU&apos;RE INVITED · ROOM {room.code}
+      <main className="flex-1 bg-[#F8F7F4] py-12 px-4">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#E5E1D8] bg-white p-6 sm:p-8 shadow-xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1221] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
+            Invited · Room {room.code}
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-3">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-3">
             Join &ldquo;{room.name}&rdquo;
           </h1>
-          <p className="text-xs text-[#525B6D] mt-1">
+          <p className="text-sm text-[#525B6D] mt-1">
             {room.members.length} friend{room.members.length > 1 ? "s are" : " is"} already inside.
-            Pick your nickname &amp; avatar to jump in!
+            Enter your nickname &amp; pick an icon to jump in.
           </p>
 
-          <form onSubmit={handleJoinDirect} className="mt-5 space-y-4">
+          <form onSubmit={handleJoinDirect} className="mt-6 space-y-5">
             <div>
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0B1020] mb-1.5">
+              <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#525B6D] mb-1.5">
                 Your Nickname
               </label>
               <input
@@ -220,16 +238,16 @@ export function SquadRoomShell({ code }: { code: string }) {
                 onChange={(e) => setJoinName(e.target.value)}
                 maxLength={24}
                 placeholder="e.g. Priya, Rahul..."
-                className="w-full rounded-2xl border-2 border-[#E6E1D6] bg-[#FAF9F6] px-4 py-3 text-base font-bold text-[#0B1020] focus:border-[#0B1020] focus:bg-white focus:outline-none"
+                className="w-full rounded-2xl border border-[#E5E1D8] bg-[#F8F7F4] px-4 py-3 text-base font-bold text-[#0F172A] focus:border-[#0B1221] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-[#0B1020]">
-                  Pick Your Avatar
+                <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#525B6D]">
+                  Pick Your Icon
                 </label>
-                <span className="text-xs font-bold text-[#525B6D]">
+                <span className="text-xs font-bold text-[#0F172A]">
                   {selectedAvatar.emoji} {selectedAvatar.vibeTitle}
                 </span>
               </div>
@@ -243,10 +261,10 @@ export function SquadRoomShell({ code }: { code: string }) {
                       setJoinAvatarIdx(idx);
                     }}
                     style={{ backgroundColor: idx === joinAvatarIdx ? item.color : undefined }}
-                    className={`rounded-2xl border-2 py-2.5 text-center transition-all cursor-pointer ${
+                    className={`rounded-2xl border py-2.5 text-center transition-all cursor-pointer ${
                       idx === joinAvatarIdx
-                        ? "border-[#0B1020] shadow-[0_3px_0_#0B1020]"
-                        : "border-[#E6E1D6] bg-[#FAF9F6]"
+                        ? "border-[#0B1221] ring-2 ring-[#0B1221]/15"
+                        : "border-[#E5E1D8] bg-[#F8F7F4]"
                     }`}
                   >
                     <span className="text-2xl">{item.emoji}</span>
@@ -258,10 +276,10 @@ export function SquadRoomShell({ code }: { code: string }) {
             <button
               type="submit"
               disabled={joining}
-              className="btn-tactile-coral w-full inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#F24822] text-sm font-extrabold text-white cursor-pointer"
+              className="btn-tactile-coral w-full inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-[#FF4D2A] text-sm font-bold text-white cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-[#C8FF00]" />
-              <span>{joining ? "Joining..." : "Jump Into Squad Room!"}</span>
+              <Sparkles className="h-4 w-4" />
+              <span>{joining ? "Joining..." : "Jump Into Squad Room"}</span>
             </button>
           </form>
         </div>
@@ -270,7 +288,7 @@ export function SquadRoomShell({ code }: { code: string }) {
   }
 
   return (
-    <main className="flex-1 bg-adventure-dots pb-16">
+    <main className="flex-1 bg-[#F8F7F4] pb-20">
       <ConfettiBurst triggerKey={confettiKey} />
 
       {/* Live Floating Reaction Banner */}
@@ -279,23 +297,24 @@ export function SquadRoomShell({ code }: { code: string }) {
           {toastReaction && (
             <motion.div
               key={toastReaction.id}
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              initial={{ opacity: 0, y: 20, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.92 }}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-[#C8FF00] bg-[#0B1020] px-4 py-3 text-white shadow-xl"
+              exit={{ opacity: 0, y: 12, scale: 0.94 }}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#C8FF00]/50 bg-[#070B14] px-4 py-3 text-white shadow-2xl"
             >
-              <span className="text-xl">{toastReaction.emoji}</span>
-              <span className="text-xs font-extrabold">{toastReaction.message}</span>
+              <span className="text-lg">{toastReaction.emoji}</span>
+              <span className="text-xs font-bold">{toastReaction.message}</span>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Sticky Playful Game Dock */}
-      <div className="sticky top-16 z-30 border-b border-[#E6E1D6] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+      {/* Sticky Editorial Step Dock */}
+      <div className="sticky top-16 sm:top-[72px] z-30 border-b border-[#E5E1D8] bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {DOCK_TABS.map((tab) => {
+              const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
                 <button
@@ -305,26 +324,26 @@ export function SquadRoomShell({ code }: { code: string }) {
                     sfx.pop();
                     handleSelectGame(tab.id);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#0B1020] text-[#C8FF00] shadow-xs"
-                      : "bg-[#FAF9F6] text-[#525B6D] hover:bg-[#F0EDE5] hover:text-[#0B1020]"
+                      ? "bg-[#0B1221] text-[#C8FF00] shadow-xs"
+                      : "text-[#525B6D] hover:bg-[#F8F7F4] hover:text-[#0F172A]"
                   }`}
                 >
-                  <span>{tab.emoji}</span>
+                  <Icon className="h-3.5 w-3.5" />
                   <span>{tab.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="hidden md:flex items-center gap-2 shrink-0">
-            <span className="rounded-xl bg-[#FAF9F6] border border-[#E6E1D6] px-2.5 py-1.5 font-mono text-[11px] font-extrabold text-[#0B1020]">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <span className="rounded-xl bg-[#F8F7F4] border border-[#E5E1D8] px-3 py-1.5 font-mono text-[11px] font-bold text-[#0F172A]">
               {currentMember.avatar} {currentMember.name}
             </span>
             <Link
               href="/squad"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#525B6D] hover:text-[#0B1020]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#525B6D] hover:text-[#0F172A]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Switch</span>
@@ -333,15 +352,15 @@ export function SquadRoomShell({ code }: { code: string }) {
         </div>
       </div>
 
-      {/* Active Game Content */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-6">
+      {/* Active Step Content */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-7">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22 }}
           >
             {activeTab === "lobby" && (
               <SquadLobbyView
@@ -403,21 +422,19 @@ export function SquadRoomShell({ code }: { code: string }) {
               />
             )}
 
-            {activeTab === "roast" && (
-              <SquadRoastGame
+            {activeTab === "shield" && (
+              <ColdFeetShieldGame
                 room={room}
                 currentMember={currentMember}
                 summary={summary}
-                onVoteRoast={async (promptId: string, targetId: string) => {
+                onToggleComfort={async (signalId: string) => {
                   await runAction({
-                    action: "roast",
-                    promptId,
-                    voterId: currentMember.id,
-                    targetId,
+                    action: "comfort",
+                    memberId: currentMember.id,
+                    signalId,
                   });
                 }}
                 onNextGame={handleSelectGame}
-                onCelebrate={triggerConfetti}
               />
             )}
 

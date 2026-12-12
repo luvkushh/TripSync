@@ -6,62 +6,34 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  ChevronDown,
   Compass,
   Flame,
-  Gamepad2,
   KeyRound,
-  Skull,
+  Loader2,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
   Star,
   Users,
+  X,
 } from "lucide-react";
 import { SAMPLE_EXPERIENCES } from "@/data/experiences";
 import { ADVENTURE_PLAY_META } from "@/data/squadGames";
+import { AdventureExplorerSection } from "@/components/landing/AdventureExplorerSection";
+import { SquadFlowShowcase } from "@/components/landing/SquadFlowShowcase";
 import { trackEvent } from "@/lib/analytics/client";
-import { clearStoredFlow } from "@/lib/analytics/session";
+import { createSquadRoomApi, postSquadActionApi } from "@/lib/squad/client";
 import { sfx } from "@/lib/sound/sfx";
-
-const MINI_GAMES_STRIP = [
-  {
-    emoji: "🪂",
-    tag: "01",
-    title: "Dare ya Bail?",
-    description: "Hold 3s for POV adrenaline + instant Safe-Mode backup if anyone bails.",
-    bg: "bg-[#DCFCE7] border-[#4ADE80]",
-  },
-  {
-    emoji: "🃏",
-    tag: "02",
-    title: "Secret Budget Poker",
-    description: "Zero money awkwardness + Bucketlistt 10% lock-today reveal.",
-    bg: "bg-[#FEF3C7] border-[#FACC15]",
-  },
-  {
-    emoji: "😂",
-    tag: "03",
-    title: "Squad Roast Titles",
-    description: "Crown your 'Ride-or-Die', 'Kal Dekhte Hain' Champ & 'Camera Crew'.",
-    bg: "bg-[#FCE7F3] border-[#F472B6]",
-  },
-  {
-    emoji: "🎫",
-    tag: "04",
-    title: "Spin & Boarding Pass",
-    description: "Settle ties on the wheel & share a Partiful-style pass to WhatsApp.",
-    bg: "bg-[#DBEAFE] border-[#60A5FA]",
-  },
-];
 
 export function LandingHero() {
   const router = useRouter();
   const trackedRef = useRef(false);
 
-  // Clean expandable "Have a squad code?" input
-  const [showCodeJoin, setShowCodeJoin] = useState(false);
   const [joinCode, setJoinCode] = useState("");
   const [joinError, setJoinError] = useState("");
+  const [launchingDemo, setLaunchingDemo] = useState(false);
 
-  // Interactive Hero Mini-Swipe state
+  // Interactive Hero Adventure Deck
   const [cardIndex, setCardIndex] = useState(0);
   const [lastSwipeReaction, setLastSwipeReaction] = useState<string | null>(null);
   const [exitDirection, setExitDirection] = useState<number>(1);
@@ -83,16 +55,20 @@ export function LandingHero() {
       sfx.swipeLeft();
       setExitDirection(-1);
       setLastSwipeReaction(
-        `💀 Bailed on ${currentExp.name.split(" ")[0]}! Try Jim Corbett Safari or 16km Rafting in Safe-Mode!`
+        `Passed on ${currentExp.name.split(" ")[0]} — Safe-Mode recommends Rafting or Corbett Safari.`
       );
     } else if (choice === "dream") {
       sfx.dream();
       setExitDirection(1);
-      setLastSwipeReaction(`⭐ Bucket list locked! Only 10% today to hold slots on Bucketlistt.`);
+      setLastSwipeReaction(
+        `Saved ${currentExp.name.split(" ")[0]} to Bucket List · Hold slots with 10% on Bucketlistt.`
+      );
     } else {
       sfx.swipeRight();
       setExitDirection(1);
-      setLastSwipeReaction(`🔥 FULL SEND! Dare your squad to match you in a 5-sec room.`);
+      setLastSwipeReaction(
+        `Full Send on ${currentExp.name.split(" ")[0]} — invite your squad to see who matches!`
+      );
     }
     setDemoSwipesDone((c) => c + 1);
     setCardIndex((prev) => (prev + 1) % SAMPLE_EXPERIENCES.length);
@@ -102,7 +78,7 @@ export function LandingHero() {
     e.preventDefault();
     const cleaned = joinCode.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
     if (cleaned.length < 4) {
-      setJoinError("Enter a valid 6-char room code (e.g. TRP482)");
+      setJoinError("Enter a valid room code (e.g. TRP482)");
       return;
     }
     sfx.pop();
@@ -110,185 +86,218 @@ export function LandingHero() {
     router.push(`/squad/${cleaned}`);
   };
 
-  const handleStartSoloCheck = () => {
-    sfx.pop();
-    clearStoredFlow();
-    void trackEvent("check_started", {
-      properties: { source: "landing_hero_solo_cta" },
-    });
-    router.push("/experience");
+  const handleLaunchInstantDemo = async () => {
+    if (launchingDemo) return;
+    setLaunchingDemo(true);
+    sfx.win();
+    try {
+      const { room } = await createSquadRoomApi({
+        tripName: "Rishikesh Weekend Crew",
+        hostName: "You",
+        avatar: "🦊",
+        vibeTitle: "Ride-or-Die",
+        color: "#FFE6C7",
+      });
+      await postSquadActionApi(room.code, { action: "add_demo_squad" });
+      router.push(`/squad/${room.code}`);
+    } catch {
+      router.push("/squad");
+      setLaunchingDemo(false);
+    }
   };
 
   return (
     <main className="flex-1 overflow-x-clip">
-      {/* Snappy Mobile-First Partiful Hero */}
-      <section className="relative bg-adventure-dots border-b border-[#E6E1D6]">
+      {/* SECTION 1: Full-Bleed Cinematic Obsidian Hero */}
+      <section className="relative min-h-[calc(100dvh-72px)] flex flex-col justify-between bg-[#070B14] text-white overflow-hidden">
+        {/* Dynamic Ambient Adventure Photography Backdrop */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentExp.id}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 0.34, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="pointer-events-none absolute inset-0"
+          >
+            <Image
+              src={currentExp.imageUrl}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Deep atmospheric vignette + subtle lime glow */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#C8FF00]/25 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070B14]/85 via-[#070B14]/70 to-[#070B14]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-60 w-60 rounded-full bg-[#F24822]/10 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070B14] via-[#070B14]/75 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#C8FF00]/12 blur-[130px]"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 pt-7 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* Left Copy & 2 Focused CTAs */}
+        {/* Hero Main Content */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 my-auto">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+            {/* Left Editorial Column */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-5"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 space-y-7"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1020]/15 bg-white px-3.5 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-[#F24822]" />
-                <span className="text-xs font-extrabold tracking-tight text-[#0B1020]">
-                  Built for Bucketlistt India · Pay 10% to Lock Slots
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#C8FF00]" />
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/90">
+                  ColdFeet by TripSync · Built for Bucketlistt India
                 </span>
               </div>
 
-              <div className="space-y-3.5">
-                <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#0B1020] sm:text-5xl lg:text-[56px] lg:leading-[1.03]">
-                  Kill{" "}
-                  <span className="relative inline-block">
-                    <span className="relative z-10">&ldquo;kal dekhte hain&rdquo;</span>
-                    <span
-                      aria-hidden
-                      className="absolute bottom-1 left-0 right-0 h-3.5 -rotate-1 rounded-full bg-[#C8FF00] -z-0"
-                    />
-                  </span>{" "}
-                  in 60 seconds.
+              <div className="space-y-5">
+                <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[64px] lg:leading-[1.02]">
+                  Stop letting epic adventures die in{" "}
+                  <span className="text-[#C8FF00]">group chat.</span>
                 </h1>
-                <p className="text-base sm:text-lg text-[#525B6D] leading-relaxed max-w-lg">
-                  Drop your friends into a private squad room, play 4 quick Bucketlistt adventure
-                  games, and walk out with a shareable Boarding Pass.
+                <p className="text-base sm:text-xl text-white/75 leading-relaxed max-w-2xl">
+                  Launch a private 5-second Squad Room. Match Bucketlistt India adventures, align on
+                  budget privately, surface hidden fears anonymously, and walk out with a locked
+                  plan.
                 </p>
               </div>
 
-              {/* Strictly 2 Main Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              {/* Primary CTAs */}
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     sfx.pop();
                     router.push("/squad");
                   }}
-                  className="btn-tactile-coral inline-flex h-14 items-center justify-between sm:justify-center gap-3 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
+                  className="btn-tactile-coral inline-flex h-14 items-center justify-between sm:justify-center gap-3 rounded-2xl bg-[#FF4D2A] px-7 text-base font-extrabold text-white cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Users className="h-5 w-5" />
-                    Start 5-Sec Squad Room
+                    Create a Private Squad Room
                   </span>
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1020] text-[#C8FF00]">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleStartSoloCheck}
-                  className="btn-tactile-white inline-flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-[#0B1020]/15 bg-white px-5 text-sm font-extrabold text-[#0B1020] cursor-pointer"
+                  disabled={launchingDemo}
+                  onClick={() => void handleLaunchInstantDemo()}
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/[0.07] backdrop-blur-md px-6 text-sm sm:text-base font-bold text-white hover:bg-white/[0.14] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <Compass className="h-4 w-4 text-[#F24822]" />
-                  <span>45s Solo Cold Feet Check</span>
+                  {launchingDemo ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin text-[#C8FF00]" />
+                      <span>Launching Demo Squad...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4 text-[#C8FF00]" />
+                      <span>Try Live Demo Room</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              {/* Clean Expandable "Have a squad code?" Link */}
-              <div className="pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.pop();
-                    setShowCodeJoin((v) => !v);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0B1020]/80 hover:text-[#F24822] transition-colors cursor-pointer"
+              {/* Inline Glassmorphic Join Room Code Bar */}
+              <div className="max-w-md space-y-1.5">
+                <form
+                  onSubmit={handleQuickJoin}
+                  className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-1.5 focus-within:border-[#C8FF00]/60 transition-colors"
                 >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span className="underline underline-offset-4">Have a squad code?</span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform ${
-                      showCodeJoin ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                  <div className="flex flex-1 items-center gap-2.5 pl-3">
+                    <KeyRound className="h-4 w-4 text-white/50 shrink-0" />
+                    <input
+                      type="text"
+                      value={joinCode}
+                      onChange={(e) => {
+                        setJoinCode(e.target.value.toUpperCase());
+                        if (joinError) setJoinError("");
+                      }}
+                      placeholder="Have a squad code? e.g. TRP482"
+                      maxLength={8}
+                      className="w-full bg-transparent py-2 font-mono text-sm font-semibold uppercase tracking-wider text-white placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-white/45 focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#C8FF00] px-4 text-xs font-extrabold text-[#070B14] hover:bg-[#B5E800] transition-colors cursor-pointer shrink-0"
+                  >
+                    <span>Join</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </form>
+                {joinError && (
+                  <p className="text-xs font-semibold text-rose-400 pl-2">{joinError}</p>
+                )}
+              </div>
 
-                <AnimatePresence>
-                  {showCodeJoin && (
-                    <motion.form
-                      initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                      animate={{ opacity: 1, height: "auto", marginTop: 10 }}
-                      exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                      onSubmit={handleQuickJoin}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex items-center gap-2 rounded-2xl border-2 border-[#0B1020] bg-white p-1.5 max-w-sm">
-                        <input
-                          type="text"
-                          value={joinCode}
-                          onChange={(e) => {
-                            setJoinCode(e.target.value.toUpperCase());
-                            if (joinError) setJoinError("");
-                          }}
-                          placeholder="Enter code (e.g. TRP482)"
-                          maxLength={8}
-                          className="flex-1 bg-transparent px-3 py-1.5 font-mono text-sm font-extrabold uppercase tracking-widest text-[#0B1020] placeholder:font-sans placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8A92A3] focus:outline-none"
-                        />
-                        <button
-                          type="submit"
-                          className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#0B1020] px-3.5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] cursor-pointer shrink-0"
-                        >
-                          <span>Join</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      {joinError && (
-                        <p className="mt-1.5 text-xs font-bold text-[#F24822]">{joinError}</p>
-                      )}
-                    </motion.form>
-                  )}
-                </AnimatePresence>
+              {/* Clean Trust Strip */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-white/60">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-[#C8FF00]" />
+                  No signup required
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Compass className="h-4 w-4 text-[#C8FF00]" />
+                  Strictly adventures (no hotel/flight bloat)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="h-4 w-4 text-[#C8FF00]" />
+                  Works for 2–8 friends on day one
+                </span>
               </div>
             </motion.div>
 
-            {/* Right Column: Clean Interactive Bucketlistt Preview Swipe Card */}
+            {/* Right Interactive Glassmorphic Adventure Deck */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
             >
-              <div className="mx-auto max-w-md rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-4 text-white shadow-[0_12px_0_rgba(11,16,32,0.14),0_26px_54px_-20px_rgba(11,16,32,0.45)]">
-                {/* Clean Card Header */}
-                <div className="flex items-center justify-between gap-2 pb-3 px-1">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#C8FF00] text-[#0B1020]">
-                      <Gamepad2 className="h-4 w-4" />
-                    </span>
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#C8FF00] truncate">
-                      Try Dare ya Bail? · India
+              <div className="mx-auto max-w-md rounded-[30px] border border-white/15 bg-[#0D1426]/90 backdrop-blur-xl p-4 sm:p-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)]">
+                {/* Deck Header */}
+                <div className="flex items-center justify-between gap-2 pb-3.5 px-1">
+                  <div>
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
+                      Interactive Preview · Dare ya Bail
+                    </p>
+                    <p className="text-xs text-white/65 mt-0.5">
+                      Drag or tap to test your squad&apos;s reaction
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white/80">
+                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] font-semibold text-white/80">
                     {(cardIndex % SAMPLE_EXPERIENCES.length) + 1}/{SAMPLE_EXPERIENCES.length}
                   </span>
                 </div>
 
-                {/* High-Res Photo Swipe Card — zero clipped pills or text overflow */}
-                <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden rounded-[22px] bg-[#16203A]">
-                  <AnimatePresence mode="wait">
+                {/* Swipeable Photo Card */}
+                <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden rounded-[22px] bg-[#121C32]">
+                  <AnimatePresence mode="wait" custom={exitDirection}>
                     <motion.div
                       key={currentExp.id}
-                      initial={{ opacity: 0, scale: 0.95, x: exitDirection * 25 }}
+                      initial={{ opacity: 0, scale: 0.95, x: exitDirection * 24 }}
                       animate={{ opacity: 1, scale: 1, x: 0 }}
                       exit={{
                         opacity: 0,
-                        scale: 0.9,
-                        x: exitDirection * -120,
-                        rotate: exitDirection * -8,
+                        scale: 0.92,
+                        x: exitDirection * -110,
+                        rotate: exitDirection * -6,
                       }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       drag="x"
                       dragConstraints={{ left: 0, right: 0 }}
                       dragElastic={0.45}
@@ -302,35 +311,38 @@ export function LandingHero() {
                         src={currentExp.imageUrl}
                         alt={currentExp.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 440px"
+                        sizes="(max-width: 768px) 100vw, 420px"
                         className="object-cover"
                         priority
                       />
-                      {/* Clean dark bottom gradient so white typography is always razor-sharp */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/60 to-[#0B1020]/15" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/45 to-transparent" />
 
-                      {/* Non-overlapping top pills with safe flex-wrap */}
-                      <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1020]/85 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-white border border-white/15">
-                          <span>{currentMeta?.emoji ?? "🏔️"}</span>
-                          <span>{currentMeta?.vibeTag ?? currentExp.category}</span>
+                      {/* Top Badges */}
+                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#070B14]/80 backdrop-blur-md border border-white/15 px-3 py-1 text-xs font-semibold text-white">
+                          <MapPin className="h-3.5 w-3.5 text-[#C8FF00]" />
+                          {currentMeta?.locationVibe}
                         </span>
-                        <span className="rounded-full bg-[#C8FF00] px-2.5 py-1 text-[10px] font-extrabold text-[#0B1020]">
-                          {currentMeta?.isSafeMode
-                            ? "🛡️ Safe-Mode"
-                            : `Thrill ${"⚡".repeat(Math.min(currentMeta?.thrillLevel ?? 3, 5))}`}
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                            currentMeta?.isSafeMode
+                              ? "bg-[#C8FF00] text-[#070B14]"
+                              : "bg-[#FF4D2A] text-white"
+                          }`}
+                        >
+                          {currentMeta?.isSafeMode ? "Safe-Mode" : "High Thrill"}
                         </span>
                       </div>
 
-                      {/* Bottom typography locked inside clean padding */}
-                      <div className="absolute bottom-3.5 left-3.5 right-3.5 space-y-1">
-                        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00] truncate">
-                          {currentMeta?.locationVibe} · {currentMeta?.durationHint}
+                      {/* Bottom Info */}
+                      <div className="absolute bottom-4 left-4 right-4 space-y-1.5">
+                        <p className="font-mono text-[10px] uppercase tracking-widest text-[#C8FF00]">
+                          {currentMeta?.durationHint} · {currentMeta?.lockPriceHint}
                         </p>
-                        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">
+                        <h2 className="font-display text-2xl font-extrabold text-white leading-tight">
                           {currentExp.name}
                         </h2>
-                        <p className="text-xs text-white/85 leading-snug line-clamp-2">
+                        <p className="text-xs text-white/80 leading-relaxed">
                           {currentMeta?.darePrompt}
                         </p>
                       </div>
@@ -338,49 +350,49 @@ export function LandingHero() {
                   </AnimatePresence>
                 </div>
 
-                {/* Tactile Controls */}
-                <div className="mt-3.5 grid grid-cols-3 gap-2">
+                {/* Action Buttons */}
+                <div className="mt-4 grid grid-cols-3 gap-2.5">
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("bail")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/10 py-3 text-xs font-extrabold text-rose-300 hover:bg-rose-500/20 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] py-3 text-xs font-bold text-rose-300 hover:bg-rose-500/20 hover:border-rose-400/40 active:scale-95 transition-all cursor-pointer"
                   >
-                    <Skull className="h-4 w-4" />
+                    <X className="h-4 w-4" />
                     <span>Bail</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("dream")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl border border-amber-300/30 bg-amber-400/15 py-3 text-xs font-extrabold text-amber-200 hover:bg-amber-400/25 active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-300/25 bg-amber-400/10 py-3 text-xs font-bold text-amber-200 hover:bg-amber-400/20 active:scale-95 transition-all cursor-pointer"
                   >
                     <Star className="h-4 w-4" />
-                    <span>Dream</span>
+                    <span>Bucket List</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMiniSwipe("send")}
-                    className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#C8FF00] py-3 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_3px_0_#8DB700]"
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[#C8FF00] py-3 text-xs font-extrabold text-[#070B14] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer"
                   >
                     <Flame className="h-4 w-4" />
-                    <span>Full Send!</span>
+                    <span>Full Send</span>
                   </button>
                 </div>
 
-                {/* Compact Live Feedback Bar */}
-                <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-white/[0.07] border border-white/10 px-3.5 py-2.5 min-h-[44px]">
-                  <p className="text-xs font-medium text-white/85 leading-snug">
-                    {lastSwipeReaction ?? "👆 Swipe card or tap Full Send to test your nerve!"}
+                {/* Feedback Strip */}
+                <div className="mt-3.5 min-h-[44px] flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                  <p className="text-xs text-white/80 leading-snug">
+                    {lastSwipeReaction ?? "Swipe left or right to preview all 6 India adventures."}
                   </p>
                   {demoSwipesDone >= 1 && (
                     <button
                       type="button"
                       onClick={() => {
-                        sfx.win();
+                        sfx.pop();
                         router.push("/squad");
                       }}
-                      className="shrink-0 rounded-xl bg-[#F24822] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#DC3B17] cursor-pointer"
+                      className="shrink-0 rounded-lg bg-[#C8FF00] px-2.5 py-1.5 text-[11px] font-extrabold text-[#070B14] hover:bg-[#B5E800] cursor-pointer"
                     >
-                      Play w/ Squad →
+                      Sync Squad →
                     </button>
                   )}
                 </div>
@@ -388,57 +400,96 @@ export function LandingHero() {
             </motion.div>
           </div>
         </div>
+
+        {/* Bottom Live Destination Strip */}
+        <div className="relative z-10 border-t border-white/10 bg-[#070B14]/75 backdrop-blur-md">
+          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex items-center gap-4 overflow-x-auto no-scrollbar">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-white/45 shrink-0">
+              FEATURED INDIA HUBS
+            </span>
+            <div className="flex items-center gap-3">
+              {SAMPLE_EXPERIENCES.map((exp, idx) => {
+                const active = idx === cardIndex % SAMPLE_EXPERIENCES.length;
+                return (
+                  <button
+                    key={exp.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.pop();
+                      setCardIndex(idx);
+                    }}
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#C8FF00] text-[#070B14]"
+                        : "border border-white/10 bg-white/[0.04] text-white/70 hover:text-white hover:border-white/25"
+                    }`}
+                  >
+                    {exp.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* Compact 4 Mini-Games Strip — Snappy Game App Feel (No SaaS Fluff) */}
-      <section className="bg-[#FAF9F6]">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-          <div className="flex items-center justify-between gap-4 mb-5">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B1020]">
-              4 games inside every private squad room
-            </h2>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.pop();
-                router.push("/squad");
-              }}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-extrabold text-[#F24822] hover:underline cursor-pointer"
-            >
-              <span>Open a room now</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+      {/* SECTION 2: Full Interactive India Adventure Explorer */}
+      <AdventureExplorerSection />
 
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {MINI_GAMES_STRIP.map((game) => (
-              <motion.button
-                key={game.tag}
-                type="button"
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  sfx.pop();
-                  router.push("/squad");
-                }}
-                className={`text-left rounded-3xl border-2 p-4 transition-shadow hover:shadow-md cursor-pointer ${game.bg}`}
-              >
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-xl shadow-2xs">
-                    {game.emoji}
-                  </span>
-                  <span className="rounded-full bg-[#0B1020] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#C8FF00]">
-                    GAME {game.tag}
-                  </span>
-                </div>
-                <h3 className="font-display text-base font-extrabold text-[#0B1020]">
-                  {game.title}
-                </h3>
-                <p className="text-xs text-[#121726]/80 mt-1 leading-relaxed">
-                  {game.description}
+      {/* SECTION 3 & 4: Interactive Squad Room Architecture + Why Group Plans Stall */}
+      <SquadFlowShowcase />
+
+      {/* SECTION 5: Full-Bleed Cinematic Closing CTA */}
+      <section className="relative bg-[#F8F7F4] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[36px] bg-[#070B14] text-white shadow-2xl">
+            <Image
+              src="/images/tehri-paragliding.jpg"
+              alt="Tehri Lake Paragliding"
+              fill
+              sizes="100vw"
+              className="object-cover opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070B14] via-[#070B14]/85 to-[#070B14]/40" />
+
+            <div className="relative z-10 p-8 sm:p-14 lg:p-16 grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#C8FF00]">
+                  5-Second Setup · Zero Signup
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]">
+                  Ready to move your group out of chat and onto the ledge?
+                </h2>
+                <p className="text-base text-white/75 max-w-xl leading-relaxed">
+                  Create a private room, drop the link in WhatsApp, and let TripSync settle the
+                  adventure, hidden budget, comfort checks, and weekend in under 60 seconds.
                 </p>
-              </motion.button>
-            ))}
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.pop();
+                    router.push("/squad");
+                  }}
+                  className="btn-tactile-lime w-full inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#C8FF00] px-7 text-base font-extrabold text-[#070B14] cursor-pointer"
+                >
+                  <Users className="h-5 w-5" />
+                  <span>Create a Private Squad Room</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  disabled={launchingDemo}
+                  onClick={() => void handleLaunchInstantDemo()}
+                  className="w-full inline-flex h-13 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md px-6 text-sm font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
+                >
+                  <Sparkles className="h-4 w-4 text-[#C8FF00]" />
+                  <span>{launchingDemo ? "Launching..." : "Open Instant Demo Room (3 Friends)"}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

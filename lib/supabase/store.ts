@@ -536,6 +536,20 @@ export async function getAggregatedDashboardMetrics(
   const budgetsRevealed = countEvents("budget_revealed");
   const boardingPassesShared = countEvents("boarding_pass_shared");
   const bucketlisttClicks = countEvents("bucketlistt_click");
+  const photosDropped = countEvents("photo_dropped");
+  const stealTripClicks = countEvents("steal_trip_clicked");
+
+  const beforeEvents = events.filter((e) => e.event_name === "before_intent_logged");
+  const beforeReadyCount = beforeEvents.filter(
+    (e) => e.properties?.mood === "ready_to_book"
+  ).length;
+  const beforeColdFeetCount = beforeEvents.filter(
+    (e) => e.properties?.mood === "cold_feet_browsing"
+  ).length;
+  const beforeReadyRate = safePercentage(
+    beforeReadyCount,
+    beforeReadyCount + beforeColdFeetCount
+  );
 
   const pulseEvents = events.filter((e) => e.event_name === "booking_intent_pulse");
   const bookingIntentYes = pulseEvents.filter(
@@ -602,6 +616,11 @@ export async function getAggregatedDashboardMetrics(
       budgetsRevealed,
       boardingPassesShared,
       bucketlisttClicks,
+      photosDropped,
+      stealTripClicks,
+      beforeReadyCount,
+      beforeColdFeetCount,
+      beforeReadyRate,
       bookingIntentYes,
       bookingIntentThinking,
       bookingIntentYesRate,

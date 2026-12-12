@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Eye, EyeOff, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import { BUDGET_TIERS } from "@/data/squadGames";
-import { trackEvent } from "@/lib/analytics/client";
 import { sfx } from "@/lib/sound/sfx";
 import type {
   BudgetTierId,
@@ -37,11 +36,6 @@ export function BudgetPokerGame({
 
   const handleSelect = async (tierId: BudgetTierId) => {
     sfx.flip();
-    if (tierId === "chill") {
-      void trackEvent("hesitation_logged", {
-        properties: { reason: "Budget", source: "budget_poker_chill_tier", room_code: room.code },
-      });
-    }
     await onPickBudget(tierId);
   };
 
@@ -50,15 +44,6 @@ export function BudgetPokerGame({
     if (next) {
       sfx.win();
       onCelebrate();
-      void trackEvent("budget_revealed", {
-        properties: {
-          room_code: room.code,
-          sweet_spot: summary.budgetResult.sweetSpotRange,
-        },
-      });
-      void trackEvent("game_completed", {
-        properties: { game: "budget_poker", room_code: room.code },
-      });
     } else {
       sfx.pop();
     }
@@ -67,72 +52,92 @@ export function BudgetPokerGame({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[30px] border-2 border-[#0B1020] bg-white p-5 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.1)]">
+      <div className="rounded-[28px] border border-[#E5E1D8] bg-white p-6 sm:p-8 shadow-[0_16px_45px_-28px_rgba(11,18,33,0.14)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#FACC15] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#0B1020]">
-              🃏 GAME 02 · SECRET BUDGET POKER
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1221] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
+              Step 02 · Secret Budget Poker
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-2">
-              Drop your comfy budget secretly.
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-2.5">
+              Drop your comfortable adventure spend privately.
             </h2>
             <p className="text-sm text-[#525B6D] mt-1">
               Nobody ever sees your individual card — we only reveal the{" "}
-              <strong className="text-[#0B1020]">safe group sweet spot</strong>!
+              <strong className="text-[#0F172A]">safe group sweet spot</strong> plus the estimated
+              10% Bucketlistt lock-today range.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-2xl bg-[#FAF9F6] border border-[#E6E1D6] px-4 py-2.5 self-start">
-            <Lock className="h-4 w-4 text-[#0B1020]" />
-            <span className="text-xs font-extrabold text-[#0B1020]">
+          <div className="inline-flex items-center gap-2 rounded-2xl bg-[#F8F7F4] border border-[#E5E1D8] px-4 py-2.5 self-start shrink-0">
+            <Lock className="h-4 w-4 text-[#0F172A]" />
+            <span className="text-xs font-bold text-[#0F172A]">
               {votedCount}/{room.members.length} cards down
             </span>
           </div>
         </div>
 
-        {/* 4 Secret Poker Cards */}
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4 Secret Budget Cards */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BUDGET_TIERS.map((tier) => {
             const isSelected = myChoice === tier.id;
             return (
               <motion.button
                 key={tier.id}
                 type="button"
-                whileHover={{ y: -4 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.985 }}
                 onClick={() => void handleSelect(tier.id)}
-                className={`relative text-left rounded-3xl border-2 p-5 transition-all cursor-pointer ${
+                className={`relative text-left rounded-3xl border p-5 transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? "border-[#0B1020] bg-[#C8FF00] shadow-[0_6px_0_#0B1020]"
-                    : "border-[#E6E1D6] bg-[#FAF9F6] hover:border-[#0B1020]/50 hover:bg-white"
+                    ? "border-[#0B1221] bg-[#0B1221] text-white shadow-lg"
+                    : "border-[#E5E1D8] bg-[#F8F7F4]/80 hover:border-[#0B1221]/40 hover:bg-white text-[#0F172A]"
                 }`}
               >
-                {isSelected && (
-                  <span className="absolute top-3.5 right-3.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1020] text-[#C8FF00]">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                )}
-                <div className="text-3xl mb-2.5">{tier.emoji}</div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B1020]/70">
-                  {tier.label}
-                </p>
-                <p className="font-display text-2xl font-extrabold text-[#0B1020] mt-1">
-                  {tier.range}
-                </p>
-                <p className="text-[11px] font-extrabold text-[#F24822] mt-1">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl">{tier.emoji}</span>
+                    {isSelected && (
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C8FF00] text-[#070B14]">
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </div>
+                  <p
+                    className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
+                      isSelected ? "text-[#C8FF00]" : "text-[#525B6D]"
+                    }`}
+                  >
+                    {tier.label}
+                  </p>
+                  <p className="font-display text-2xl font-extrabold mt-1">{tier.range}</p>
+                  <p
+                    className={`text-xs mt-2 leading-relaxed ${
+                      isSelected ? "text-white/75" : "text-[#525B6D]"
+                    }`}
+                  >
+                    {tier.tagline}
+                  </p>
+                </div>
+
+                <div
+                  className={`mt-4 pt-3 border-t font-mono text-[11px] font-semibold ${
+                    isSelected
+                      ? "border-white/15 text-[#C8FF00]"
+                      : "border-[#E5E1D8] text-[#0F172A]"
+                  }`}
+                >
                   {tier.lockTodayHint}
-                </p>
-                <p className="text-xs text-[#121726]/75 mt-2 leading-relaxed">{tier.tagline}</p>
+                </div>
               </motion.button>
             );
           })}
         </div>
 
         {/* Face-down Table & Reveal */}
-        <div className="mt-7 rounded-[26px] bg-[#0B1020] p-5 sm:p-6 text-white space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-7 rounded-[24px] bg-[#070B14] p-6 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-[#C8FF00]">
-                Poker Table · Privacy Protected
+                Privacy-Protected Table
               </p>
               <h3 className="font-display text-lg font-extrabold mt-0.5">
                 Squad Cards on the Table
@@ -143,98 +148,74 @@ export function BudgetPokerGame({
               type="button"
               disabled={votedCount === 0}
               onClick={() => void handleReveal()}
-              className="btn-tactile-lime inline-flex h-11 items-center gap-2 rounded-xl bg-[#C8FF00] px-4 text-xs font-extrabold text-[#0B1020] disabled:opacity-40 cursor-pointer"
+              className="btn-tactile-lime inline-flex h-11 items-center gap-2 rounded-xl bg-[#C8FF00] px-4 text-xs font-extrabold text-[#070B14] disabled:opacity-40 cursor-pointer"
             >
               {room.budgetRevealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               <span>
-                {room.budgetRevealed ? "Hide Sweet Spot" : "Reveal Group Sweet Spot!"}
+                {room.budgetRevealed ? "Hide Sweet Spot" : "Reveal Group Sweet Spot"}
               </span>
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 mb-5">
             {room.members.map((member) => {
               const hasVoted = Boolean(room.budgets[member.id]);
               return (
                 <div
                   key={member.id}
-                  className={`inline-flex items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-bold ${
+                  className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
                     hasVoted
-                      ? "border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00]"
+                      ? "border-[#C8FF00]/45 bg-[#C8FF00]/12 text-[#C8FF00]"
                       : "border-white/15 bg-white/5 text-white/55"
                   }`}
                 >
                   <span>{member.avatar}</span>
                   <span>{member.name}</span>
-                  <span>{hasVoted ? "🃏 Locked" : "⏳ Picking..."}</span>
+                  <span className="font-mono text-[10px]">{hasVoted ? "LOCKED" : "PICKING"}</span>
                 </div>
               );
             })}
           </div>
 
-          {/* Revealed Safe Zone + BOLD BUCKETLISTT 10% LOCK HIGHLIGHT CARD */}
           {room.budgetRevealed && summary.budgetResult.isReady ? (
-            <div className="space-y-3.5">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl bg-[#C8FF00] p-5 text-[#0B1020] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-extrabold uppercase tracking-wider">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>Squad Safe Budget Sweet Spot</span>
-                  </div>
-                  <p className="font-display text-2xl sm:text-3xl font-extrabold">
-                    {summary.budgetResult.sweetSpotRange} · {summary.budgetResult.sweetSpotLabel}
-                  </p>
-                  <p className="text-xs font-semibold text-[#0B1020]/80 max-w-lg">
-                    {summary.budgetResult.vibeNote}
-                  </p>
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl bg-[#C8FF00] p-5 text-[#070B14] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Safe Group Adventure Zone</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.pop();
-                    onNextGame("roast");
-                  }}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0B1020] px-5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] cursor-pointer shrink-0"
-                >
-                  <span>Next: Squad Roast Titles 😂</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </motion.div>
-
-              {/* High-Conversion Bucketlistt 10% Lock Highlight Card */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.12 }}
-                className="rounded-2xl border-2 border-[#F24822] bg-[#F24822] p-4 sm:p-5 text-white flex items-start gap-3.5 shadow-[0_6px_24px_-8px_rgba(242,72,34,0.6)]"
+                <p className="font-display text-2xl sm:text-3xl font-extrabold">
+                  {summary.budgetResult.sweetSpotRange} · {summary.budgetResult.sweetSpotLabel}
+                </p>
+                <p className="font-mono text-xs font-bold">
+                  {summary.budgetResult.lockTodayHint}
+                </p>
+                <p className="text-xs font-medium text-[#070B14]/80 max-w-lg">
+                  {summary.budgetResult.vibeNote}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.pop();
+                  onNextGame("shield");
+                }}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#070B14] px-5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#121C32] cursor-pointer shrink-0"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B1020] text-[#C8FF00]">
-                  <Zap className="h-5 w-5 fill-[#C8FF00]" />
-                </span>
-                <div>
-                  <p className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#C8FF00]">
-                    BUCKETLISTT 10% LOCK ADVANTAGE
-                  </p>
-                  <p className="font-display text-base sm:text-lg font-extrabold leading-snug mt-0.5">
-                    Good news: On Bucketlistt, you only pay 10% today to lock your slot — pay the
-                    rest when you reach!
-                  </p>
-                  <p className="text-xs font-semibold text-white/90 mt-1">
-                    Estimated lock today: <span className="underline">{summary.budgetResult.lockTodayHint}</span> — no one has to front the entire group&apos;s money.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
+                <span>Next: Cold Feet Shield</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </motion.div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5 flex items-center gap-2.5 text-xs text-white/75">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 flex items-center gap-2.5 text-xs text-white/75">
               <ShieldCheck className="h-4 w-4 text-[#C8FF00] shrink-0" />
               <span>
-                Pick a card above, then hit <strong>Reveal Group Sweet Spot</strong> to unlock the
-                safe budget zone + Bucketlistt 10% lock perk.
+                Everyone drops a card first, then click <strong>Reveal Group Sweet Spot</strong> to
+                see the safe adventure spend zone for the whole group.
               </span>
             </div>
           )}

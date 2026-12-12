@@ -2,7 +2,7 @@ export type SquadGameId =
   | "lobby"
   | "swipe"
   | "budget"
-  | "roast"
+  | "shield"
   | "wheel"
   | "pass";
 
@@ -51,8 +51,8 @@ export interface SquadRoom {
   /** memberId -> BudgetTierId */
   budgets: Record<string, BudgetTierId>;
   budgetRevealed: boolean;
-  /** promptId -> voterMemberId -> targetMemberId */
-  roasts: Record<string, Record<string, string>>;
+  /** memberId -> comfort guardrail IDs (strictly anonymous in group radar) */
+  comfortSignals: Record<string, string[]>;
   /** memberId -> weekendId[] */
   weekends: Record<string, string[]>;
   /** Last wheel spin result */
@@ -94,15 +94,18 @@ export interface ComputedSquadSummary {
     vibeNote: string;
     isReady: boolean;
   };
-  roastTitles: {
-    memberId: string;
-    memberName: string;
-    avatar: string;
-    roastTitle: string;
-    roastEmoji: string;
-    votes: number;
-    promptTitle: string;
-  }[];
+  comfortRadar: {
+    respondedMembers: number;
+    totalMembers: number;
+    signals: {
+      id: string;
+      emoji: string;
+      label: string;
+      checkAction: string;
+      count: number;
+      affectsWinningAdventure: boolean;
+    }[];
+  };
   bestWeekend: {
     id: string;
     label: string;

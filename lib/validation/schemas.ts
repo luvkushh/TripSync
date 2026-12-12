@@ -62,7 +62,10 @@ export const analyticsEventSchema = z.object({
     "boarding_pass_shared",
     "bucketlistt_click",
     "booking_intent_pulse",
+    "before_intent_logged",
     "hesitation_logged",
+    "photo_dropped",
+    "steal_trip_clicked",
   ]),
   timestamp: z.string().optional(),
   properties: z

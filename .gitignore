@@ -42,3 +42,4 @@ next-env.d.ts
 # Local demo persistence store
 .cold-feet-local-data.json
 .tripsync-squads-local.json
+.tripsync-community-local.json

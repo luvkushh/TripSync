@@ -1,25 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Calendar,
   Check,
   Copy,
-  ExternalLink,
   Flame,
   Hand,
   MessageCircle,
-  Plane,
-  Sparkles,
+  Share2,
+  ShieldCheck,
   Wallet,
-  Zap,
 } from "lucide-react";
+import { BrandMark } from "@/components/layout/BrandMark";
+import { BucketlisttHandoffCard } from "@/components/receipt/BucketlisttHandoffCard";
 import { WEEKEND_OPTIONS } from "@/data/squadGames";
-import { trackEvent } from "@/lib/analytics/client";
 import { sfx } from "@/lib/sound/sfx";
-import { buildBucketlisttHandoffTarget } from "@/lib/tracking/handoff";
 import type { ComputedSquadSummary, SquadMember, SquadRoom } from "@/types/squad";
 
 interface DatesAndBoardingPassProps {
@@ -42,17 +39,10 @@ export function DatesAndBoardingPass({
   const myWeekends = new Set(room.weekends[currentMember.id] ?? []);
   const isCommitted = Boolean(currentMember.committedAt);
 
-  // Hold-to-Commit Pinky Promise
   const [holdProgress, setHoldProgress] = useState(0);
   const [isHolding, setIsHolding] = useState(false);
   const holdTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  // Share copy feedback
   const [copiedSummary, setCopiedSummary] = useState(false);
-
-  // 1-tap Booking Intent Micro-Pulse ("Would you book now? Yes / Still thinking")
-  const [intentChoice, setIntentChoice] = useState<"yes_book_now" | "still_thinking" | null>(null);
-  const [thinkingReason, setThinkingReason] = useState<"Budget" | "Fear" | "Dates" | null>(null);
 
   useEffect(() => {
     return () => {
@@ -64,7 +54,7 @@ export function DatesAndBoardingPass({
     if (isCommitted) return;
     setIsHolding(true);
     const startTime = Date.now();
-    const duration = 2000;
+    const duration = 2200;
 
     holdTimerRef.current = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -83,98 +73,35 @@ export function DatesAndBoardingPass({
   const cancelHold = () => {
     if (holdTimerRef.current) clearInterval(holdTimerRef.current);
     setIsHolding(false);
-    if (!isCommitted) setHoldProgress(0);
+    if (!isCommitted) {
+      setHoldProgress(0);
+    }
   };
 
   const buildShareText = () => {
     const shareUrl =
       typeof window !== "undefined" ? `${window.location.origin}/squad/${room.code}` : "";
-    const titlesLine =
-      summary.roastTitles.length > 0
-        ? "\n😂 Squad Roast Titles:\n" +
-          summary.roastTitles
-            .slice(0, 4)
-            .map((r) => `• ${r.roastEmoji} ${r.roastTitle}: ${r.memberName}`)
+    const checksLine =
+      summary.comfortRadar.signals.length > 0
+        ? "\nAnonymous Checks Before Booking:\n" +
+          summary.comfortRadar.signals
+            .slice(0, 3)
+            .map((s) => `• ${s.label} (${s.count})`)
             .join("\n")
         : "";
 
-    return `🎫 COLDFEET × BUCKETLISTT BOARDING PASS
-Squad: ${room.name} (Code: ${room.code})
-🔥 Winning Adventure: ${summary.winningAdventure.emoji} ${summary.winningAdventure.name}
-⚡ 10% Lock Price: ${summary.budgetResult.lockTodayHint} (Pay rest at venue!)
-📅 Best Weekend: ${summary.bestWeekend ? `${summary.bestWeekend.label} (${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} free)` : "Tap to vote!"}
-🤙 Pinky Promises: ${summary.committedCount}/${room.members.length}${titlesLine}
+    return `TRIPSYNC SQUAD ADVENTURE PASS
+Squad: ${room.name} (Room: ${room.code})
+Winning Adventure: ${summary.winningAdventure.name}
+Safe Adventure Budget: ${summary.budgetResult.sweetSpotRange} (${summary.budgetResult.lockTodayHint})
+Best Weekend: ${summary.bestWeekend ? `${summary.bestWeekend.label} (${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} free)` : "Tap to pick!"}
+Squad Locked In: ${summary.committedCount}/${room.members.length}${checksLine}
 
-I dare you to join & lock your 10% slot: ${shareUrl}`;
+Open live squad room: ${shareUrl}`;
   };
 
-  const handleBucketlisttClick = async () => {
-    sfx.win();
-    const handoff = buildBucketlisttHandoffTarget(
-      summary.winningAdventure.experienceId,
-      "boarding_pass_10pct_cta"
-    );
-
-    // Log real anonymous bucketlistt_click BEFORE opening
-    await trackEvent("bucketlistt_click", {
-      properties: {
-        room_code: room.code,
-        experience_id: summary.winningAdventure.experienceId,
-        experience_name: summary.winningAdventure.name,
-        team_tag: handoff.campaignTag,
-        destination: handoff.destinationUrl,
-      },
-    });
-
-    if (handoff.destinationUrl) {
-      window.open(handoff.destinationUrl, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  const handleSharePassWhatsApp = async () => {
+  const handleCopySummary = async () => {
     sfx.pop();
-    const text = buildShareText();
-    const shareUrl =
-      typeof window !== "undefined" ? `${window.location.origin}/squad/${room.code}` : "";
-
-    void trackEvent("boarding_pass_shared", {
-      properties: {
-        room_code: room.code,
-        experience_id: summary.winningAdventure.experienceId,
-        channel: "whatsapp_or_webshare",
-      },
-    });
-
-    // Prefer native Web Share on mobile if available; otherwise open WhatsApp + copy fallback
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({
-          title: `ColdFeet Boarding Pass — ${room.name}`,
-          text,
-          url: shareUrl,
-        });
-        return;
-      } catch {
-        // Fallback to WhatsApp URL
-      }
-    }
-
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
-  const handleCopyPassLink = async () => {
-    sfx.pop();
-    void trackEvent("boarding_pass_shared", {
-      properties: {
-        room_code: room.code,
-        experience_id: summary.winningAdventure.experienceId,
-        channel: "copy_pass",
-      },
-    });
     try {
       await navigator.clipboard.writeText(buildShareText());
       setCopiedSummary(true);
@@ -184,282 +111,55 @@ I dare you to join & lock your 10% slot: ${shareUrl}`;
     }
   };
 
-  const handleIntentPulse = (intent: "yes_book_now" | "still_thinking") => {
+  const handleWhatsAppShare = () => {
     sfx.pop();
-    setIntentChoice(intent);
-    if (intent === "yes_book_now") {
-      onCelebrate();
-    }
-    void trackEvent("booking_intent_pulse", {
-      properties: {
-        intent,
-        room_code: room.code,
-        experience_id: summary.winningAdventure.experienceId,
-      },
-    });
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(buildShareText())}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
-  const handleThinkingReason = (reason: "Budget" | "Fear" | "Dates") => {
+  const handleNativeShare = async () => {
     sfx.pop();
-    setThinkingReason(reason);
-    void trackEvent("hesitation_logged", {
-      properties: {
-        reason,
-        source: "boarding_pass_pulse",
-        room_code: room.code,
-      },
-    });
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: `TripSync Adventure Pass — ${room.name}`,
+          text: buildShareText(),
+        });
+        return;
+      } catch {
+        // cancelled
+      }
+    }
+    await handleCopySummary();
   };
 
   const maxWeekendCount = Math.max(1, ...Object.values(summary.weekendCounts));
 
   return (
     <div className="space-y-6">
-      {/* PARTIFUL-STYLE SHAREABLE ADVENTURE BOARDING PASS (HERO OF FINAL SCREEN) */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mx-auto max-w-3xl relative overflow-hidden rounded-[32px] border-2 border-[#0B1020] bg-[#0B1020] text-white shadow-[0_14px_0_rgba(11,16,32,0.14),0_28px_60px_-20px_rgba(11,16,32,0.45)]"
-      >
-        {/* Top Hero Image Strip of Winning Bucketlistt Adventure */}
-        <div className="relative h-52 sm:h-60 w-full overflow-hidden">
-          <Image
-            src={summary.winningAdventure.imageUrl}
-            alt={summary.winningAdventure.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/55 to-[#0B1020]/25" />
-
-          {/* Top Boarding Pass Header Bar */}
-          <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1020]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#C8FF00]">
-              <Plane className="h-3.5 w-3.5" />
-              COLDFEET × BUCKETLISTT PASS
-            </span>
-            <span className="rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-xs font-extrabold tracking-widest text-[#0B1020]">
-              CODE · {room.code}
-            </span>
-          </div>
-
-          {/* Winning Adventure Title */}
-          <div className="absolute bottom-4 left-5 right-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C8FF00]">
-              SQUAD: {room.name}
-            </p>
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight mt-0.5">
-              {summary.winningAdventure.emoji} {summary.winningAdventure.name}
-            </h2>
-          </div>
-        </div>
-
-        {/* Perforated Boarding Pass Ticket Divider */}
-        <div className="relative flex items-center">
-          <div className="h-6 w-3 rounded-r-full bg-[#FAF9F6]" />
-          <div className="flex-1 border-t-2 border-dashed border-white/20" />
-          <div className="h-6 w-3 rounded-l-full bg-[#FAF9F6]" />
-        </div>
-
-        {/* Boarding Pass Body */}
-        <div className="p-5 sm:p-7 space-y-5">
-          {/* Key Trip Specs (10% Lock Price, Squad Match, Best Weekend) */}
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#C8FF00] p-4 text-[#0B1020]">
-              <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-                <Zap className="h-3.5 w-3.5 fill-[#0B1020]" />
-                10% LOCK PRICE
-              </p>
-              <p className="font-display text-lg font-extrabold mt-1 leading-snug">
-                {summary.budgetResult.lockTodayHint}
-              </p>
-              <p className="text-[11px] font-bold opacity-80 mt-0.5">
-                Pay rest when you reach!
-              </p>
+      {/* Top Row: Weekend Overlap Heatmap + Squad Lock-In Pact */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7 rounded-[28px] border border-[#E5E1D8] bg-white p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#525B6D]">
+                Weekend Overlap Heatmap
+              </span>
+              <h3 className="font-display text-xl font-extrabold text-[#0F172A] mt-1">
+                Tap every weekend you&apos;re free
+              </h3>
             </div>
-
-            <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-4">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60 flex items-center gap-1">
-                <Wallet className="h-3.5 w-3.5 text-[#C8FF00]" />
-                BUDGET SWEET SPOT
-              </p>
-              <p className="font-display text-lg font-extrabold text-white mt-1">
-                {summary.budgetResult.sweetSpotRange}
-              </p>
-              <p className="text-[11px] text-white/70 mt-0.5">
-                {summary.budgetResult.sweetSpotLabel}
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-4">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60 flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-[#C8FF00]" />
-                BEST WEEKEND
-              </p>
-              <p className="font-display text-lg font-extrabold text-white mt-1">
-                {summary.bestWeekend ? summary.bestWeekend.label : "Vote Below"}
-              </p>
-              <p className="text-[11px] text-white/70 mt-0.5">
-                {summary.bestWeekend
-                  ? `${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} friends free`
-                  : "Tap your free slots"}
-              </p>
-            </div>
-          </div>
-
-          {/* Squad Roast Titles Section (for IG Stories / WhatsApp bragging) */}
-          <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-4">
-            <p className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#C8FF00] mb-2.5 flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5" />
-              OFFICIAL SQUAD ROAST TITLES
-            </p>
-            {summary.roastTitles.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {summary.roastTitles.map((r) => (
-                  <span
-                    key={r.roastTitle}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-bold text-white"
-                  >
-                    <span>{r.roastEmoji}</span>
-                    <span className="text-white/80">{r.roastTitle}:</span>
-                    <span className="font-extrabold text-[#C8FF00]">
-                      {r.avatar} {r.memberName}
-                    </span>
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xs text-white/65">
-                Play Game 03 (Roast Titles) to stamp funny titles like &ldquo;Certified
-                Ride-or-Die&rdquo; &amp; &ldquo;Camera Crew Only&rdquo; onto this pass!
-              </p>
-            )}
-          </div>
-
-          {/* PRIMARY & SECONDARY HIGH-CONVERSION CTAS */}
-          <div className="space-y-3 pt-1">
-            <button
-              type="button"
-              onClick={() => void handleBucketlisttClick()}
-              className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
-            >
-              <Flame className="h-5 w-5 text-[#C8FF00]" />
-              <span>Check Live 10% Slots on Bucketlistt →</span>
-              <ExternalLink className="h-4 w-4 shrink-0" />
-            </button>
-
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => void handleSharePassWhatsApp()}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 text-xs sm:text-sm font-extrabold text-[#0B1020] hover:brightness-95 transition-all cursor-pointer"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>Share Pass &amp; Dare Squad on WhatsApp</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => void handleCopyPassLink()}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 text-xs sm:text-sm font-bold text-white hover:bg-white/15 transition-colors cursor-pointer"
-              >
-                {copiedSummary ? (
-                  <Check className="h-4 w-4 text-[#C8FF00]" />
-                ) : (
-                  <Copy className="h-4 w-4" />
-                )}
-                <span>{copiedSummary ? "Boarding Pass Copied!" : "Copy Pass & Invite Link"}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* 1-TAP BOOKING INTENT MICRO-PULSE (For Real Hackathon Pitch Metrics!) */}
-          <div className="rounded-2xl border border-white/15 bg-white/[0.05] p-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-                  1-TAP PULSE CHECK
-                </p>
-                <p className="text-sm font-extrabold text-white">
-                  After playing with your squad, would you lock a 10% slot now?
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleIntentPulse("yes_book_now")}
-                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
-                    intentChoice === "yes_book_now"
-                      ? "bg-[#C8FF00] text-[#0B1020] ring-2 ring-white"
-                      : "bg-white/10 text-white hover:bg-[#C8FF00] hover:text-[#0B1020]"
-                  }`}
-                >
-                  Yes, I&apos;m in! 🔥
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleIntentPulse("still_thinking")}
-                  className={`rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
-                    intentChoice === "still_thinking"
-                      ? "bg-white text-[#0B1020]"
-                      : "bg-white/10 text-white/80 hover:bg-white/20"
-                  }`}
-                >
-                  Still thinking 🤔
-                </button>
-              </div>
-            </div>
-
-            {intentChoice === "yes_book_now" && (
-              <p className="mt-2.5 text-xs font-bold text-[#C8FF00]">
-                🎉 Love it! Tap the coral button above to check live 10% slots on Bucketlistt!
-              </p>
-            )}
-
-            {intentChoice === "still_thinking" && (
-              <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-white/75">
-                  What&apos;s still holding you back?
-                </span>
-                {(["Budget", "Fear", "Dates"] as const).map((reason) => (
-                  <button
-                    key={reason}
-                    type="button"
-                    onClick={() => handleThinkingReason(reason)}
-                    className={`rounded-full px-3 py-1 text-xs font-extrabold transition-colors cursor-pointer ${
-                      thinkingReason === reason
-                        ? "bg-[#F24822] text-white"
-                        : "bg-white/10 text-white/90 hover:bg-white/20"
-                    }`}
-                  >
-                    {reason === "Budget" ? "💸 Budget" : reason === "Fear" ? "🫣 Fear" : "📅 Dates"}
-                  </button>
-                ))}
-                {thinkingReason && (
-                  <span className="text-[11px] font-bold text-[#C8FF00]">✓ Logged anonymously!</span>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Bottom Row: Weekend Heatmap + Hold-to-Commit Pinky Promise */}
-      <div className="mx-auto max-w-3xl grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-[28px] border-2 border-[#E6E1D6] bg-white p-5">
-          <div className="flex items-center justify-between gap-2 mb-3.5">
-            <h3 className="font-display text-lg font-extrabold text-[#0B1020]">
-              📅 Tap free weekends
-            </h3>
             {summary.bestWeekend && (
-              <span className="rounded-lg bg-[#0B1020] px-2.5 py-1 text-[11px] font-extrabold text-[#C8FF00]">
-                🔥 {summary.bestWeekend.label}
+              <span className="rounded-xl bg-[#0B1221] px-3 py-1.5 text-xs font-bold text-[#C8FF00]">
+                Top: {summary.bestWeekend.label}
               </span>
             )}
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             {WEEKEND_OPTIONS.map((wk) => {
               const selected = myWeekends.has(wk.id);
               const count = summary.weekendCounts[wk.id] ?? 0;
@@ -473,51 +173,64 @@ I dare you to join & lock your 10% slot: ${shareUrl}`;
                     sfx.pop();
                     void onToggleWeekend(wk.id);
                   }}
-                  className={`text-left rounded-2xl border-2 p-3 transition-all cursor-pointer ${
+                  className={`text-left rounded-2xl border p-3.5 transition-all cursor-pointer ${
                     selected
-                      ? "border-[#0B1020] bg-[#C8FF00]/30 shadow-[0_3px_0_#0B1020]"
+                      ? "border-[#0B1221] bg-[#C8FF00]/25 ring-2 ring-[#0B1221]/10"
                       : isHot
-                        ? "border-emerald-400 bg-emerald-50/70"
-                        : "border-[#E6E1D6] bg-[#FAF9F6] hover:border-[#0B1020]/40"
+                        ? "border-emerald-400 bg-emerald-50/70 hover:border-[#0B1221]"
+                        : "border-[#E5E1D8] bg-[#F8F7F4] hover:border-[#0B1221]/35"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-display text-xs font-extrabold text-[#0B1020]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-sm font-bold text-[#0F172A]">
                       {wk.label}
                     </span>
-                    <span className="rounded-full bg-white border border-[#E6E1D6] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#0B1020]">
-                      {count}/{room.members.length}
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                        isHot
+                          ? "bg-[#0B1221] text-[#C8FF00]"
+                          : "bg-white border border-[#E5E1D8] text-[#525B6D]"
+                      }`}
+                    >
+                      {count}/{room.members.length} free
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#525B6D] mt-0.5">{wk.sublabel}</p>
+                  <p className="text-[11px] text-[#525B6D] mt-1">{wk.sublabel}</p>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Pinky Promise Hold Lock */}
-        <div className="lg:col-span-5 rounded-[28px] border-2 border-[#0B1020] bg-white p-5 flex flex-col justify-between">
+        {/* Hold-to-Commit Squad Pact */}
+        <div className="lg:col-span-5 rounded-[28px] bg-[#070B14] p-6 text-white flex flex-col justify-between shadow-xl">
           <div>
-            <span className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#F24822]">
-              🤙 NO-FLAKING PACT
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
+              No-Flaking Pact
             </span>
-            <h3 className="font-display text-lg font-extrabold text-[#0B1020] mt-1">
-              Pinky Promise Lock
+            <h3 className="font-display text-2xl font-extrabold mt-1.5">
+              Squad Pinky Promise
             </h3>
-            <p className="text-xs text-[#525B6D] mt-1">
-              Hold 2s to seal your spot — zero &ldquo;kal dekhte hain&rdquo; allowed.
+            <p className="text-xs text-white/70 mt-1.5 leading-relaxed">
+              Press and hold for 2 seconds to show you&apos;re genuinely in once official Bucketlistt
+              details check out.
             </p>
           </div>
 
-          <div className="my-4">
+          <div className="my-5">
             {isCommitted ? (
-              <div className="rounded-2xl bg-[#C8FF00] border-2 border-[#0B1020] p-3.5 text-center text-[#0B1020]">
-                <p className="font-display text-sm font-extrabold">🤙 Officially Locked In!</p>
-                <p className="text-[11px] font-bold opacity-80">
-                  {summary.committedCount}/{room.members.length} squad locked
+              <motion.div
+                initial={{ scale: 0.94, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="rounded-2xl bg-[#C8FF00] p-4 text-center text-[#070B14]"
+              >
+                <p className="font-display text-base font-extrabold">
+                  You&apos;re Officially Locked In
                 </p>
-              </div>
+                <p className="text-xs font-semibold opacity-80 mt-0.5">
+                  {summary.committedCount}/{room.members.length} squad members committed
+                </p>
+              </motion.div>
             ) : (
               <button
                 type="button"
@@ -529,19 +242,21 @@ I dare you to join & lock your 10% slot: ${shareUrl}`;
                   startHold();
                 }}
                 onTouchEnd={cancelHold}
-                className="relative w-full overflow-hidden rounded-2xl border-2 border-[#0B1020] bg-[#0B1020] py-4 px-3 text-center select-none cursor-pointer"
+                className="relative w-full overflow-hidden rounded-2xl border border-[#C8FF00]/60 bg-white/10 py-5 px-4 text-center select-none cursor-pointer"
               >
                 <div
                   style={{ width: `${holdProgress}%` }}
                   className="pointer-events-none absolute inset-y-0 left-0 bg-[#C8FF00] transition-[width] duration-75"
                 />
                 <span
-                  className={`relative z-10 inline-flex items-center justify-center gap-1.5 font-display text-sm font-extrabold ${
-                    holdProgress > 45 ? "text-[#0B1020]" : "text-white"
+                  className={`relative z-10 inline-flex items-center justify-center gap-2 font-display text-sm sm:text-base font-extrabold ${
+                    holdProgress > 45 ? "text-[#070B14]" : "text-white"
                   }`}
                 >
-                  <Hand className="h-4 w-4" />
-                  <span>{isHolding ? `Holding... ${holdProgress}%` : "Hold 2s to Lock 🤙"}</span>
+                  <Hand className="h-5 w-5" />
+                  <span>
+                    {isHolding ? `Keep holding... ${holdProgress}%` : "Hold 2s to Lock In"}
+                  </span>
                 </span>
               </button>
             )}
@@ -551,19 +266,170 @@ I dare you to join & lock your 10% slot: ${shareUrl}`;
             {room.members.map((m) => (
               <span
                 key={m.id}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                   m.committedAt
-                    ? "bg-[#C8FF00] text-[#0B1020]"
-                    : "bg-[#FAF9F6] border border-[#E6E1D6] text-[#525B6D]"
+                    ? "bg-[#C8FF00] text-[#070B14]"
+                    : "bg-white/10 text-white/60"
                 }`}
               >
                 <span>{m.avatar}</span>
                 <span>{m.name}</span>
+                {m.committedAt && <Check className="h-3 w-3" />}
               </span>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Shareable Squad Adventure Pass */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden rounded-[32px] border border-[#E5E1D8] bg-white shadow-[0_24px_60px_-24px_rgba(11,18,33,0.18)]"
+      >
+        <div className="bg-[#070B14] px-6 py-6 text-white flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2.5">
+            <BrandMark inverted />
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8FF00]">
+                OFFICIAL SQUAD ADVENTURE PASS
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">
+                {room.name}
+              </h2>
+            </div>
+          </div>
+
+          <div className="text-right">
+            <p className="font-mono text-[9px] uppercase tracking-widest text-white/50">
+              SQUAD ROOM
+            </p>
+            <p className="font-mono text-xl font-extrabold tracking-widest text-[#C8FF00]">
+              {room.code}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-b border-dashed border-[#D8D3C8]" />
+
+        <div className="p-6 sm:p-8 space-y-6">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl bg-[#0B1221] p-5 text-white">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00] flex items-center gap-1.5">
+                <Flame className="h-3.5 w-3.5" />
+                WINNING ADVENTURE
+              </p>
+              <p className="font-display text-xl font-extrabold mt-2 leading-snug">
+                {summary.winningAdventure.name}
+              </p>
+              <p className="text-xs text-white/70 mt-1.5">
+                {summary.winningAdventure.source === "wheel"
+                  ? "Decided by Tie-Breaker Wheel"
+                  : summary.winningAdventure.matchPercent > 0
+                    ? `${summary.winningAdventure.matchPercent}% Squad Match`
+                    : "Swipe in Dare ya Bail to match"}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#E5E1D8] bg-[#F8F7F4] p-5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525B6D] flex items-center gap-1.5">
+                <Wallet className="h-3.5 w-3.5 text-[#0F172A]" />
+                SAFE ADVENTURE BUDGET
+              </p>
+              <p className="font-display text-xl font-extrabold text-[#0F172A] mt-2">
+                {summary.budgetResult.sweetSpotRange}
+              </p>
+              <p className="text-xs font-semibold text-[#525B6D] mt-1">
+                {summary.budgetResult.lockTodayHint}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#E5E1D8] bg-[#F8F7F4] p-5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525B6D] flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-[#0F172A]" />
+                BEST WEEKEND
+              </p>
+              <p className="font-display text-xl font-extrabold text-[#0F172A] mt-2">
+                {summary.bestWeekend ? summary.bestWeekend.label : "Pick Above"}
+              </p>
+              <p className="text-xs font-semibold text-[#525B6D] mt-1">
+                {summary.bestWeekend
+                  ? `${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} friends free`
+                  : "Tap your free weekends"}
+              </p>
+            </div>
+          </div>
+
+          {summary.comfortRadar.signals.length > 0 && (
+            <div className="rounded-2xl bg-[#F8F7F4] border border-[#E5E1D8] p-4">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#525B6D] mb-3 flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#0F172A]" />
+                ANONYMOUS SQUAD CHECKS BEFORE BOOKING
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {summary.comfortRadar.signals.map((sig) => (
+                  <span
+                    key={sig.id}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E1D8] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A]"
+                  >
+                    <span>{sig.emoji}</span>
+                    <span>{sig.label}</span>
+                    <span className="rounded-full bg-[#C8FF00] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#070B14]">
+                      {sig.count}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Share Action Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E5E1D8]">
+            <p className="text-xs font-medium text-[#525B6D]">
+              Drop this Adventure Pass straight into your WhatsApp group chat.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={handleWhatsAppShare}
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-extrabold text-[#070B14] hover:brightness-95 transition-all cursor-pointer"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Share to WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopySummary()}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#E5E1D8] bg-white px-4 text-xs font-bold text-[#0F172A] hover:border-[#0B1221] transition-colors cursor-pointer"
+              >
+                {copiedSummary ? (
+                  <Check className="h-4 w-4 text-emerald-600" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                <span>{copiedSummary ? "Copied Pass!" : "Copy Pass Text"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleNativeShare()}
+                className="btn-tactile-navy inline-flex h-11 items-center gap-2 rounded-xl bg-[#0B1221] px-4 text-xs font-bold text-[#C8FF00] cursor-pointer"
+              >
+                <Share2 className="h-4 w-4" />
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Eligibility-Gated Bucketlistt Official Experience Info Handoff */}
+      <BucketlisttHandoffCard
+        sessionId={null}
+        experienceId={summary.winningAdventure.experienceId}
+        experienceName={summary.winningAdventure.name}
+      />
     </div>
   );
 }
