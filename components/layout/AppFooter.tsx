@@ -21,7 +21,7 @@ export function AppFooter() {
             Thrill Wall
           </Link>
           <Link href="/experience" className="hover:text-[#0B1020] transition-colors">
-            30s Nerve Test
+            45s Solo Check
           </Link>
           <Link
             href="/insights"
