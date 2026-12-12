@@ -2,6 +2,8 @@
 
 **Kill "kal dekhte hain" in 60 seconds.** *(Built for Bucketlistt India)*
 
+- **Live App:** https://tripsync-hoyl.onrender.com
+
 ColdFeet by TripSync is a mobile-first **Adventure Decision Intelligence** web app built for friend groups who stall on group trips due to budget awkwardness, fear/hesitation, or endless WhatsApp debates. Drop friends into a 5-second private squad room, play 4 quick Bucketlistt India adventure games, and walk out with a shareable Boarding Pass and a 10% slot-lock handoff to Bucketlistt.
 
 ---
