@@ -4,6 +4,7 @@ import path from "path";
 import { SAMPLE_EXPERIENCES } from "@/data/experiences";
 import { CHECK_QUESTIONS } from "@/data/questions";
 import { RESULT_META } from "@/lib/scoring/engine";
+import { isBlobStorageEnabled, readBlobJson, writeBlobJson } from "@/lib/storage/blob-json";
 import { safePercentage } from "@/lib/utils";
 import type {
   AnalyticsEventName,
@@ -121,6 +122,40 @@ function writeLocalDb(db: LocalDatabase): void {
   } catch {
     // Read-only filesystem (e.g., serverless preview without Supabase); keep in-memory copy
   }
+}
+
+const ANALYTICS_BLOB_PATH = "analytics/tripsync-events-db.json";
+
+async function readDurableAnalyticsDb(): Promise<{
+  db: LocalDatabase;
+  storageMode: "blob" | "local";
+}> {
+  if (isBlobStorageEnabled()) {
+    const remote = await readBlobJson<Partial<LocalDatabase>>(ANALYTICS_BLOB_PATH);
+    if (remote) {
+      const normalized: LocalDatabase = {
+        sessions: remote.sessions ?? [],
+        check_responses: remote.check_responses ?? [],
+        insights: remote.insights ?? [],
+        shares: remote.shares ?? [],
+        outbound_clicks: remote.outbound_clicks ?? [],
+        analytics_events: remote.analytics_events ?? [],
+      };
+      globalForMemoryDb.__coldFeetMemoryDb = normalized;
+      return { db: normalized, storageMode: "blob" };
+    }
+    return { db: readLocalDb(), storageMode: "blob" };
+  }
+  return { db: readLocalDb(), storageMode: "local" };
+}
+
+async function writeDurableAnalyticsDb(db: LocalDatabase): Promise<"blob" | "local"> {
+  writeLocalDb(db);
+  if (isBlobStorageEnabled()) {
+    const ok = await writeBlobJson(ANALYTICS_BLOB_PATH, db);
+    if (ok) return "blob";
+  }
+  return "local";
 }
 
 function getCutoffDate(range: DashboardDateRange): Date | null {
@@ -331,7 +366,7 @@ export async function saveAnalyticsEvent(input: {
   eventName: AnalyticsEventName;
   properties?: Record<string, string | number | boolean | null>;
   timestamp?: string;
-}): Promise<{ storageMode: "supabase" | "local" }> {
+}): Promise<{ storageMode: "supabase" | "blob" | "local" }> {
   const createdAt = input.timestamp || new Date().toISOString();
   const supabase = getSupabaseAdmin();
   if (supabase) {
@@ -347,7 +382,7 @@ export async function saveAnalyticsEvent(input: {
     }
   }
 
-  const db = readLocalDb();
+  const { db } = await readDurableAnalyticsDb();
   db.analytics_events.push({
     id: crypto.randomUUID(),
     anonymous_session_id: input.anonymousSessionId,
@@ -356,8 +391,8 @@ export async function saveAnalyticsEvent(input: {
     properties: input.properties ?? {},
     created_at: createdAt,
   });
-  writeLocalDb(db);
-  return { storageMode: "local" };
+  const mode = await writeDurableAnalyticsDb(db);
+  return { storageMode: mode };
 }
 
 export async function getAggregatedDashboardMetrics(
@@ -366,7 +401,7 @@ export async function getAggregatedDashboardMetrics(
   const cutoff = getCutoffDate(dateRange);
   const cutoffIso = cutoff ? cutoff.toISOString() : null;
 
-  let storageMode: "supabase" | "local" = "local";
+  let storageMode: "supabase" | "blob" | "local" = "local";
   let sessions: LocalSessionRow[] = [];
   let responses: LocalResponseRow[] = [];
   let insights: LocalInsightRow[] = [];
@@ -401,8 +436,10 @@ export async function getAggregatedDashboardMetrics(
     }
   }
 
-  if (storageMode === "local") {
-    const db = readLocalDb();
+  if (storageMode !== "supabase") {
+    const durable = await readDurableAnalyticsDb();
+    storageMode = durable.storageMode;
+    const db = durable.db;
     sessions = db.sessions.filter((r) => isWithinRange(r.created_at, cutoff));
     responses = db.check_responses.filter((r) => isWithinRange(r.created_at, cutoff));
     insights = db.insights.filter((r) => isWithinRange(r.created_at, cutoff));
@@ -532,6 +569,7 @@ export async function getAggregatedDashboardMetrics(
 
   // Real anonymous Squad & Bucketlistt Funnel metrics (never fabricated)
   const roomsCreated = countEvents("room_created");
+  const friendsJoined = countEvents("friend_joined");
   const gamesCompleted = countEvents("game_completed");
   const budgetsRevealed = countEvents("budget_revealed");
   const boardingPassesShared = countEvents("boarding_pass_shared");
@@ -612,6 +650,7 @@ export async function getAggregatedDashboardMetrics(
     },
     squadPitch: {
       roomsCreated,
+      friendsJoined,
       gamesCompleted,
       budgetsRevealed,
       boardingPassesShared,

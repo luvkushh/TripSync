@@ -57,6 +57,7 @@ export const analyticsEventSchema = z.object({
     "outbound_handoff_attempted",
     "outbound_handoff_completed",
     "room_created",
+    "friend_joined",
     "game_completed",
     "budget_revealed",
     "boarding_pass_shared",

@@ -82,8 +82,9 @@ export type AnalyticsEventName =
   | "receipt_shared"
   | "outbound_handoff_attempted"
   | "outbound_handoff_completed"
-  // ColdFeet Viral Squad + Bucketlistt Funnel Events
+  // TripSync Viral Squad + Bucketlistt Funnel Events
   | "room_created"
+  | "friend_joined"
   | "game_completed"
   | "budget_revealed"
   | "boarding_pass_shared"
@@ -115,6 +116,7 @@ export type DashboardDateRange = "today" | "7d" | "30d" | "all";
 
 export interface SquadPitchMetrics {
   roomsCreated: number;
+  friendsJoined: number;
   gamesCompleted: number;
   budgetsRevealed: number;
   boardingPassesShared: number;
@@ -136,7 +138,7 @@ export interface SquadPitchMetrics {
 }
 
 export interface DashboardMetrics {
-  storageMode: "supabase" | "local";
+  storageMode: "supabase" | "blob" | "local";
   dateRange: DashboardDateRange;
   generatedAt: string;
   engagement: {

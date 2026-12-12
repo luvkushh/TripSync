@@ -22,7 +22,7 @@ const EXPERIENCE_SEARCH_TERMS: Record<string, string> = {
 
 export function buildBucketlisttHandoffTarget(
   experienceId?: string,
-  source = "coldfeet_boarding_pass"
+  source = "tripsync_boarding_pass"
 ): HandoffTarget {
   const rawBase =
     process.env.NEXT_PUBLIC_BUCKETLISTT_URL?.trim() ||
@@ -34,11 +34,11 @@ export function buildBucketlisttHandoffTarget(
     process.env.NEXT_PUBLIC_TEAM_TAG?.trim() ||
     process.env.NEXT_PUBLIC_BUCKETLISTT_CAMPAIGN_TAG?.trim() ||
     process.env.BUCKETLISTT_CAMPAIGN_TAG?.trim() ||
-    "";
+    "tripsync";
 
   try {
     const url = new URL(rawBase);
-    url.searchParams.set("utm_source", "coldfeet_tripsync");
+    url.searchParams.set("utm_source", "tripsync");
     url.searchParams.set("utm_medium", source);
 
     if (rawTeamTag) {

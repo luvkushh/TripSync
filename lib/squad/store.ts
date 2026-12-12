@@ -2,6 +2,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { SAMPLE_EXPERIENCES } from "@/data/experiences";
+import { readBlobJson, writeBlobJson } from "@/lib/storage/blob-json";
 import {
   AVATAR_PRESETS,
   BUDGET_TIERS,
@@ -117,6 +118,23 @@ export function getSquadRoom(code: string): SquadRoom | null {
   const db = readSquadDb();
   const normalized = normalizeCode(code);
   return db.rooms[normalized] ?? null;
+}
+
+export async function loadSquadRoomFromCloud(code: string): Promise<SquadRoom | null> {
+  const normalized = normalizeCode(code);
+  if (normalized.length < 4) return null;
+  const remote = await readBlobJson<Partial<SquadRoom>>(`squads/${normalized}.json`);
+  if (!remote) return null;
+  const room = normalizeRoom({ ...remote, code: normalized });
+  const db = readSquadDb();
+  db.rooms[normalized] = room;
+  writeSquadDb(db);
+  return room;
+}
+
+export async function saveSquadRoomToCloud(room: SquadRoom | null): Promise<void> {
+  if (!room) return;
+  await writeBlobJson(`squads/${room.code}.json`, room);
 }
 
 /**

@@ -95,7 +95,7 @@ export function SoloColdFeetFlow() {
 
   const handleOpenBucketlistt = async () => {
     sfx.win();
-    const handoff = buildBucketlisttHandoffTarget(targetExp.id, "solo_coldfeet_cta");
+    const handoff = buildBucketlisttHandoffTarget(targetExp.id, "solo_trip_check_cta");
     await trackEvent("bucketlistt_click", {
       properties: {
         source: "solo_45s_check",

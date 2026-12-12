@@ -99,7 +99,9 @@ export function SquadLobbyView({
   const [confessionSent, setConfessionSent] = useState(false);
 
   const shareUrl =
-    typeof window !== "undefined" ? `${window.location.origin}/squad/${room.code}` : "";
+    typeof window !== "undefined"
+      ? `${window.location.origin}/squad/${room.code}?ref=friend`
+      : "";
 
   const handleCopyCode = async () => {
     sfx.pop();

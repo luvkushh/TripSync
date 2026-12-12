@@ -24,6 +24,7 @@ import {
   RefreshCw,
   Share2,
   Sparkles,
+  UserPlus,
   Users,
   Wallet,
 } from "lucide-react";
@@ -193,6 +194,7 @@ export function InsightsDashboard() {
   const hasZeroActivity =
     sp &&
     sp.roomsCreated === 0 &&
+    sp.friendsJoined === 0 &&
     sp.gamesCompleted === 0 &&
     sp.budgetsRevealed === 0 &&
     sp.boardingPassesShared === 0 &&
@@ -210,7 +212,11 @@ export function InsightsDashboard() {
             {metrics && (
               <span className="inline-flex items-center gap-1 rounded-full bg-white border border-[#E6E1D6] px-2.5 py-1 font-mono text-[10px] font-bold text-[#0B1020]">
                 <Database className="h-3 w-3 text-[#F24822]" />
-                {metrics.storageMode === "supabase" ? "Supabase Live" : "Local JSON Store"}
+                {metrics.storageMode === "supabase"
+                  ? "Supabase Live"
+                  : metrics.storageMode === "blob"
+                    ? "Vercel Blob Live (Mumbai)"
+                    : "Local JSON Store"}
               </span>
             )}
           </div>
@@ -294,9 +300,10 @@ export function InsightsDashboard() {
             </div>
           )}
 
-          {/* 5 Core Tracked Funnel Events */}
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {/* 6 Core Tracked Funnel Events */}
+          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <KpiCard label="Rooms Created" value={sp.roomsCreated} code="room_created" icon={Users} />
+            <KpiCard label="Friends Joined" value={sp.friendsJoined} code="friend_joined" icon={UserPlus} />
             <KpiCard label="Games Completed" value={sp.gamesCompleted} code="game_completed" icon={Gamepad2} />
             <KpiCard label="Budgets Revealed" value={sp.budgetsRevealed} code="budget_revealed" icon={Wallet} />
             <KpiCard label="Passes Shared" value={sp.boardingPassesShared} code="boarding_pass_shared" icon={Share2} />

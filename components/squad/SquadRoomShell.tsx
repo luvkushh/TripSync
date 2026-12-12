@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Loader2, Shuffle, Sparkles, Users } from "lucide-react";
 import { AVATAR_PRESETS } from "@/data/squadGames";
+import { trackEvent } from "@/lib/analytics/client";
 import {
   fetchSquadRoomApi,
   getSavedMemberId,
@@ -136,6 +137,15 @@ export function SquadRoomShell({ code }: { code: string }) {
         avatar: preset.emoji,
         vibeTitle: preset.vibeTitle,
         color: preset.color,
+      });
+      const viaInviteLink =
+        typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("ref") === "friend";
+      void trackEvent("friend_joined", {
+        properties: {
+          room_code: normalizedCode,
+          via_invite_link: viaInviteLink,
+        },
       });
       sfx.win();
       triggerConfetti();

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSquadRoom } from "@/lib/squad/store";
+import { createSquadRoom, saveSquadRoomToCloud } from "@/lib/squad/store";
 
 const CreateSquadSchema = z.object({
   tripName: z.string().trim().min(1).max(48),
@@ -22,6 +22,7 @@ export async function POST(request: Request) {
     }
 
     const { room, member } = createSquadRoom(parsed.data);
+    await saveSquadRoomToCloud(room);
     return NextResponse.json({ room, member }, { status: 201 });
   } catch {
     return NextResponse.json(

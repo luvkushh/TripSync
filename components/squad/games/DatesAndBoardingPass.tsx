@@ -90,7 +90,9 @@ export function DatesAndBoardingPass({
 
   const buildShareText = () => {
     const shareUrl =
-      typeof window !== "undefined" ? `${window.location.origin}/squad/${room.code}` : "";
+      typeof window !== "undefined"
+        ? `${window.location.origin}/squad/${room.code}?ref=friend`
+        : "";
     const titlesLine =
       summary.roastTitles.length > 0
         ? "\n😂 Squad Roast Titles:\n" +
@@ -136,7 +138,9 @@ Join & lock your 10% slot: ${shareUrl}`;
     sfx.pop();
     const text = buildShareText();
     const shareUrl =
-      typeof window !== "undefined" ? `${window.location.origin}/squad/${room.code}` : "";
+      typeof window !== "undefined"
+        ? `${window.location.origin}/squad/${room.code}?ref=friend`
+        : "";
 
     void trackEvent("boarding_pass_shared", {
       properties: {

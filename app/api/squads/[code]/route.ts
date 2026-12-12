@@ -6,12 +6,14 @@ import {
   addLiveReaction,
   getOrEnsureSquadRoom,
   joinSquadRoom,
+  loadSquadRoomFromCloud,
   markMemberCommitted,
   recordBudgetChoice,
   recordRoastVote,
   recordSwipeVote,
   recordWheelSpin,
   restoreSquadRoomSnapshot,
+  saveSquadRoomToCloud,
   setBudgetRevealed,
   setSquadActiveGame,
   toggleWeekendAvailability,
@@ -88,6 +90,7 @@ export async function GET(
   context: { params: Promise<{ code: string }> }
 ) {
   const { code } = await context.params;
+  await loadSquadRoomFromCloud(code);
   const room = getOrEnsureSquadRoom(code);
   if (!room) {
     return NextResponse.json(
@@ -115,6 +118,7 @@ export async function POST(
     }
 
     const data = parsed.data;
+    await loadSquadRoomFromCloud(code);
 
     if (data.action === "join") {
       const joined = joinSquadRoom(code, {
@@ -126,6 +130,7 @@ export async function POST(
       if (!joined) {
         return NextResponse.json({ error: "Squad room not found." }, { status: 404 });
       }
+      await saveSquadRoomToCloud(joined.room);
       return NextResponse.json(joined);
     }
 
@@ -173,6 +178,7 @@ export async function POST(
       return NextResponse.json({ error: "Squad room not found." }, { status: 404 });
     }
 
+    await saveSquadRoomToCloud(room);
     return NextResponse.json({ room });
   } catch {
     return NextResponse.json(
