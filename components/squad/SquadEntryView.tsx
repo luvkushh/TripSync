@@ -43,7 +43,7 @@ export function SquadEntryView({
 
     const cleanName = nickname.trim();
     if (!cleanName) {
-      setError("Just drop your first name so your squad knows it's you!");
+      setError("Please enter your first name so friends know it's you.");
       return;
     }
 
@@ -54,7 +54,7 @@ export function SquadEntryView({
       });
 
       if (mode === "create") {
-        const cleanTrip = tripName.trim() || "Rishikesh Full Send";
+        const cleanTrip = tripName.trim() || "Rishikesh Group Trip";
         const { room } = await createSquadRoomApi({
           tripName: cleanTrip,
           hostName: cleanName,
@@ -101,15 +101,15 @@ export function SquadEntryView({
         >
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B1020]/15 bg-white px-3.5 py-1 text-xs font-extrabold text-[#0B1020] shadow-2xs">
             <Lock className="h-3.5 w-3.5 text-[#F24822]" />
-            4-Sec Private Squad Room · Zero Login
+            Private Group Room · No Login
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1020]">
-            {mode === "create" ? "Just drop your name & go!" : "Jump into your squad"}
+            {mode === "create" ? "Enter your name to start" : "Join your friends' room"}
           </h1>
           <p className="text-sm text-[#525B6D]">
             {mode === "create"
-              ? "We auto-pick your avatar & trip title — edit anytime in 1 tap."
-              : "Paste the 6-char room code your friend shared."}
+              ? "Takes 5 seconds. You can edit the trip name anytime."
+              : "Enter the room code your friend sent you."}
           </p>
         </motion.div>
 
@@ -135,7 +135,7 @@ export function SquadEntryView({
               }`}
             >
               <Users className="h-3.5 w-3.5" />
-              <span>Create Squad</span>
+              <span>Create Room</span>
             </button>
             <button
               type="button"
@@ -205,7 +205,7 @@ export function SquadEntryView({
             {/* 1-Tap Starting Vibe (Real Before-Game Booking Intent Baseline!) */}
             <div className="rounded-2xl bg-[#FAF9F6] border border-[#E6E1D6] p-3">
               <p className="text-[11px] font-extrabold text-[#525B6D] mb-2">
-                Honest vibe right now:
+                How sure are you about this trip?
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -265,7 +265,7 @@ export function SquadEntryView({
                       value={tripName}
                       onChange={(e) => setTripName(e.target.value)}
                       maxLength={48}
-                      placeholder="e.g. Rishikesh Full Send"
+                      placeholder="e.g. Rishikesh Weekend Trip"
                       className="w-full rounded-xl border-2 border-[#E6E1D6] bg-[#FAF9F6] px-3.5 py-2.5 text-sm font-bold text-[#0B1020] focus:border-[#0B1020] focus:bg-white focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-1.5">
@@ -308,8 +308,8 @@ export function SquadEntryView({
                 {isSubmitting
                   ? "Opening room..."
                   : mode === "create"
-                    ? "Open Room & Play →"
-                    : "Join & Play →"}
+                    ? "Create Group Room"
+                    : "Join Room"}
               </span>
               <ArrowRight className="h-5 w-5" />
             </button>

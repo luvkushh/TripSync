@@ -95,21 +95,21 @@ export function DatesAndBoardingPass({
         : "";
     const titlesLine =
       summary.roastTitles.length > 0
-        ? "\n😂 Squad Roast Titles:\n" +
+        ? "\n😂 Fun Titles:\n" +
           summary.roastTitles
             .slice(0, 3)
             .map((r) => `• ${r.roastEmoji} ${r.roastTitle}: ${r.memberName}`)
             .join("\n")
         : "";
 
-    return `🎫 TRIPSYNC × BUCKETLISTT BOARDING PASS
-Squad: ${room.name} (Code: ${room.code})
-🔥 Winning Adventure: ${summary.winningAdventure.emoji} ${summary.winningAdventure.name}
-⚡ 10% Lock Price: ${summary.budgetResult.lockTodayHint} (Pay rest at venue!)
-📅 Best Weekend: ${summary.bestWeekend ? `${summary.bestWeekend.label} (${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} free)` : "Tap to vote!"}
-🤙 Pinky Promises: ${summary.committedCount}/${room.members.length}${titlesLine}
+    return `🎫 TRIPSYNC × BUCKETLISTT TRIP PASS
+Group: ${room.name} (Code: ${room.code})
+🔥 Top Adventure: ${summary.winningAdventure.emoji} ${summary.winningAdventure.name}
+⚡ Book with 10% Today: ${summary.budgetResult.lockTodayHint} (Pay rest at venue)
+📅 Best Weekend: ${summary.bestWeekend ? `${summary.bestWeekend.label} (${summary.bestWeekend.freeCount}/${summary.bestWeekend.totalMembers} free)` : "Tap to vote"}
+🤙 Promised to go: ${summary.committedCount}/${room.members.length}${titlesLine}
 
-Join & lock your 10% slot: ${shareUrl}`;
+Join & book with 10% today: ${shareUrl}`;
   };
 
   const handleBucketlisttClick = async () => {
@@ -153,7 +153,7 @@ Join & lock your 10% slot: ${shareUrl}`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: `TripSync Boarding Pass — ${room.name}`,
+          title: `TripSync Trip Pass — ${room.name}`,
           text,
           url: shareUrl,
         });
@@ -254,7 +254,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                 height={168}
                 className="h-4 w-auto object-contain"
               />
-              <span>× BUCKETLISTT PASS</span>
+              <span>× BUCKETLISTT TRIP PASS</span>
             </span>
             <span className="rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-xs font-extrabold tracking-widest text-[#0B1020]">
               CODE · {room.code}
@@ -263,7 +263,7 @@ Join & lock your 10% slot: ${shareUrl}`;
 
           <div className="absolute bottom-4 left-5 right-5">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C8FF00]">
-              SQUAD: {room.name}
+              GROUP: {room.name}
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-tight mt-0.5">
               {summary.winningAdventure.emoji} {summary.winningAdventure.name}
@@ -284,20 +284,20 @@ Join & lock your 10% slot: ${shareUrl}`;
             <div className="rounded-2xl bg-[#C8FF00] p-4 text-[#0B1020]">
               <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
                 <Zap className="h-3.5 w-3.5 fill-[#0B1020]" />
-                10% LOCK PRICE
+                BOOK WITH 10% TODAY
               </p>
               <p className="font-display text-lg font-extrabold mt-1 leading-snug">
                 {summary.budgetResult.lockTodayHint}
               </p>
               <p className="text-[11px] font-bold opacity-80 mt-0.5">
-                Pay rest when you reach!
+                Pay the rest at the venue
               </p>
             </div>
 
             <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-4">
               <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60 flex items-center gap-1">
                 <Wallet className="h-3.5 w-3.5 text-[#C8FF00]" />
-                BUDGET SWEET SPOT
+                GROUP BUDGET
               </p>
               <p className="font-display text-lg font-extrabold text-white mt-1">
                 {summary.budgetResult.sweetSpotRange}
@@ -327,7 +327,7 @@ Join & lock your 10% slot: ${shareUrl}`;
           <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-4">
             <p className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#C8FF00] mb-2.5 flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5" />
-              OFFICIAL SQUAD ROAST TITLES
+              FUN TITLES
             </p>
             {summary.roastTitles.length > 0 ? (
               <div className="flex flex-wrap gap-2">
@@ -346,8 +346,7 @@ Join & lock your 10% slot: ${shareUrl}`;
               </div>
             ) : (
               <p className="text-xs text-white/65">
-                Play Step 3 (Roast) to stamp &ldquo;Certified Ride-or-Die&rdquo; &amp; &ldquo;Camera
-                Crew Only&rdquo; onto this pass!
+                Complete Step 3 (Fun Titles) to add friend titles to this Trip Pass.
               </p>
             )}
           </div>
@@ -360,7 +359,7 @@ Join & lock your 10% slot: ${shareUrl}`;
               className="btn-tactile-coral w-full inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-4 sm:px-6 py-3 text-sm sm:text-base font-extrabold text-white text-center cursor-pointer"
             >
               <Flame className="h-5 w-5 text-[#C8FF00]" />
-              <span>Check Live 10% Slots on Bucketlistt →</span>
+              <span>Book on Bucketlistt (10% Today) →</span>
               <ExternalLink className="h-4 w-4 shrink-0" />
             </button>
 
@@ -371,7 +370,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#25D366] px-3.5 text-xs font-extrabold text-[#0B1020] hover:brightness-95 transition-all cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>Dare on WhatsApp</span>
+                <span>Share on WhatsApp</span>
               </button>
 
               <button
@@ -380,7 +379,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-[#C8FF00] px-3.5 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] transition-colors cursor-pointer"
               >
                 <Download className="h-4 w-4 shrink-0" />
-                <span>Download Story PNG</span>
+                <span>Download Pass</span>
               </button>
 
               <button
@@ -407,7 +406,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                 className="inline-flex items-center gap-1.5 font-bold text-white/75 hover:text-[#C8FF00] cursor-pointer"
               >
                 <Dices className="h-3.5 w-3.5" />
-                <span>Tied? Spin Tie-Breaker Wheel 🎡</span>
+                <span>Tie? Spin the Wheel 🎡</span>
               </button>
               <button
                 type="button"
@@ -418,7 +417,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                 className="inline-flex items-center gap-1.5 font-bold text-white/75 hover:text-[#C8FF00] cursor-pointer"
               >
                 <Camera className="h-3.5 w-3.5" />
-                <span>Open Squad Trip Dump Vault 📸</span>
+                <span>Open Trip Photos 📸</span>
               </button>
             </div>
           </div>
@@ -428,10 +427,10 @@ Join & lock your 10% slot: ${shareUrl}`;
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-                  1-TAP PULSE CHECK
+                  QUICK CHECK
                 </p>
                 <p className="text-sm font-extrabold text-white">
-                  After playing with your squad, would you lock a 10% slot now?
+                  Ready to book with 10% today?
                 </p>
               </div>
 
@@ -463,7 +462,7 @@ Join & lock your 10% slot: ${shareUrl}`;
 
             {intentChoice === "yes_book_now" && (
               <p className="mt-2.5 text-xs font-bold text-[#C8FF00]">
-                🎉 Let&apos;s go! Hit the coral button above to check live 10% slots on Bucketlistt!
+                🎉 Awesome! Tap the orange button above to book on Bucketlistt.
               </p>
             )}
 
@@ -549,22 +548,22 @@ Join & lock your 10% slot: ${shareUrl}`;
         <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-white p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <span className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#F24822]">
-              🤙 NO-FLAKING PACT
+              🤙 PROMISE TO GO
             </span>
             <h3 className="font-display text-lg font-extrabold text-[#0B1020] mt-1">
-              Pinky Promise Lock
+              Promise to go 🤙
             </h3>
             <p className="text-xs text-[#525B6D] mt-1">
-              Hold 2s to seal your spot — zero &ldquo;kal dekhte hain&rdquo; allowed.
+              Hold 2 seconds to promise you&apos;ll go — no &ldquo;kal dekhte hain&rdquo; allowed.
             </p>
           </div>
 
           <div className="my-4">
             {isCommitted ? (
               <div className="rounded-2xl bg-[#C8FF00] border-2 border-[#0B1020] p-3.5 text-center text-[#0B1020]">
-                <p className="font-display text-sm font-extrabold">🤙 Officially Locked In!</p>
+                <p className="font-display text-sm font-extrabold">🤙 You&apos;re Confirmed!</p>
                 <p className="text-[11px] font-bold opacity-80">
-                  {summary.committedCount}/{room.members.length} squad locked
+                  {summary.committedCount}/{room.members.length} friends confirmed
                 </p>
               </div>
             ) : (
@@ -590,7 +589,7 @@ Join & lock your 10% slot: ${shareUrl}`;
                   }`}
                 >
                   <Hand className="h-4 w-4" />
-                  <span>{isHolding ? `Holding... ${holdProgress}%` : "Hold 2s to Lock 🤙"}</span>
+                  <span>{isHolding ? `Holding... ${holdProgress}%` : "Hold 2 sec to Promise 🤙"}</span>
                 </span>
               </button>
             )}

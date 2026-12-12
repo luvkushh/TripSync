@@ -29,12 +29,12 @@ import { DatesAndBoardingPass } from "./games/DatesAndBoardingPass";
 import { SquadPhotoVault } from "./games/SquadPhotoVault";
 
 const DOCK_TABS: { id: SquadGameId; emoji: string; label: string }[] = [
-  { id: "lobby", emoji: "🏠", label: "Lobby" },
-  { id: "swipe", emoji: "1️⃣", label: "Dare ya Bail" },
-  { id: "budget", emoji: "2️⃣", label: "Budget" },
-  { id: "roast", emoji: "3️⃣", label: "Roast" },
-  { id: "pass", emoji: "🎫", label: "Boarding Pass" },
-  { id: "vault", emoji: "📸", label: "Trip Dump" },
+  { id: "lobby", emoji: "🏠", label: "Room" },
+  { id: "swipe", emoji: "1️⃣", label: "Pick Adventures" },
+  { id: "budget", emoji: "2️⃣", label: "Secret Budget" },
+  { id: "roast", emoji: "3️⃣", label: "Fun Titles" },
+  { id: "pass", emoji: "🎫", label: "Trip Pass" },
+  { id: "vault", emoji: "📸", label: "Trip Photos" },
 ];
 
 export function SquadRoomShell({ code }: { code: string }) {
@@ -175,7 +175,7 @@ export function SquadRoomShell({ code }: { code: string }) {
       <main className="flex-1 flex flex-col items-center justify-center py-24 px-4 text-center">
         <Loader2 className="h-8 w-8 animate-spin text-[#0B1020] mb-3" />
         <p className="font-display text-lg font-extrabold text-[#0B1020]">
-          Opening Squad Room {normalizedCode}...
+          Opening Group Room {normalizedCode}...
         </p>
       </main>
     );
@@ -190,14 +190,14 @@ export function SquadRoomShell({ code }: { code: string }) {
             Room &ldquo;{normalizedCode}&rdquo; not found
           </h1>
           <p className="text-sm text-[#525B6D]">
-            Check the 6-char code or open a fresh private squad room in 4 seconds!
+            Check the room code, or create a new private group room in 5 seconds.
           </p>
           <Link
             href="/squad"
             className="btn-tactile-coral inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-sm font-extrabold text-white"
           >
             <Users className="h-4 w-4" />
-            <span>Start 5-Sec Squad Room</span>
+            <span>Create Group Room</span>
           </Link>
         </div>
       </main>
@@ -211,14 +211,14 @@ export function SquadRoomShell({ code }: { code: string }) {
       <main className="flex-1 bg-adventure-dots py-10 px-4">
         <div className="mx-auto max-w-md rounded-[30px] border-2 border-[#0B1020] bg-white p-6 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.12)]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-            🎉 YOU&apos;RE DARED · ROOM {room.code}
+            🎉 YOU&apos;RE INVITED · ROOM {room.code}
           </span>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-3">
             Join &ldquo;{room.name}&rdquo;
           </h1>
           <p className="text-xs text-[#525B6D] mt-1">
             {room.members.length} friend{room.members.length > 1 ? "s are" : " is"} waiting inside.
-            Drop your name &amp; jump straight into Round 1!
+            Enter your name to start Step 1.
           </p>
 
           <form onSubmit={handleJoinDirect} className="mt-5 space-y-4">
@@ -256,7 +256,7 @@ export function SquadRoomShell({ code }: { code: string }) {
               className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] text-base font-extrabold text-white cursor-pointer"
             >
               <Sparkles className="h-5 w-5 text-[#C8FF00]" />
-              <span>{joining ? "Joining..." : "Join & Play Round 1 →"}</span>
+              <span>{joining ? "Joining..." : "Join & Start Step 1 →"}</span>
             </button>
           </form>
         </div>

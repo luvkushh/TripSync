@@ -24,13 +24,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TripSync — Built for Bucketlistt",
+  title: "TripSync — Plan Group Adventures on Bucketlistt",
   description:
-    "Kill 'Kal dekhte hain' forever. Open a 5-sec private squad room, play Bucketlistt India adventure games, and lock live slots with 10% today.",
+    "Stop saying 'kal dekhte hain'. Create a private group room, pick an adventure, agree on a budget, and book on Bucketlistt with just 10% today.",
   openGraph: {
-    title: "TripSync — Built for Bucketlistt",
+    title: "TripSync — Plan Group Adventures on Bucketlistt",
     description:
-      "Private squad rooms, Dare ya Bail adventure swipe, Secret Budget Poker, Roast Titles & 10% Bucketlistt Boarding Passes.",
+      "Private group rooms to pick adventures, set a secret budget, pick dates, and book on Bucketlistt with just 10% today.",
     type: "website",
   },
 };

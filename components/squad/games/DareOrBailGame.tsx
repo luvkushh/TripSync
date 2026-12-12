@@ -196,11 +196,14 @@ export function DareOrBailGame({
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <div>
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-                GAME 01 · DARE YA BAIL?
+                STEP 1 · PICK ADVENTURES
               </span>
               <h2 className="font-display text-xl sm:text-2xl font-extrabold">
-                Swipe Bucketlistt India Thrills
+                Vote Yes or No on each trip
               </h2>
+              <p className="text-xs text-white/70 mt-0.5">
+                Swipe or tap below — your group&apos;s top pick wins.
+              </p>
             </div>
             <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-bold text-[#C8FF00]">
               {Math.min(completedCount, SAMPLE_EXPERIENCES.length)}/{SAMPLE_EXPERIENCES.length}
@@ -215,10 +218,10 @@ export function DareOrBailGame({
             >
               <div className="text-5xl">🔥</div>
               <h3 className="font-display text-2xl font-extrabold">
-                All Bucketlistt swipes locked!
+                All votes saved!
               </h3>
               <p className="text-sm text-white/75 max-w-sm mx-auto">
-                Your squad&apos;s #1 match right now is{" "}
+                Your group&apos;s top pick right now is{" "}
                 <span className="font-extrabold text-[#C8FF00]">
                   {summary.topAdventures[0]?.emoji} {summary.topAdventures[0]?.name} (
                   {summary.topAdventures[0]?.matchPercent}% match)
@@ -235,7 +238,7 @@ export function DareOrBailGame({
                   }}
                   className="btn-tactile-coral inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-5 text-sm font-extrabold text-white cursor-pointer"
                 >
-                  <span>Next: Secret Budget Poker 🃏</span>
+                  <span>Next: Secret Budget</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -248,7 +251,7 @@ export function DareOrBailGame({
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-white hover:bg-white/15 cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Edit My Swipes</span>
+                  <span>Change My Votes</span>
                 </button>
               </div>
             </motion.div>
@@ -304,13 +307,13 @@ export function DareOrBailGame({
                         <span
                           className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
                             currentMeta?.isSafeMode
-                              ? "bg-emerald-400 text-[#0B1020]"
-                              : "bg-[#C8FF00] text-[#0B1020]"
+                              ? "bg-emerald-500/90 text-white"
+                              : "bg-black/75 text-[#C8FF00] border border-[#C8FF00]/40"
                           }`}
                         >
                           {currentMeta?.isSafeMode
-                            ? "🛡️ Safe-Mode Friendly"
-                            : `Thrill ${"⚡".repeat(Math.min(currentMeta?.thrillLevel ?? 4, 5))}`}
+                            ? "🛡️ Beginner friendly"
+                            : `⚡ Thrill level ${Math.min(currentMeta?.thrillLevel ?? 4, 5)}/5`}
                         </span>
                       </div>
 
@@ -366,15 +369,15 @@ export function DareOrBailGame({
                         <Hand className="h-4 w-4" />
                         <span>
                           {povHolding
-                            ? `Adrenaline rising... ${povProgress}% ⚡`
-                            : `⚡ ${currentMeta?.povActionLabel ?? "Hold 3s to Feel the Rush"}`}
+                            ? `Previewing... ${povProgress}%`
+                            : `Hold to preview (optional)`}
                         </span>
                       </span>
                     </button>
                   )}
                 </div>
 
-                {/* 3 Snappy Thumb-Friendly Action Buttons (Bail / Dream / Full Send) */}
+                {/* 3 Simple Action Buttons (No / Must do / I'm in) */}
                 <div className="mt-3 grid grid-cols-3 gap-2.5">
                   <button
                     type="button"
@@ -382,7 +385,7 @@ export function DareOrBailGame({
                     className="flex items-center justify-center gap-1.5 rounded-2xl border border-rose-400/35 bg-rose-500/15 py-3.5 text-xs font-extrabold text-rose-200 hover:bg-rose-500/25 active:scale-95 transition-all cursor-pointer"
                   >
                     <Skull className="h-4 w-4" />
-                    <span>Bail</span>
+                    <span>No</span>
                   </button>
 
                   <button
@@ -391,7 +394,7 @@ export function DareOrBailGame({
                     className="flex items-center justify-center gap-1.5 rounded-2xl border border-amber-300/40 bg-amber-400/20 py-3.5 text-xs font-extrabold text-amber-200 hover:bg-amber-400/30 active:scale-95 transition-all cursor-pointer"
                   >
                     <Star className="h-4 w-4" />
-                    <span>Dream</span>
+                    <span>Must do</span>
                   </button>
 
                   <button
@@ -400,7 +403,7 @@ export function DareOrBailGame({
                     className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#C8FF00] py-3.5 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-95 transition-all cursor-pointer shadow-[0_3px_0_#8DB700]"
                   >
                     <Flame className="h-4 w-4" />
-                    <span>Full Send!</span>
+                    <span>I&apos;m in!</span>
                   </button>
                 </div>
               </>
@@ -423,14 +426,14 @@ export function DareOrBailGame({
                 </span>
                 <div>
                   <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
-                    SAFE-MODE PIVOT · ZERO DEAD ENDS
+                    BEGINNER FRIENDLY OPTION
                   </p>
                   <p className="text-sm font-extrabold text-[#0B1020] mt-0.5">
-                    Too intense? Switch to {safeModeSuggestion.backupEmoji}{" "}
-                    {safeModeSuggestion.backupName}!
+                    Too scary? Try {safeModeSuggestion.backupEmoji}{" "}
+                    {safeModeSuggestion.backupName} instead!
                   </p>
                   <p className="text-xs text-emerald-900/80">
-                    Beginner-friendly Bucketlistt classic — same squad memories, zero height panic.
+                    Beginner friendly and fun for the whole group.
                   </p>
                 </div>
               </div>
@@ -442,7 +445,7 @@ export function DareOrBailGame({
                 className="shrink-0 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B1020] px-4 text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] disabled:opacity-60 cursor-pointer"
               >
                 <span>
-                  {safeModeSuggestion.added ? "✓ Added Safe Pick!" : "Vote Full Send 🔥"}
+                  {safeModeSuggestion.added ? "✓ Added!" : "Add to my picks"}
                 </span>
               </button>
             </motion.div>
@@ -458,9 +461,9 @@ export function DareOrBailGame({
           </span>
           <div>
             <h3 className="font-display text-base font-extrabold text-[#0B1020]">
-              Live Bucketlistt Match Board
+              Group Votes
             </h3>
-            <p className="text-[11px] text-[#525B6D]">Updates live as friends swipe</p>
+            <p className="text-[11px] text-[#525B6D]">Updates live as friends vote</p>
           </div>
         </div>
 
@@ -499,9 +502,9 @@ export function DareOrBailGame({
 
               {item.totalVotes > 0 && (
                 <div className="mt-1.5 flex items-center gap-3 text-[10px] font-bold text-[#525B6D]">
-                  <span>⭐ {item.dreamCount} dream</span>
-                  <span>🔥 {item.sendCount} send</span>
-                  <span>💀 {item.bailCount} bail</span>
+                  <span>⭐ {item.dreamCount} must do</span>
+                  <span>✅ {item.sendCount} in</span>
+                  <span>❌ {item.bailCount} no</span>
                 </div>
               )}
             </div>

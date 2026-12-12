@@ -192,13 +192,13 @@ export function SquadPhotoVault({
           <div className="flex items-center justify-between gap-2">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DBEAFE] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-                📸 SQUAD TRIP DUMP VAULT
+                📸 GROUP TRIP PHOTOS
               </span>
               <h2 className="font-display text-2xl font-extrabold text-[#0B1020] mt-1.5">
-                All your trip photos in 1 place
+                All your group photos in one place
               </h2>
               <p className="text-xs text-[#525B6D]">
-                No more begging &ldquo;bro gallery se photos bhej!&rdquo; in WhatsApp.
+                Upload trip photos here so everyone can see them — no chasing friends on WhatsApp.
               </p>
             </div>
           </div>
@@ -238,10 +238,10 @@ export function SquadPhotoVault({
                 <ImagePlus className="h-6 w-6" />
               </span>
               <span className="font-display text-sm font-extrabold text-[#0B1020]">
-                Tap to drop a trip photo or selfie
+                Tap to upload a trip photo
               </span>
               <span className="text-[11px] text-[#525B6D]">
-                Auto-compressed for instant squad sharing
+                Resized automatically for fast sharing
               </span>
             </button>
           )}
@@ -284,7 +284,7 @@ export function SquadPhotoVault({
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             maxLength={140}
-            placeholder="Funny roast caption (e.g. '2 sec before crying on 83m edge 😂')"
+            placeholder="Add a short caption (e.g. '2 seconds before the jump!')"
             className="w-full rounded-xl border-2 border-[#E6E1D6] bg-[#FAF9F6] px-3.5 py-2.5 text-sm font-semibold text-[#0B1020] focus:border-[#0B1020] focus:bg-white focus:outline-none"
           />
 
@@ -305,8 +305,8 @@ export function SquadPhotoVault({
               {sharePublic ? <Globe2 className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
               <span>
                 {sharePublic
-                  ? "Also feature on Public Thrill Wall 🌍"
-                  : "Keep Private to this Squad Room only 🔒"}
+                  ? "Also share on public Trip Photos Wall 🌍"
+                  : "Keep private inside this Group Room 🔒"}
               </span>
             </span>
             <span className="font-mono text-[10px] font-extrabold uppercase">
@@ -328,7 +328,7 @@ export function SquadPhotoVault({
             ) : (
               <Camera className="h-4 w-4 text-[#C8FF00]" />
             )}
-            <span>{uploading ? "Dropping into Vault..." : "Drop Photo in Squad Vault"}</span>
+            <span>{uploading ? "Uploading..." : "Upload Photo"}</span>
           </button>
         </form>
 
@@ -336,13 +336,13 @@ export function SquadPhotoVault({
         <div className="lg:col-span-5 min-w-0 rounded-[28px] border-2 border-[#0B1020] bg-[#0B1020] p-4 sm:p-6 text-white flex flex-col justify-between space-y-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-              🎯 DURING-TRIP PHOTO BINGO
+              🎯 TRIP PHOTO CHECKLIST
             </span>
             <h3 className="font-display text-2xl font-extrabold mt-2">
-              Complete these on the trip!
+              Photos to take on your trip
             </h3>
             <p className="text-xs text-white/70 mt-1">
-              Tick off each moment as your squad captures it &amp; drops it into the vault.
+              Tick off each moment as your group takes the photo.
             </p>
           </div>
 
@@ -402,10 +402,10 @@ export function SquadPhotoVault({
           <div className="rounded-3xl border-2 border-dashed border-[#D5D0C3] bg-white p-8 text-center space-y-2">
             <p className="text-3xl">📷</p>
             <p className="font-display text-base font-extrabold text-[#0B1020]">
-              No squad photos dropped yet!
+              No trip photos uploaded yet
             </p>
             <p className="text-xs text-[#525B6D]">
-              Upload your first trip photo above — everyone in Room {room.code} sees it live here.
+              Upload your first photo above — everyone in Room {room.code} will see it here.
             </p>
           </div>
         ) : (

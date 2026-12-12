@@ -56,21 +56,20 @@ export function BudgetPokerGame({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1221] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-              Step 02 · Secret Budget Poker
+              Step 2 · Secret Budget
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-2.5">
-              Drop your comfortable adventure spend privately.
+              Pick your budget privately.
             </h2>
             <p className="text-sm text-[#525B6D] mt-1">
-              Nobody ever sees your individual card — we only reveal the{" "}
-              <strong className="text-[#0F172A]">safe group sweet spot</strong> plus the estimated
-              10% Bucketlistt lock-today range.
+              Nobody sees your personal pick — we show only the{" "}
+              <strong className="text-[#0F172A]">budget that works for everyone</strong>.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-2xl bg-[#F8F7F4] border border-[#E5E1D8] px-4 py-2.5 self-start shrink-0">
             <Lock className="h-4 w-4 text-[#0F172A]" />
             <span className="text-xs font-bold text-[#0F172A]">
-              {votedCount}/{room.members.length} cards down
+              {votedCount}/{room.members.length} picked
             </span>
           </div>
         </div>
@@ -137,10 +136,10 @@ export function BudgetPokerGame({
           <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-[#C8FF00]">
-                Privacy-Protected Table
+                Private · Names Hidden
               </p>
               <h3 className="font-display text-lg font-extrabold mt-0.5">
-                Squad Cards on the Table
+                Who has picked so far
               </h3>
             </div>
 
@@ -152,7 +151,7 @@ export function BudgetPokerGame({
             >
               {room.budgetRevealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               <span>
-                {room.budgetRevealed ? "Hide Sweet Spot" : "Reveal Group Sweet Spot"}
+                {room.budgetRevealed ? "Hide Group Budget" : "Show Group Budget"}
               </span>
             </button>
           </div>
@@ -186,7 +185,7 @@ export function BudgetPokerGame({
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Safe Group Adventure Zone</span>
+                  <span>Group Budget</span>
                 </div>
                 <p className="font-display text-2xl sm:text-3xl font-extrabold">
                   {summary.budgetResult.sweetSpotRange} · {summary.budgetResult.sweetSpotLabel}
@@ -206,7 +205,7 @@ export function BudgetPokerGame({
                 }}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#070B14] px-5 text-xs font-extrabold text-[#C8FF00] hover:bg-[#121C32] cursor-pointer shrink-0"
               >
-                <span>Next: Fear &amp; Safety Shield</span>
+                <span>Next: Fun Titles</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </motion.div>
@@ -214,8 +213,8 @@ export function BudgetPokerGame({
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 flex items-center gap-2.5 text-xs text-white/75">
               <ShieldCheck className="h-4 w-4 text-[#C8FF00] shrink-0" />
               <span>
-                Everyone drops a card first, then click <strong>Reveal Group Sweet Spot</strong> to
-                see the safe adventure spend zone for the whole group.
+                Everyone picks a budget above, then tap <strong>Show Group Budget</strong> to see
+                the range that works for everyone.
               </span>
             </div>
           )}

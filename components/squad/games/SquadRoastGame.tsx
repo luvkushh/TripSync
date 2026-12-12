@@ -59,7 +59,7 @@ export function SquadRoastGame({
       <div className="lg:col-span-7 min-w-0 rounded-[30px] border-2 border-[#0B1020] bg-white p-4 sm:p-7 shadow-[0_10px_0_rgba(11,16,32,0.1)]">
         <div className="flex items-center justify-between gap-2 mb-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE7F3] border border-[#F472B6] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#0B1020]">
-            😂 STEP 3 · SQUAD ROAST TITLES
+            😂 STEP 3 · FUN TITLES
           </span>
           <span className="font-mono text-xs font-extrabold text-[#525B6D]">
             Round {promptIdx + 1} / {ROAST_PROMPTS.length}
@@ -75,7 +75,7 @@ export function SquadRoastGame({
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span className="text-3xl">{prompt.roastEmoji}</span>
             <span className="rounded-full bg-[#C8FF00]/20 border border-[#C8FF00]/40 px-3 py-1 text-[11px] font-bold text-[#C8FF00]">
-              Roast Title: {prompt.roastTitle}
+              Title: {prompt.roastTitle}
             </span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -170,7 +170,7 @@ export function SquadRoastGame({
               }}
               className="btn-tactile-navy inline-flex items-center gap-1.5 rounded-xl bg-[#0B1020] px-5 py-2.5 text-xs font-extrabold text-[#C8FF00] cursor-pointer"
             >
-              <span>Next Roast ({promptIdx + 2}/{ROAST_PROMPTS.length})</span>
+              <span>Next Question ({promptIdx + 2}/{ROAST_PROMPTS.length})</span>
               <ChevronRight className="h-4 w-4" />
             </button>
           ) : (
@@ -182,7 +182,7 @@ export function SquadRoastGame({
               }}
               className="btn-tactile-coral inline-flex items-center gap-1.5 rounded-xl bg-[#F24822] px-5 py-2.5 text-xs font-extrabold text-white cursor-pointer"
             >
-              <span>Unlock Boarding Pass 🎫</span>
+              <span>See Trip Pass 🎫</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           )}
@@ -197,10 +197,10 @@ export function SquadRoastGame({
           </span>
           <div>
             <h3 className="font-display text-base font-extrabold text-[#0B1020]">
-              Squad Roast Titles
+              Group Fun Titles
             </h3>
             <p className="text-[11px] text-[#525B6D]">
-              Printed live on your downloadable Boarding Pass!
+              Shown on your shareable Trip Pass.
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export function SquadRoastGame({
         {summary.roastTitles.length === 0 ? (
           <div className="rounded-2xl bg-[#FAF9F6] border border-dashed border-[#D5D0C3] p-5 text-center text-xs text-[#525B6D]">
             <Flame className="h-5 w-5 mx-auto mb-2 text-[#F24822]" />
-            Tap a friend&apos;s card on the left to crown their Squad Roast Title!
+            Tap a friend on the left to vote for their title.
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -226,7 +226,7 @@ export function SquadRoastGame({
                       {r.roastTitle}
                     </p>
                     <p className="text-xs font-semibold text-[#525B6D] truncate">
-                      Crowned: {r.avatar} {r.memberName}
+                      Winner: {r.avatar} {r.memberName}
                     </p>
                   </div>
                 </div>

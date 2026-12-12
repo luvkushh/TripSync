@@ -43,41 +43,41 @@ const GUIDED_CARDS: {
   {
     id: "swipe",
     emoji: "🪂",
-    title: "Dare ya Bail?",
-    subtitle: "20s swipe + 3s POV drop hold",
+    title: "Pick Adventures",
+    subtitle: "Vote Yes or No on 6 trips",
     badge: "STEP 1",
     bg: "bg-[#DCFCE7] border-[#4ADE80]",
   },
   {
     id: "budget",
-    emoji: "🃏",
-    title: "Budget Poker",
-    subtitle: "Secret budget + 10% Lock perk",
+    emoji: "💸",
+    title: "Secret Budget",
+    subtitle: "Pick privately · 10% today",
     badge: "STEP 2",
     bg: "bg-[#FEF3C7] border-[#FACC15]",
   },
   {
     id: "roast",
     emoji: "😂",
-    title: "Roast Titles",
-    subtitle: "3 hilarious 15s squad votes",
+    title: "Fun Titles",
+    subtitle: "3 quick votes for friends",
     badge: "STEP 3",
     bg: "bg-[#FCE7F3] border-[#F472B6]",
   },
   {
     id: "pass",
     emoji: "🎫",
-    title: "Boarding Pass",
-    subtitle: "Download PNG + 10% Slots CTA",
-    badge: "FINALE",
+    title: "Trip Pass",
+    subtitle: "Pick dates & book on Bucketlistt",
+    badge: "FINAL",
     bg: "bg-[#FFE6DC] border-[#F24822]",
   },
   {
     id: "vault",
     emoji: "📸",
-    title: "Trip Dump Vault",
-    subtitle: "All squad photos in 1 place!",
-    badge: "MEMORIES",
+    title: "Trip Photos",
+    subtitle: "Save group photos in 1 album",
+    badge: "PHOTOS",
     bg: "bg-[#DBEAFE] border-[#60A5FA]",
   },
 ];
@@ -127,7 +127,7 @@ export function SquadLobbyView({
 
   const handleWhatsAppShare = () => {
     sfx.pop();
-    const text = `🏔️ Join our private TripSync squad room "${room.name}"!\n\nRoom Code: ${room.code}\nPlay 60-sec Bucketlistt games & lock our 10% slots: ${shareUrl}`;
+    const text = `🏔️ Join our TripSync group room "${room.name}"!\n\nRoom Code: ${room.code}\nVote on our trip & book with 10% on Bucketlistt: ${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
@@ -161,7 +161,7 @@ export function SquadLobbyView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-                🔒 Private Squad Room
+                🔒 Private Group Room
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
                 {room.name}
@@ -195,7 +195,7 @@ export function SquadLobbyView({
             className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
           >
             <Flame className="h-5 w-5 text-[#C8FF00]" />
-            <span>Start 60-Sec Squad Game (Step 1)</span>
+            <span>Start Step 1: Pick Adventures</span>
             <ArrowRight className="h-5 w-5" />
           </button>
 
@@ -230,7 +230,7 @@ export function SquadLobbyView({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/50 bg-[#C8FF00]/15 px-3.5 py-2 text-xs font-extrabold text-[#C8FF00] hover:bg-[#C8FF00]/25 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Bot className="h-3.5 w-3.5" />
-                <span>{addingDemo ? "Adding..." : "Testing Solo? +3 Demo Friends"}</span>
+                <span>{addingDemo ? "Adding..." : "Trying alone? Add 3 Demo Friends"}</span>
               </button>
             )}
           </div>
@@ -263,7 +263,7 @@ export function SquadLobbyView({
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#0B1020]" />
                 <h3 className="font-display text-base font-extrabold text-[#0B1020]">
-                  Squad ({room.members.length})
+                  Friends ({room.members.length})
                 </h3>
               </div>
               <button
@@ -275,7 +275,7 @@ export function SquadLobbyView({
                 className="inline-flex items-center gap-1 rounded-full bg-[#DBEAFE] px-2.5 py-1 text-[11px] font-extrabold text-[#0B1020] hover:brightness-95 cursor-pointer"
               >
                 <Camera className="h-3 w-3" />
-                <span>Trip Dump</span>
+                <span>Trip Photos</span>
               </button>
             </div>
 
@@ -381,12 +381,12 @@ export function SquadLobbyView({
             </span>
             <div>
               <p className="font-display text-sm font-extrabold text-[#0B1020]">
-                Scared of heights or tight on cash? Drop an anonymous note 🫣
+                Share a worry anonymously 🫣
               </p>
               <p className="text-[11px] text-[#525B6D]">
                 {room.anonymousConfessions.length > 0
-                  ? `${room.anonymousConfessions.length} secret note(s) in this room`
-                  : "Optional — nobody ever sees your name"}
+                  ? `${room.anonymousConfessions.length} anonymous note(s) in this room`
+                  : "Optional — your name is never shown"}
               </p>
             </div>
           </div>
@@ -412,7 +412,7 @@ export function SquadLobbyView({
                     value={confessionText}
                     onChange={(e) => setConfessionText(e.target.value)}
                     maxLength={140}
-                    placeholder="Drop an anonymous worry..."
+                    placeholder="Write an anonymous worry (budget, fear, dates)..."
                     className="flex-1 rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2.5 text-sm text-[#0B1020] focus:border-[#0B1020] focus:outline-none"
                   />
                   <button
@@ -420,7 +420,7 @@ export function SquadLobbyView({
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1020] px-4 py-2.5 text-xs font-extrabold text-[#C8FF00] cursor-pointer shrink-0"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    <span>{confessionSent ? "Dropped!" : "Send"}</span>
+                    <span>{confessionSent ? "Sent!" : "Send"}</span>
                   </button>
                 </form>
 

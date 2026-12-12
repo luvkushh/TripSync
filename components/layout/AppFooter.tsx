@@ -31,10 +31,10 @@ export function AppFooter() {
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00]/15 border border-[#C8FF00]/35 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
               <Flame className="h-3 w-3" />
-              Built for Bucketlistt India · Pay 10% Today
+              Built for Bucketlistt India · Book with 10% Today
             </span>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-              Stop saying &ldquo;kal dekhte hain.&rdquo; Lock your next squad trip in 60s.
+              Stop saying &ldquo;kal dekhte hain.&rdquo; Plan your group trip in 60 seconds.
             </h2>
           </div>
 
@@ -44,7 +44,7 @@ export function AppFooter() {
               className="btn-tactile-coral inline-flex h-11 items-center gap-2 rounded-xl bg-[#F24822] px-5 text-xs font-extrabold text-white hover:bg-[#DC3B17]"
             >
               <Users className="h-4 w-4" />
-              <span>Start Squad Room</span>
+              <span>Create Group Room</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
@@ -52,7 +52,7 @@ export function AppFooter() {
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-xs font-bold text-white hover:bg-white/12 transition-colors"
             >
               <Compass className="h-4 w-4 text-[#C8FF00]" />
-              <span>45s Solo Check</span>
+              <span>30-sec Solo Check</span>
             </Link>
           </div>
         </div>
@@ -66,8 +66,8 @@ export function AppFooter() {
               Think it. Check it. Decide it.
             </p>
             <p className="text-xs sm:text-sm text-white/65 leading-relaxed max-w-sm">
-              TripSync turns dead WhatsApp trip chats into fast, zero-signup group decisions —
-              built to help friend squads lock real Bucketlistt India adventures with 10% today.
+              TripSync helps friend groups stop arguing on WhatsApp and decide fast — no login
+              needed. Book on Bucketlistt India with just 10% today.
             </p>
           </div>
 
@@ -79,17 +79,17 @@ export function AppFooter() {
             <ul className="space-y-2.5 text-sm font-semibold text-white/80">
               <li>
                 <Link href="/squad" className="hover:text-[#C8FF00] transition-colors">
-                  5-Sec Squad Room
+                  Create Group Room
                 </Link>
               </li>
               <li>
                 <Link href="/community" className="hover:text-[#C8FF00] transition-colors">
-                  Thrill Wall
+                  Trip Photos Wall
                 </Link>
               </li>
               <li>
                 <Link href="/experience" className="hover:text-[#C8FF00] transition-colors">
-                  45s Solo Trip Check
+                  30-sec Solo Check
                 </Link>
               </li>
               <li>
@@ -127,7 +127,7 @@ export function AppFooter() {
           <p className="inline-flex items-center gap-1.5 leading-relaxed">
             <ShieldCheck className="h-3.5 w-3.5 text-[#C8FF00] shrink-0" />
             <span>
-              Always check live 10% slot pricing, age eligibility, and official operator rules directly on Bucketlistt.
+              Always check live prices, age rules, and safety details directly on Bucketlistt.
             </span>
           </p>
         </div>

@@ -65,7 +65,7 @@ export function AppHeader({
           <Link
             href="/community"
             onClick={() => sfx.pop()}
-            aria-label="Community Thrill Wall"
+            aria-label="Trip Photos Wall"
             className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 text-xs font-extrabold transition-colors ${
               dark
                 ? "border-white/15 bg-white/[0.08] text-white hover:bg-white/15 hover:border-white/30"
@@ -73,13 +73,13 @@ export function AppHeader({
             }`}
           >
             <Camera className={`h-3.5 w-3.5 ${dark ? "text-[#C8FF00]" : "text-[#F24822]"}`} />
-            <span className="hidden sm:inline">Thrill Wall</span>
+            <span className="hidden sm:inline">Trip Photos</span>
           </Link>
 
           <button
             type="button"
             onClick={toggleSound}
-            aria-label={soundOn ? "Mute playful sounds" : "Enable playful sounds"}
+            aria-label={soundOn ? "Mute sounds" : "Turn on sounds"}
             title={soundOn ? "Sound ON" : "Sound OFF"}
             className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
               dark
@@ -115,7 +115,7 @@ export function AppHeader({
               className="btn-tactile-coral inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-xl bg-[#F24822] px-2.5 sm:px-4 text-[11px] sm:text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#DC3B17]"
             >
               <Users className="h-3.5 w-3.5 shrink-0" />
-              <span>Squad Room</span>
+              <span>Group Room</span>
             </Link>
           )}
         </div>

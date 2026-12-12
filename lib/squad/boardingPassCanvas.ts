@@ -95,7 +95,7 @@ export async function downloadBoardingPassPng(
   ctx.fill();
   ctx.fillStyle = "#C8FF00";
   ctx.font = "700 20px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("✈ TRIPSYNC × BUCKETLISTT PASS", cardX + 72, cardY + 81);
+  ctx.fillText("✈ TRIPSYNC × BUCKETLISTT TRIP PASS", cardX + 72, cardY + 81);
 
   // Room Code Pill
   roundRect(ctx, cardX + cardW - 250, cardY + 48, 202, 52, 26);
@@ -108,7 +108,7 @@ export async function downloadBoardingPassPng(
   // Squad Name
   ctx.fillStyle = "rgba(255,255,255,0.68)";
   ctx.font = "700 22px system-ui, -apple-system, sans-serif";
-  ctx.fillText(`SQUAD: ${room.name.toUpperCase()}`, cardX + 48, cardY + 158);
+  ctx.fillText(`GROUP: ${room.name.toUpperCase()}`, cardX + 48, cardY + 158);
 
   // Winning Adventure Headline
   ctx.fillStyle = "#FFFFFF";
@@ -150,13 +150,13 @@ export async function downloadBoardingPassPng(
 
   ctx.fillStyle = "#0B1020";
   ctx.font = "800 20px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("⚡ BUCKETLISTT 10% LOCK ADVANTAGE", cardX + 80, boxY + 46);
+  ctx.fillText("⚡ BOOK WITH 10% TODAY ON BUCKETLISTT", cardX + 80, boxY + 46);
   ctx.font = "800 42px system-ui, -apple-system, sans-serif";
   ctx.fillText(summary.budgetResult.lockTodayHint, cardX + 80, boxY + 104);
   ctx.font = "600 24px system-ui, -apple-system, sans-serif";
   ctx.fillStyle = "rgba(11,16,32,0.8)";
   ctx.fillText(
-    `Group Sweet Spot: ${summary.budgetResult.sweetSpotRange} · Pay rest when you reach!`,
+    `Group Budget: ${summary.budgetResult.sweetSpotRange} · Pay the rest at the venue`,
     cardX + 80,
     boxY + 146
   );
@@ -180,26 +180,26 @@ export async function downloadBoardingPassPng(
   ctx.fill();
   ctx.fillStyle = "#C8FF00";
   ctx.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("🤙 PINKY PROMISES", cardX + 98 + halfW, infoY + 42);
+  ctx.fillText("🤙 PROMISED TO GO", cardX + 98 + halfW, infoY + 42);
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "800 32px system-ui, -apple-system, sans-serif";
   ctx.fillText(
-    `${summary.committedCount}/${room.members.length} Locked In`,
+    `${summary.committedCount}/${room.members.length} Confirmed`,
     cardX + 98 + halfW,
     infoY + 94
   );
 
-  // Squad Roast Titles Block
+  // Fun Titles Block
   const roastY = infoY + 164;
   ctx.fillStyle = "#C8FF00";
   ctx.font = "800 20px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText("😂 OFFICIAL SQUAD ROAST TITLES", cardX + 48, roastY);
+  ctx.fillText("😂 GROUP FUN TITLES", cardX + 48, roastY);
 
   const titles = summary.roastTitles.slice(0, 3);
   if (titles.length === 0) {
     ctx.fillStyle = "rgba(255,255,255,0.72)";
     ctx.font = "600 26px system-ui, -apple-system, sans-serif";
-    ctx.fillText("Join our room & vote to stamp your Squad Roast Titles!", cardX + 48, roastY + 52);
+    ctx.fillText("Join our room & vote to add Fun Titles!", cardX + 48, roastY + 52);
   } else {
     titles.forEach((r, idx) => {
       const rowY = roastY + 24 + idx * 78;
@@ -227,7 +227,7 @@ export async function downloadBoardingPassPng(
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "800 26px system-ui, -apple-system, sans-serif";
   ctx.fillText(
-    "🔥 TripSync · Lock 10% Slots on Bucketlistt",
+    "🔥 TripSync · Book with 10% Today on Bucketlistt",
     cardX + 96,
     footerY + 48
   );

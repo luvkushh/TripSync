@@ -30,29 +30,29 @@ const HESITATION_CHOICES: {
   {
     reason: "Budget",
     emoji: "💸",
-    title: "Wallet / Budget Clash",
-    sub: "Upfront cost feels heavy or friends have different budgets.",
-    fixHeadline: "Bucketlistt 10% Lock solves this instantly!",
+    title: "Budget / Cost",
+    sub: "Upfront cost feels high, or friends have different budgets.",
+    fixHeadline: "Book with just 10% today on Bucketlistt",
     fixBody:
-      "You only pay 10% today to lock your slot and pay the remaining 90% when you reach the venue — nobody fronts the whole group's cash.",
+      "Pay only 10% today to hold your spot and pay the remaining 90% at the venue — nobody has to pay for the whole group.",
   },
   {
     reason: "Fear",
     emoji: "🫣",
-    title: "Nerves / First-Time Jitters",
-    sub: "Heights, rapids, or first-time jitters holding someone back.",
-    fixHeadline: "Start in Safe-Mode — zero embarrassment!",
+    title: "Scared / First-Time Nerves",
+    sub: "Heights, rapids, or trying an adventure for the first time.",
+    fixHeadline: "Start with a beginner-friendly trip",
     fixBody:
-      "Pair high-thrill friends with a Bucketlistt Safe-Mode favorite like Rishikesh 16km River Rafting or Jim Corbett Jungle Safari so everyone comes along.",
+      "Try beginner-friendly Bucketlistt favorites like Rishikesh 16km River Rafting or Jim Corbett Jungle Safari so everyone feels safe.",
   },
   {
     reason: "Dates",
     emoji: "📅",
-    title: "Date & Leave Chaos",
-    sub: "Endless 'bhai next weekend' loops in the WhatsApp group.",
-    fixHeadline: "Lock 1 weekend in 60 seconds inside a Squad Room",
+    title: "Dates Not Matching",
+    sub: "Everyone keeps saying 'next weekend' in the WhatsApp group.",
+    fixHeadline: "Pick one weekend together in 60 seconds",
     fixBody:
-      "Drop everyone into a 5-sec TripSync room, tap free weekends on the live heatmap, and seal a Pinky Promise before plans fade.",
+      "Invite your friends to a private Group Room, tap free weekends, and promise to go before the plan fades.",
   },
 ];
 
@@ -123,13 +123,13 @@ export function SoloColdFeetFlow() {
             >
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-                  ⚡ 45-SEC SOLO TRIP CHECK · STEP 1/2
+                  ⚡ 30-SEC SOLO CHECK · STEP 1/2
                 </span>
                 <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1020]">
-                  Which Bucketlistt adventure is stuck in your head?
+                  Which adventure are you thinking about?
                 </h1>
                 <p className="text-sm text-[#525B6D]">
-                  Tap one real Bucketlistt India thrill to diagnose what&apos;s stopping you.
+                  Pick one Bucketlistt trip to see what&apos;s holding you back.
                 </p>
               </div>
 
@@ -233,7 +233,7 @@ export function SoloColdFeetFlow() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/50 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5">
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#C8FF00] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0B1020]">
-                    {safeBackup ? "🛡️ SAFE-MODE RECOMMENDATION" : `DIAGNOSIS · ${blocker.reason.toUpperCase()}`}
+                    {safeBackup ? "🛡️ BEGINNER FRIENDLY PICK" : `RESULT · ${blocker.reason.toUpperCase()}`}
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
                     {targetExp.name}
@@ -253,7 +253,7 @@ export function SoloColdFeetFlow() {
                 {/* 1-tap Booking Intent Micro-Pulse */}
                 <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-extrabold text-white">
-                    Would you lock a 10% slot now?
+                    Would you book with 10% today?
                   </span>
                   <div className="flex gap-2">
                     <button
@@ -300,7 +300,7 @@ export function SoloColdFeetFlow() {
                     className="btn-tactile-coral w-full inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-base font-extrabold text-white cursor-pointer"
                   >
                     <Flame className="h-5 w-5 text-[#C8FF00]" />
-                    <span>Check Live 10% Slots on Bucketlistt →</span>
+                    <span>Book on Bucketlistt (10% Today) →</span>
                     <ExternalLink className="h-4 w-4" />
                   </button>
 
@@ -310,7 +310,7 @@ export function SoloColdFeetFlow() {
                       className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-4 text-xs font-extrabold text-[#0B1020] hover:bg-[#B5E800]"
                     >
                       <Users className="h-4 w-4" />
-                      <span>Turn into 5-Sec Squad Room</span>
+                      <span>Create a Group Room</span>
                     </Link>
 
                     <button

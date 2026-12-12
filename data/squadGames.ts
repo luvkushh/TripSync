@@ -7,21 +7,21 @@ export interface AvatarPreset {
 }
 
 export const AVATAR_PRESETS: AvatarPreset[] = [
-  { emoji: "🦊", vibeTitle: "Ride-or-Die", color: "#FFE6C7" },
-  { emoji: "🪂", vibeTitle: "Full Sender", color: "#DCFCE7" },
-  { emoji: "🐢", vibeTitle: "Safe-Mode", color: "#DBEAFE" },
-  { emoji: "💸", vibeTitle: "Splitwise CA", color: "#FEF3C7" },
-  { emoji: "📸", vibeTitle: "Camera Crew", color: "#FCE7F3" },
-  { emoji: "🌊", vibeTitle: "Rapid Hunter", color: "#CFFAFE" },
-  { emoji: "🐯", vibeTitle: "Safari Scout", color: "#FEE2E2" },
-  { emoji: "🎈", vibeTitle: "Sunrise Chaser", color: "#F3E8FF" },
+  { emoji: "🦊", vibeTitle: "Always Ready", color: "#FFE6C7" },
+  { emoji: "🪂", vibeTitle: "Thrill Lover", color: "#DCFCE7" },
+  { emoji: "🐢", vibeTitle: "Chill Explorer", color: "#DBEAFE" },
+  { emoji: "💸", vibeTitle: "Budget Planner", color: "#FEF3C7" },
+  { emoji: "📸", vibeTitle: "Photo Lover", color: "#FCE7F3" },
+  { emoji: "🌊", vibeTitle: "Water Lover", color: "#CFFAFE" },
+  { emoji: "🐯", vibeTitle: "Nature Lover", color: "#FEE2E2" },
+  { emoji: "🎈", vibeTitle: "Sunrise Fan", color: "#F3E8FF" },
 ];
 
 export const TRIP_NAME_PRESETS = [
-  "Rishikesh Full Send 🌊",
+  "Rishikesh Weekend Trip 🌊",
   "No More 'Kal Dekhte Hain' ⚡",
-  "Uttarakhand Weekend Crew 🏔️",
-  "Jaipur Sunrise Squad 🎈",
+  "Uttarakhand Friends Trip 🏔️",
+  "Jaipur Sunrise Trip 🎈",
 ];
 
 export interface AdventurePlayMeta {
@@ -49,23 +49,23 @@ export const ADVENTURE_PLAY_META: Record<string, AdventurePlayMeta> = {
     durationHint: "Half Day",
     locationVibe: "Mohanchatti, Rishikesh",
     darePrompt: "Step onto the 83m edge & jump on 3… 2… 1?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Feel the 83m Drop",
-    povFeelMessage: "💓 148 BPM… Wind rushing past… YOU SURVIVED THE 83M JUMP!",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "💓 Heart racing... wind rushing past... you made the 83m jump!",
     safeModeBackupId: "rishikesh-rafting",
   },
   "rishikesh-rafting": {
     emoji: "🚣",
-    vibeTag: "Squad Chaos",
+    vibeTag: "River Fun",
     thrillLevel: 3,
     isHighThrill: false,
     isSafeMode: true,
     durationHint: "3–4 Hours",
     locationVibe: "Shivpuri, Rishikesh",
-    darePrompt: "16km Ganga rapids, cliff splash & Maggi break?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Hit the Rapid",
-    povFeelMessage: "🌊 Cold Ganga splash straight to the face — whole raft roaring!",
+    darePrompt: "16km Ganga rapids, cliff jump & riverside Maggi?",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "🌊 Big Ganga splash right on the boat — whole group cheering!",
     safeModeBackupId: "jim-corbett-safari",
   },
   "tehri-paragliding-jetski": {
@@ -76,10 +76,10 @@ export const ADVENTURE_PLAY_META: Record<string, AdventurePlayMeta> = {
     isSafeMode: false,
     durationHint: "Weekend Trip",
     locationVibe: "Tehri Lake, Uttarakhand",
-    darePrompt: "Glide over emerald Tehri Lake & rip a Jet Ski?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Launch Off Ridge",
-    povFeelMessage: "🌬️ Feet off the ground! Emerald Tehri Lake shimmering below!",
+    darePrompt: "Fly over Tehri Lake & ride a Jet Ski?",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "🌬️ Flying high above Tehri Lake — amazing view!",
     safeModeBackupId: "jaipur-hot-air-balloon",
   },
   "mussoorie-zipline-skywalk": {
@@ -90,38 +90,38 @@ export const ADVENTURE_PLAY_META: Record<string, AdventurePlayMeta> = {
     isSafeMode: false,
     durationHint: "2–3 Hours",
     locationVibe: "Mussoorie Hills",
-    darePrompt: "Fly across misty pine valleys on the Skywalk?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Feel the Zip Rush",
-    povFeelMessage: "⚡ Harness locked — zipping 60 km/h above the Mussoorie clouds!",
+    darePrompt: "Zip across pine valleys and walk the Skywalk?",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "⚡ Harness locked — gliding above the Mussoorie hills!",
     safeModeBackupId: "jim-corbett-safari",
   },
   "jim-corbett-safari": {
     emoji: "🐯",
-    vibeTag: "Safe-Mode Classic",
+    vibeTag: "Wildlife Safari",
     thrillLevel: 2,
     isHighThrill: false,
     isSafeMode: true,
     durationHint: "Half Day",
     locationVibe: "Jim Corbett, Uttarakhand",
-    darePrompt: "4x4 open Gypsy safari & tiger-spotting with the crew?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s to Enter the Jungle",
-    povFeelMessage: "🌿 Morning mist, open Gypsy roof, pugmarks on the trail — pure chill!",
+    darePrompt: "Open 4x4 Gypsy safari & tiger spotting with friends?",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "🌿 Morning mist, open Gypsy roof, and fresh forest trails.",
     safeModeBackupId: "rishikesh-rafting",
   },
   "jaipur-hot-air-balloon": {
     emoji: "🎈",
-    vibeTag: "Sunrise Bucket List",
+    vibeTag: "Sunrise View",
     thrillLevel: 2,
     isHighThrill: false,
     isSafeMode: true,
     durationHint: "Sunrise · 2 Hrs",
     locationVibe: "Amber & Aravallis, Jaipur",
-    darePrompt: "Float gently over Jaipur forts at golden sunrise?",
-    lockPriceHint: "10% Lock · Pay rest at venue",
-    povActionLabel: "Hold 3s for Sunrise Lift-Off",
-    povFeelMessage: "🔥 Burner roars… Amber Fort glowing golden underneath… 10/10 Reel!",
+    darePrompt: "Float above Jaipur forts at sunrise?",
+    lockPriceHint: "Book with 10% today · Pay rest at venue",
+    povActionLabel: "Hold to preview (optional)",
+    povFeelMessage: "🌅 Rising gently above Amber Fort at golden sunrise!",
     safeModeBackupId: "jim-corbett-safari",
   },
 };
@@ -139,16 +139,16 @@ export interface BudgetTier {
 export const BUDGET_TIERS: BudgetTier[] = [
   {
     id: "chill",
-    label: "Pocket Friendly",
+    label: "Budget Friendly",
     range: "₹1.5k – ₹3.5k",
     lockTodayHint: "~₹150–₹350 today (10%)",
     emoji: "🎒",
-    tagline: "Rafting, Zipline & riverside Maggi vibes",
+    tagline: "Rafting, Zipline & riverside Maggi",
     rank: 1,
   },
   {
     id: "sweet",
-    label: "Balanced Squad",
+    label: "Medium Budget",
     range: "₹4k – ₹7k",
     lockTodayHint: "~₹400–₹700 today (10%)",
     emoji: "✨",
@@ -157,20 +157,20 @@ export const BUDGET_TIERS: BudgetTier[] = [
   },
   {
     id: "splurge",
-    label: "Weekend Full Send",
+    label: "Full Weekend",
     range: "₹8k – ₹12k",
     lockTodayHint: "~₹800–₹1.2k today (10%)",
     emoji: "🚀",
-    tagline: "Multi-activity weekend + stay + cafés",
+    tagline: "Multiple activities + stay + cafes",
     rank: 3,
   },
   {
     id: "ambani",
-    label: "Bucketlistt VIP",
+    label: "Premium Trip",
     range: "₹14k+",
     lockTodayHint: "~₹1.4k+ today (10%)",
     emoji: "👑",
-    tagline: "Jaipur Hot Air Balloon & zero compromises",
+    tagline: "Jaipur Hot Air Balloon & top experiences",
     rank: 4,
   },
 ];
@@ -183,27 +183,27 @@ export interface RoastPrompt {
   roastEmoji: string;
 }
 
-/** 3 razor-sharp, 15-second Roast Title rounds */
+/** 3 quick Fun Title voting rounds */
 export const ROAST_PROMPTS: RoastPrompt[] = [
   {
     id: "ride-or-die",
-    question: "Who's jumping off 83m Bungee first with ZERO fear?",
-    hinglishSub: "First to lock the 10% slot & hype everyone up",
-    roastTitle: "Certified Ride-or-Die",
+    question: "Who will jump off 83m Bungee first without fear?",
+    hinglishSub: "First to say yes and get everyone excited",
+    roastTitle: "Always Ready",
     roastEmoji: "🔥",
   },
   {
     id: "kal-dekhte-hain",
-    question: "Who will say 'Kal dekhte hain' & try to bail last minute?",
-    hinglishSub: "“Bro ghar pe shaadi aa gayi” energy 💀",
-    roastTitle: "'Kal Dekhte Hain' Champion",
+    question: "Who will say 'kal dekhte hain' and cancel last minute?",
+    hinglishSub: "Always has a last-minute excuse",
+    roastTitle: "'Kal Dekhte Hain' Champ",
     roastEmoji: "💨",
   },
   {
     id: "camera-crew",
-    question: "Who'll hold everyone's phones instead of jumping?",
-    hinglishSub: "“Main tumhara cinematic Reel banaunga bro!”",
-    roastTitle: "Camera Crew Only",
+    question: "Who will only hold phones and take photos?",
+    hinglishSub: "Will come on the trip but skip the jump",
+    roastTitle: "Camera Crew",
     roastEmoji: "📸",
   },
 ];
@@ -216,39 +216,39 @@ export interface WeekendOption {
 }
 
 export const WEEKEND_OPTIONS: WeekendOption[] = [
-  { id: "wk-1", label: "This Weekend", sublabel: "Sat–Sun · Spontaneous!", tag: "⚡ ASAP" },
-  { id: "wk-2", label: "Next Weekend", sublabel: "7 days to hype up", tag: "🔥 Popular" },
-  { id: "wk-3", label: "In 2 Weeks", sublabel: "Easy leaves & bookings" },
-  { id: "wk-4", label: "Month-End", sublabel: "Salary-credited energy 💸", tag: "💸 Payday" },
-  { id: "wk-5", label: "Long Weekend", sublabel: "3-day full escape" },
-  { id: "wk-6", label: "Flexible Anytime", sublabel: "Lock 10% & let's roll!" },
+  { id: "wk-1", label: "This Weekend", sublabel: "Sat–Sun · Quick plan", tag: "⚡ Soon" },
+  { id: "wk-2", label: "Next Weekend", sublabel: "7 days to plan", tag: "🔥 Popular" },
+  { id: "wk-3", label: "In 2 Weeks", sublabel: "Easy to get leave" },
+  { id: "wk-4", label: "Month-End", sublabel: "Right after payday", tag: "💸 Payday" },
+  { id: "wk-5", label: "Long Weekend", sublabel: "3-day trip" },
+  { id: "wk-6", label: "Any Weekend", sublabel: "I'm free anytime" },
 ];
 
 export const QUICK_REACTIONS = [
-  { emoji: "🔥", message: "Full Send!" },
-  { emoji: "💀", message: "No 'Kal dekhte hain'!" },
-  { emoji: "👋", message: "Poke! Vote fast!" },
-  { emoji: "💸", message: "Only 10% to lock!" },
-  { emoji: "🐯", message: "Safe-Mode Safari?" },
+  { emoji: "🔥", message: "Let's go!" },
+  { emoji: "💀", message: "No 'kal dekhte hain'!" },
+  { emoji: "👋", message: "Hey, vote fast!" },
+  { emoji: "💸", message: "Only 10% today!" },
+  { emoji: "🐯", message: "Try Jungle Safari?" },
   { emoji: "😂", message: "Camera Crew spotted!" },
 ];
 
 export const CONFESSION_PRESETS = [
-  { text: "Heights freak me out a bit — Safe-Mode please 🫣", reason: "Fear" as const },
-  { text: "Budget is tight this month, 10% lock helps! 💸", reason: "Budget" as const },
-  { text: "Need 2 weeks notice to get leave approved 📅", reason: "Dates" as const },
-  { text: "Not a strong swimmer, prefer easy rapids or dry thrills 🛟", reason: "Fear" as const },
+  { text: "Heights scare me — let's pick a beginner-friendly trip", reason: "Fear" as const },
+  { text: "Budget is tight this month — paying 10% today helps", reason: "Budget" as const },
+  { text: "I need 2 weeks notice to get leave", reason: "Dates" as const },
+  { text: "Not a strong swimmer — prefer easy water or land trips", reason: "Fear" as const },
 ];
 
 export const TRIP_BINGO_PROMPTS = [
-  "🍜 Riverside Maggi toast with the squad",
-  "😱 Mid-jump / mid-rapid scream face",
-  "📸 Proof that 'Camera Crew' actually jumped",
+  "🍜 Riverside Maggi with friends",
+  "😱 Scream face during the jump or rapids",
+  "📸 Proof that Camera Crew actually tried it",
   "🌅 Golden hour group selfie",
 ];
 
 export const DEMO_SQUAD_BOTS = [
-  { name: "Aarav", avatar: "🪂", vibeTitle: "Full Sender", color: "#DCFCE7" },
-  { name: "Meera", avatar: "🦊", vibeTitle: "Ride-or-Die", color: "#FFE6C7" },
+  { name: "Aarav", avatar: "🪂", vibeTitle: "Thrill Lover", color: "#DCFCE7" },
+  { name: "Meera", avatar: "🦊", vibeTitle: "Always Ready", color: "#FFE6C7" },
   { name: "Kabir", avatar: "📸", vibeTitle: "Camera Crew", color: "#FCE7F3" },
 ];

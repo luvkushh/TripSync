@@ -65,7 +65,7 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
       name: room.lastSpin.experienceName,
       emoji: matched?.emoji ?? meta?.emoji ?? "🎡",
       imageUrl: matched?.imageUrl ?? "/images/rafting.jpg",
-      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
+      lockPriceHint: meta?.lockPriceHint ?? "Book with 10% today · Pay rest at venue",
       matchPercent: matched?.matchPercent || 95,
       source: "wheel",
     };
@@ -76,7 +76,7 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
       name: topAdventures[0].name,
       emoji: topAdventures[0].emoji,
       imageUrl: topAdventures[0].imageUrl,
-      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
+      lockPriceHint: meta?.lockPriceHint ?? "Book with 10% today · Pay rest at venue",
       matchPercent: topAdventures[0].matchPercent,
       source: "swipe",
     };
@@ -88,7 +88,7 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
       name: fallback.name,
       emoji: meta?.emoji ?? "🚣",
       imageUrl: fallback.imageUrl,
-      lockPriceHint: meta?.lockPriceHint ?? "10% Lock · Pay rest at venue",
+      lockPriceHint: meta?.lockPriceHint ?? "Book with 10% today · Pay rest at venue",
       matchPercent: 0,
       source: "default",
     };
@@ -101,10 +101,10 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     budgetResult = {
       votedCount: 0,
       totalMembers,
-      sweetSpotLabel: "Not revealed yet",
-      sweetSpotRange: "Play Budget Poker",
+      sweetSpotLabel: "Not shown yet",
+      sweetSpotRange: "Pick your budget",
       lockTodayHint: "Pay only 10% today on Bucketlistt",
-      vibeNote: "Pick secretly so nobody gets awkward about money.",
+      vibeNote: "Everyone picks privately so there is no awkward money talk.",
       isReady: false,
     };
   } else {
@@ -116,12 +116,12 @@ export function computeSquadSummary(room: SquadRoom): ComputedSquadSummary {
     const safeTier = BUDGET_TIERS.find((t) => t.rank === minRank) ?? BUDGET_TIERS[1];
     const spread = maxRank - minRank;
 
-    let vibeNote = "Everyone landed on the same comfort zone! Zero money drama.";
+    let vibeNote = "Everyone picked the same budget range. Easy!";
     if (spread === 1) {
-      vibeNote = "Super close budgets! Stick near this zone so the whole crew joins effortlessly.";
+      vibeNote = "Budgets are very close. Stay in this range so everyone can join.";
     } else if (spread >= 2) {
       vibeNote =
-        "Mixed budgets detected — keeping the base plan in this sweet spot keeps everyone in!";
+        "Budgets are mixed — keeping the trip in this range makes sure everyone can afford it.";
     }
 
     budgetResult = {

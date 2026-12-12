@@ -5,7 +5,7 @@ import { CommunityThrillWall } from "@/components/community/CommunityThrillWall"
 export default function CommunityPage() {
   return (
     <div className="min-h-dvh flex flex-col">
-      <AppHeader stepIndicator="Thrill Wall" />
+      <AppHeader stepIndicator="Trip Photos Wall" />
       <CommunityThrillWall />
       <AppFooter />
     </div>

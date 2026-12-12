@@ -179,7 +179,7 @@ export function CommunityThrillWall() {
           action: "create",
           roomCode: null,
           isPublic: true,
-          squadName: squadName.trim() || `${authorName.trim()}'s Squad`,
+          squadName: squadName.trim() || `${authorName.trim()}'s Group`,
           authorName: authorName.trim(),
           authorAvatar: meta?.emoji ?? "🦊",
           experienceId: exp.id,
@@ -187,7 +187,7 @@ export function CommunityThrillWall() {
           locationLabel: meta?.locationVibe ?? "Bucketlistt India",
           imageUrl: previewUrl,
           caption: caption.trim(),
-          roastTag: fearScore >= 7 ? "🔥 Certified Ride-or-Die" : "🛡️ Safe-Mode Legend",
+          roastTag: fearScore >= 7 ? "🔥 Thrill Lover" : "🛡️ Beginner Friendly",
           fearScore,
         }),
       });
@@ -220,14 +220,14 @@ export function CommunityThrillWall() {
         <div className="rounded-[30px] border-2 border-[#0B1020] bg-[#0B1020] p-6 sm:p-8 text-white shadow-[0_10px_0_rgba(11,16,32,0.14)] flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">
-              📸 TRIPSYNC COMMUNITY · THRILL WALL
+              📸 TRIP PHOTOS WALL
             </span>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-              Real trip dumps. Real fear scores. Zero stock vibes.
+              Real trip photos from real friend groups.
             </h1>
             <p className="text-sm text-white/75 leading-relaxed">
-              Browse squad memories from Rishikesh, Tehri, Mussoorie, Jim Corbett &amp; Jaipur —
-              steal any trip for your own squad in 1 tap!
+              See photos from Rishikesh, Tehri, Mussoorie, Jim Corbett &amp; Jaipur — and plan any
+              trip with your friends in 1 tap.
             </p>
           </div>
 
@@ -240,7 +240,7 @@ export function CommunityThrillWall() {
             className="btn-tactile-coral shrink-0 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-6 text-sm sm:text-base font-extrabold text-white cursor-pointer"
           >
             <Camera className="h-5 w-5 text-[#C8FF00]" />
-            <span>Drop Your Trip Photo</span>
+            <span>Upload Your Trip Photo</span>
           </button>
         </div>
 
@@ -368,14 +368,14 @@ export function CommunityThrillWall() {
                         className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B1020] px-3 text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] cursor-pointer"
                       >
                         <Users className="h-3.5 w-3.5" />
-                        <span>Steal Trip</span>
+                        <span>Plan This Trip</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => void handleBucketlisttClick(post)}
                         className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#F24822] px-3 text-xs font-extrabold text-white hover:bg-[#DC3B17] cursor-pointer"
                       >
-                        <span>10% Slot</span>
+                        <span>Book (10%)</span>
                         <ExternalLink className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -405,7 +405,7 @@ export function CommunityThrillWall() {
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-extrabold text-[#0B1020] flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-[#F24822]" />
-                  <span>Drop on Thrill Wall</span>
+                  <span>Upload Trip Photo</span>
                 </h2>
                 <button
                   type="button"
@@ -468,7 +468,7 @@ export function CommunityThrillWall() {
                     type="text"
                     value={squadName}
                     onChange={(e) => setSquadName(e.target.value)}
-                    placeholder="Squad name"
+                    placeholder="Group name"
                     maxLength={36}
                     className="rounded-xl border-2 border-[#E6E1D6] bg-[#FAF9F6] px-3 py-2.5 text-sm font-bold text-[#0B1020] focus:border-[#0B1020] focus:bg-white focus:outline-none"
                   />
@@ -517,7 +517,7 @@ export function CommunityThrillWall() {
                   disabled={submitting}
                   className="btn-tactile-coral w-full h-12 rounded-2xl bg-[#F24822] text-sm font-extrabold text-white cursor-pointer disabled:opacity-50"
                 >
-                  {submitting ? "Posting..." : "Post to Thrill Wall 📸"}
+                  {submitting ? "Uploading..." : "Post Photo 📸"}
                 </button>
               </form>
             </motion.div>

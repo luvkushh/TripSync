@@ -31,28 +31,28 @@ import { buildBucketlisttHandoffTarget } from "@/lib/tracking/handoff";
 
 const FEATURED_TRIP_DUMPS = [
   {
-    squad: "Delhi to Rishikesh Crew",
+    squad: "Delhi to Rishikesh Group",
     exp: "Rishikesh 83m Bungee Jumping",
     img: "/images/rishikesh-bungee.jpg",
-    roast: "🔥 Certified Ride-or-Die",
-    fear: "Fear 9/10",
-    caption: "2 sec before screaming my lungs out — worth every rupee!",
+    roast: "🔥 Always Ready",
+    fear: "Scare 9/10",
+    caption: "2 seconds before jumping — scary at first, totally worth it!",
   },
   {
-    squad: "No More 'Kal Dekhte Hain'",
+    squad: "College Friends Group",
     exp: "Rishikesh 16km River Rafting",
     img: "/images/rafting.jpg",
-    roast: "🌊 Squad Chaos",
-    fear: "Fear 4/10",
-    caption: "Ganga splash hit straight on the face, best ₹120 10% lock!",
+    roast: "🌊 Most Fun",
+    fear: "Scare 4/10",
+    caption: "Huge Ganga splashes and non-stop laughs. Booked with just 10%!",
   },
   {
-    squad: "Pink City Sunrise Crew",
+    squad: "Jaipur Sunrise Group",
     exp: "Jaipur Hot Air Balloon",
     img: "/images/jaipur-balloon.jpg",
-    roast: "🎈 Sunrise Bucket List",
-    fear: "Fear 3/10",
-    caption: "Golden hour above Jaipur forts — 100/10 IG Story flex.",
+    roast: "🎈 Sunrise View",
+    fear: "Scare 3/10",
+    caption: "Peaceful sunrise over Jaipur forts — amazing photos with friends.",
   },
 ];
 
@@ -60,32 +60,32 @@ const MINI_GAMES_STRIP = [
   {
     emoji: "🪂",
     tag: "01",
-    title: "Dare ya Bail?",
-    description: "3s POV thrill hold + instant Safe-Mode backup if anyone bails.",
+    title: "Pick Adventures",
+    description: "Vote Yes or No on adventures. Beginner-friendly options included.",
     iconBg: "bg-emerald-50 border-emerald-200/80",
     accentBar: "group-hover:border-emerald-400",
   },
   {
-    emoji: "🃏",
+    emoji: "💸",
     tag: "02",
-    title: "Secret Budget Poker",
-    description: "Zero money awkwardness + Bucketlistt 10% lock-today reveal.",
+    title: "Secret Budget",
+    description: "Everyone picks a budget privately. No awkward money talk.",
     iconBg: "bg-amber-50 border-amber-200/80",
     accentBar: "group-hover:border-amber-400",
   },
   {
     emoji: "😂",
     tag: "03",
-    title: "Squad Roast Titles",
-    description: "Crown your Ride-or-Die, 'Kal Dekhte Hain' Champ & Camera Crew.",
+    title: "Fun Titles",
+    description: "Vote who will cancel first and who will only take photos.",
     iconBg: "bg-rose-50 border-rose-200/80",
     accentBar: "group-hover:border-rose-400",
   },
   {
     emoji: "📸",
     tag: "04",
-    title: "Pass & Trip Dump",
-    description: "Downloadable Story PNG + shared squad photo vault & Thrill Wall.",
+    title: "Trip Pass & Photos",
+    description: "Get a shareable Trip Pass and save all trip photos in one place.",
     iconBg: "bg-sky-50 border-sky-200/80",
     accentBar: "group-hover:border-sky-400",
   },
@@ -135,16 +135,16 @@ export function LandingHero() {
       sfx.swipeLeft();
       setExitDirection(-1);
       setLastSwipeReaction(
-        `💀 Bailed on ${currentExp.name.split(" ")[0]}! Safe-Mode backup: Jim Corbett Safari or 16km Rafting!`
+        `Skipped ${currentExp.name.split(" ")[0]}. Try beginner-friendly Rafting or Safari next!`
       );
     } else if (choice === "dream") {
       sfx.dream();
       setExitDirection(1);
-      setLastSwipeReaction(`⭐ Bucket list locked! Only 10% today to hold slots on Bucketlistt.`);
+      setLastSwipeReaction(`⭐ Saved as Must do! Book on Bucketlistt with just 10% today.`);
     } else {
       sfx.swipeRight();
       setExitDirection(1);
-      setLastSwipeReaction(`🔥 FULL SEND! Dare your squad to match you in a 4-sec room.`);
+      setLastSwipeReaction(`✅ Nice! Create a Group Room to see if your friends agree.`);
     }
     setDemoSwipesDone((c) => c + 1);
     setCardIndex((prev) => (prev + 1) % SAMPLE_EXPERIENCES.length);
@@ -154,7 +154,7 @@ export function LandingHero() {
     e.preventDefault();
     const cleaned = joinCode.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
     if (cleaned.length < 4) {
-      setJoinError("Enter a valid 6-char room code (e.g. TRP482)");
+      setJoinError("Enter a valid room code (like TRP482)");
       return;
     }
     sfx.pop();
@@ -215,7 +215,7 @@ export function LandingHero() {
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] backdrop-blur-md px-3 py-1.5">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#C8FF00] animate-pulse" />
                 <span className="text-[11px] sm:text-xs font-bold tracking-tight text-white/95 truncate">
-                  Built for Bucketlistt India · Pay 10% to Lock Slots
+                  Built for Bucketlistt India · Book with 10% Today
                 </span>
               </div>
 
@@ -226,8 +226,8 @@ export function LandingHero() {
                   <br className="hidden sm:block" /> in 60 seconds.
                 </h1>
                 <p className="text-sm sm:text-lg text-white/80 leading-relaxed max-w-xl">
-                  Open a private squad room, play 3 quick Bucketlistt adventure games, lock 10%
-                  slots together, and drop all your trip photos in 1 vault.
+                  Create a private group room, pick an adventure, agree on a budget, and book on
+                  Bucketlistt with just 10% today.
                 </p>
               </div>
 
@@ -242,7 +242,7 @@ export function LandingHero() {
                   className="btn-tactile-coral w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2.5 rounded-2xl bg-[#F24822] px-5 sm:px-6 text-sm sm:text-base font-extrabold text-white cursor-pointer"
                 >
                   <Users className="h-4.5 w-4.5 shrink-0" />
-                  <span>Start 5-Sec Squad Room</span>
+                  <span>Create Group Room</span>
                   <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B1020] text-[#C8FF00]">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -254,11 +254,11 @@ export function LandingHero() {
                   className="w-full sm:w-auto inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md px-5 text-sm sm:text-base font-bold text-white hover:bg-white/20 hover:border-white/40 transition-all cursor-pointer"
                 >
                   <Zap className="h-4 w-4 shrink-0 text-[#C8FF00]" />
-                  <span>45s Solo Check</span>
+                  <span>30-sec Solo Check</span>
                 </button>
               </div>
 
-              {/* Clean Expandable "Have a squad code?" + Video Play/Pause Control */}
+              {/* Clean Expandable "Have a room code?" + Video Play/Pause Control */}
               <div className="flex flex-wrap items-center gap-5">
                 <button
                   type="button"
@@ -269,7 +269,7 @@ export function LandingHero() {
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-white/80 hover:text-[#C8FF00] transition-colors cursor-pointer"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
-                  <span className="underline underline-offset-4">Have a squad code?</span>
+                  <span className="underline underline-offset-4">Have a room code?</span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform ${
                       showCodeJoin ? "rotate-180" : ""
@@ -287,7 +287,7 @@ export function LandingHero() {
                   ) : (
                     <Pause className="h-3 w-3 text-[#C8FF00]" />
                   )}
-                  <span>{videoPaused ? "Play Reel" : "Pause Reel"}</span>
+                  <span>{videoPaused ? "Play Video" : "Pause Video"}</span>
                 </button>
               </div>
 
@@ -330,13 +330,13 @@ export function LandingHero() {
               {/* Balanced Social Proof / Feature Strip */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-4 border-t border-white/15 text-xs font-semibold text-white/75">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="text-[#C8FF00]">⚡</span> Zero signup · 5-sec room
+                  <span className="text-[#C8FF00]">⚡</span> No login needed
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="text-[#C8FF00]">🃏</span> Secret budget reveal
+                  <span className="text-[#C8FF00]">💸</span> Private group budget
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="text-[#C8FF00]">🎫</span> 10% Bucketlistt lock pass
+                  <span className="text-[#C8FF00]">🎫</span> Book with 10% today
                 </span>
               </div>
             </motion.div>
@@ -353,7 +353,7 @@ export function LandingHero() {
                 <div className="flex items-center justify-between px-1 pb-2.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[#C8FF00]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#C8FF00]" />
-                    Swipe Dare ya Bail
+                    Try Pick Adventures
                   </span>
                   <span className="font-mono text-[11px] font-bold text-white/60">
                     {(cardIndex % SAMPLE_EXPERIENCES.length) + 1} / {SAMPLE_EXPERIENCES.length}
@@ -426,8 +426,8 @@ export function LandingHero() {
                           }`}
                         >
                           {currentMeta?.isSafeMode
-                            ? "🛡️ Safe-Mode"
-                            : `⚡ Thrill ${Math.min(currentMeta?.thrillLevel ?? 4, 5)}/5`}
+                            ? "🛡️ Beginner friendly"
+                            : `⚡ Thrill level ${Math.min(currentMeta?.thrillLevel ?? 4, 5)}/5`}
                         </span>
                       </div>
 
@@ -450,9 +450,9 @@ export function LandingHero() {
                           <button
                             type="button"
                             onClick={() => handleMiniSwipe("bail")}
-                            aria-label="Bail"
+                            aria-label="No"
                             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/45 backdrop-blur-md text-rose-300 hover:bg-rose-500/30 hover:border-rose-400/60 active:scale-95 transition-all cursor-pointer"
-                            title="Bail"
+                            title="No"
                           >
                             <Skull className="h-4.5 w-4.5" />
                           </button>
@@ -460,9 +460,9 @@ export function LandingHero() {
                           <button
                             type="button"
                             onClick={() => handleMiniSwipe("dream")}
-                            aria-label="Dream"
+                            aria-label="Must do"
                             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-300/35 bg-black/45 backdrop-blur-md text-amber-300 hover:bg-amber-400/25 hover:border-amber-300/70 active:scale-95 transition-all cursor-pointer"
-                            title="Bucket List Dream"
+                            title="Must do"
                           >
                             <Star className="h-4.5 w-4.5" />
                           </button>
@@ -473,7 +473,7 @@ export function LandingHero() {
                             className="flex-1 inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#C8FF00] px-4 text-xs sm:text-sm font-extrabold text-[#0B1020] hover:bg-[#B5E800] active:scale-[0.98] transition-all cursor-pointer shadow-[0_6px_24px_-4px_rgba(200,255,0,0.55)]"
                           >
                             <Flame className="h-4 w-4" />
-                            <span>Full Send!</span>
+                            <span>I&apos;m in!</span>
                           </button>
                         </div>
                       </div>
@@ -484,7 +484,7 @@ export function LandingHero() {
                 {/* Floating Glass Reaction Toast Below Stack */}
                 <div className="mt-4 flex items-center justify-between gap-2.5 rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-md px-3.5 py-2.5 min-h-[44px]">
                   <p className="text-[11px] sm:text-xs font-medium text-white/85 leading-snug">
-                    {lastSwipeReaction ?? "👆 Drag card or tap Full Send to test your nerve!"}
+                    {lastSwipeReaction ?? "Swipe card or tap I'm in to try it out."}
                   </p>
                   {demoSwipesDone >= 1 && (
                     <button
@@ -495,7 +495,7 @@ export function LandingHero() {
                       }}
                       className="shrink-0 rounded-xl bg-[#F24822] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#DC3B17] cursor-pointer"
                     >
-                      Play w/ Squad →
+                      Invite friends →
                     </button>
                   )}
                 </div>
@@ -514,7 +514,7 @@ export function LandingHero() {
                 HOW TRIPSYNC WORKS
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-1">
-                60-sec squad games + shared trip photo vault
+                Plan your trip in 4 easy steps
               </h2>
             </div>
             <button
@@ -525,7 +525,7 @@ export function LandingHero() {
               }}
               className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E1D8] px-4 py-2 text-xs font-bold text-[#0B1020] shadow-2xs hover:border-[#F24822] hover:text-[#F24822] transition-colors cursor-pointer"
             >
-              <span>📸 Browse Community Thrill Wall</span>
+              <span>📸 See Trip Photos Wall</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -563,15 +563,15 @@ export function LandingHero() {
             ))}
           </div>
 
-          {/* Live Community Trip Dump Preview Strip */}
+          {/* Live Community Trip Photos Preview Strip */}
           <div className="mt-14 pt-10 border-t border-[#E5E1D8]">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1020] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8FF00]">
-                  📸 COMMUNITY THRILL WALL
+                  📸 TRIP PHOTOS WALL
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1020] mt-2">
-                  Real squad trip photos — steal any trip in 1 tap
+                  Real group trip photos — plan the same trip in 1 tap
                 </h2>
               </div>
               <button
@@ -583,7 +583,7 @@ export function LandingHero() {
                 className="btn-tactile-navy inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0B1020] px-4 py-2.5 text-xs font-extrabold text-[#C8FF00] cursor-pointer"
               >
                 <Camera className="h-4 w-4" />
-                <span>Open Thrill Wall &amp; Drop Photo →</span>
+                <span>Open Trip Photos &amp; Add Yours →</span>
               </button>
             </div>
 
@@ -629,7 +629,7 @@ export function LandingHero() {
                       }}
                       className="w-full inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B1020] text-xs font-extrabold text-[#C8FF00] hover:bg-[#16203A] transition-colors cursor-pointer"
                     >
-                      <span>Steal This Trip for My Squad →</span>
+                      <span>Plan this trip with friends →</span>
                     </button>
                   </div>
                 </div>
@@ -645,14 +645,13 @@ export function LandingHero() {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#0B1020]">
-                🏔️ BUCKETLISTT INDIA LINEUP
+                🏔️ BUCKETLISTT INDIA TRIPS
               </span>
               <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0B1020]">
-                6 real India thrills — lock any slot for 10% today
+                6 real India adventures — book with just 10% today
               </h2>
               <p className="text-sm text-[#525B6D] max-w-xl">
-                High-adrenaline icons paired with zero-panic Safe-Mode classics so nobody in your
-                group gets left behind.
+                Big thrills plus beginner-friendly trips so everyone in your group can join.
               </p>
             </div>
             <button
@@ -660,7 +659,7 @@ export function LandingHero() {
               onClick={handleStartSoloNerveTest}
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#0B1020]/20 bg-[#FAF9F6] px-4 text-xs font-extrabold text-[#0B1020] hover:border-[#0B1020] transition-colors cursor-pointer"
             >
-              <span>Run 45s Solo Check →</span>
+              <span>Try 30-sec Solo Check →</span>
             </button>
           </div>
 
@@ -692,7 +691,7 @@ export function LandingHero() {
                             : "bg-[#C8FF00] text-[#0B1020]"
                         }`}
                       >
-                        {meta?.isSafeMode ? "🛡️ Safe-Mode" : `⚡ Thrill ${meta?.thrillLevel}/5`}
+                        {meta?.isSafeMode ? "🛡️ Beginner friendly" : `⚡ Thrill level ${meta?.thrillLevel}/5`}
                       </span>
                     </div>
                     <div className="absolute bottom-3 left-3.5 right-3.5">
@@ -709,7 +708,7 @@ export function LandingHero() {
                     <p className="text-xs text-[#525B6D] leading-relaxed">{exp.description}</p>
                     <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5E1D8]">
                       <span className="font-mono text-[10px] font-extrabold text-[#F24822]">
-                        ⚡ 10% Lock · Pay rest at venue
+                        Book with 10% · Pay rest at venue
                       </span>
                       <button
                         type="button"
@@ -719,7 +718,7 @@ export function LandingHero() {
                         }}
                         className="rounded-lg bg-[#0B1020] px-3 py-1.5 text-[11px] font-extrabold text-[#C8FF00] hover:bg-[#16203A] cursor-pointer shrink-0"
                       >
-                        Vote w/ Squad →
+                        Vote with friends →
                       </button>
                     </div>
                   </div>
@@ -735,10 +734,10 @@ export function LandingHero() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E1D8] px-3.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#F24822]">
-              ✨ WHY IT ACTUALLY WORKS
+              ✨ WHY IT WORKS
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1020]">
-              From 147 unread WhatsApp messages to a locked 10% slot.
+              From messy WhatsApp chats to a real trip plan.
             </h2>
           </div>
 
@@ -777,11 +776,11 @@ export function LandingHero() {
                   <Wallet className="h-5 w-5 text-[#C8FF00] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-display text-sm font-extrabold text-white">
-                      Secret Budget Poker + 10% Bucketlistt Lock
+                      Secret Budget + Book with 10% Today
                     </p>
                     <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                      Nobody exposes their personal budget — and you only pay 10% today to lock
-                      slots, paying the rest when you reach!
+                      Everyone picks a budget privately. Pay just 10% today on Bucketlistt and pay
+                      the rest at the venue.
                     </p>
                   </div>
                 </div>
@@ -790,11 +789,11 @@ export function LandingHero() {
                   <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-display text-sm font-extrabold text-white">
-                      Instant Safe-Mode Pivot (Zero Dead Ends)
+                      Beginner-Friendly Backups
                     </p>
                     <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                      Bail on 83m Bungee? We immediately match your crew with 16km Ganga Rafting or
-                      Jim Corbett Jungle Safari.
+                      Scared of 83m Bungee? Switch to 16km River Rafting or Jim Corbett Safari in 1
+                      tap.
                     </p>
                   </div>
                 </div>
@@ -803,11 +802,11 @@ export function LandingHero() {
                   <CheckCircle2 className="h-5 w-5 text-[#F24822] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-display text-sm font-extrabold text-white">
-                      Roast Titles + Downloadable Story Boarding Pass
+                      Fun Titles + Shareable Trip Pass
                     </p>
                     <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                      Crown your &ldquo;Certified Ride-or-Die&rdquo; &amp; &ldquo;Camera Crew
-                      Only&rdquo;, seal a Pinky Promise, and drop trip photos in 1 shared vault!
+                      Pick fun titles for friends, promise to go, and save all trip photos in one
+                      shared album.
                     </p>
                   </div>
                 </div>
@@ -836,8 +835,7 @@ export function LandingHero() {
                   Ready to turn &ldquo;someday&rdquo; into this weekend?
                 </h2>
                 <p className="text-sm text-white/75">
-                  Open a private room in 5 seconds or jump straight to live 10% slots on
-                  Bucketlistt India.
+                  Create a private group room in 5 seconds, or go straight to Bucketlistt India.
                 </p>
               </div>
 
@@ -851,7 +849,7 @@ export function LandingHero() {
                   className="btn-tactile-coral w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl bg-[#F24822] px-5 sm:px-6 text-sm sm:text-base font-extrabold text-white cursor-pointer"
                 >
                   <Users className="h-4.5 w-4.5 shrink-0" />
-                  <span>Start 5-Sec Squad Room</span>
+                  <span>Create Group Room</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>
 
@@ -875,7 +873,7 @@ export function LandingHero() {
                   }}
                   className="w-full sm:w-auto inline-flex h-13 sm:h-14 items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-5 text-sm font-extrabold text-[#0B1020] hover:bg-[#B5E800] cursor-pointer"
                 >
-                  <span>Check 10% Slots on Bucketlistt</span>
+                  <span>Book on Bucketlistt</span>
                   <ExternalLink className="h-4 w-4 shrink-0" />
                 </button>
               </div>
